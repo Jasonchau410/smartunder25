@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     siteName: "SmartUnder25",
     type: "website",
   },
+  other: {
+    "p:domain_verify": "d6128c19a6489b84915176483d526a1d",
+  },
 };
 
 export default function RootLayout({
