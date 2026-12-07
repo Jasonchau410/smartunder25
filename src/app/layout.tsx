@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SmartUnder25.com | Great Gifts, Toys & Smart Finds Under $25",
+  title: "SmartUnder25.com | Curated Gifts, Kids Toys, Party Games & Books ($5–$150)",
   description:
-    "Curated birthday gifts, screen-free kids toys, clever desk gadgets, and party essentials — strictly under $25 with fast US Prime delivery on Amazon.",
+    "Browse 66 hand-picked, top-rated Amazon US bestsellers across Kids Toys, Party & Board Games, Books, Birthday Gifts, and Desk Gadgets — from $5 to $150.",
   openGraph: {
-    title: "SmartUnder25.com — Great Gifts & Smart Finds Strictly Under $25",
+    title: "SmartUnder25.com — 66 Curated Amazon Picks Across Toys, Games, Books & Gifts",
     description:
-      "Zero decision fatigue. Hand-picked 4.5★+ rated gifts, toys, gadgets, and party picks strictly under $25 on Amazon US.",
+      "Clean, fast gift discovery sorted by category and budget ($10 to $150) with verified ratings and direct Amazon US links.",
     url: "https://smartunder25.com",
     siteName: "SmartUnder25",
     type: "website",

@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import {
-  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
   Check,
   CheckCircle2,
   Gift,
+  Mail,
   PartyPopper,
   RotateCcw,
   Search,
   Share2,
-  ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Star,
   ToyBrick,
@@ -19,45 +21,50 @@ import {
   Zap,
 } from "lucide-react";
 import {
-  BUDGET_CARDS,
-  CATEGORY_TABS,
+  BUDGET_OPTIONS,
+  CATEGORIES,
+  PRICE_UPDATED_LABEL,
   PRODUCTS,
   buildAmazonUrl,
-  type BudgetTierId,
+  type BudgetFilterId,
   type CategoryId,
   type ProductItem,
   type SortMode,
 } from "@/data/catalog";
 
-function getTimeLeftToday() {
-  const now = new Date();
-  const midnight = new Date(now);
-  midnight.setHours(24, 0, 0, 0);
-  const diff = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
-  const h = String(Math.floor(diff / 3600)).padStart(2, "0");
-  const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
-  const s = String(diff % 60).padStart(2, "0");
-  return { h, m, s };
+const CATEGORY_ICONS: Record<CategoryId, typeof Sparkles> = {
+  all: Sparkles,
+  toys: ToyBrick,
+  games: PartyPopper,
+  books: BookOpen,
+  gifts: Gift,
+  gadgets: Zap,
+};
+
+const CATEGORY_BADGE_COLORS: Record<Exclude<CategoryId, "all">, string> = {
+  toys: "bg-sky-50 text-sky-700 border-sky-200/80",
+  games: "bg-violet-50 text-violet-700 border-violet-200/80",
+  books: "bg-amber-50 text-amber-800 border-amber-200/80",
+  gifts: "bg-rose-50 text-rose-700 border-rose-200/80",
+  gadgets: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+};
+
+function formatPrice(price: number): string {
+  return `$${price.toFixed(2)}`;
 }
 
-function ProductCard({
-  item,
-  compact = false,
-}: {
-  item: ProductItem;
-  compact?: boolean;
-}) {
+function ProductCard({ item }: { item: ProductItem }) {
   const href = buildAmazonUrl(item.asin);
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer sponsored"
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg"
-    >
-      {/* Crisp white product cutout image */}
-      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-white p-4">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
+      {/* Clickable Image Stage */}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-white p-5"
+      >
         <img
           src={item.imageUrl}
           alt={item.title}
@@ -65,73 +72,79 @@ function ProductCard({
           className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
         />
 
-        {/* Top-left audience pill */}
-        <span className="absolute top-2.5 left-2.5 rounded-full border border-slate-200/90 bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-slate-700 shadow-xs">
+        {/* Subtle Audience Tag */}
+        <span className="absolute top-3 left-3 rounded-full border border-slate-200/80 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 backdrop-blur-xs">
           {item.audienceTag}
         </span>
-
-        {/* Optional top-right highlight badge */}
-        {item.badge && (
-          <span className="absolute top-2.5 right-2.5 rounded-full bg-rose-600 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white shadow-xs">
-            {item.badge}
-          </span>
-        )}
-      </div>
+      </a>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col border-t border-slate-100 p-3.5 sm:p-4">
+      <div className="flex flex-1 flex-col border-t border-slate-100 p-4 sm:p-5">
+        {/* Category & Rating Row */}
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600">
-            {item.categoryLabel}
+          <span
+            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${CATEGORY_BADGE_COLORS[item.category]}`}
+          >
+            {item.subLabel}
           </span>
-          <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-slate-600">
-            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-            {item.rating.toFixed(1)}
-            <span className="font-normal text-slate-400">
+
+          <div className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700">
+            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            <span>{item.rating.toFixed(1)}</span>
+            <span className="text-[11px] font-normal text-slate-400">
               ({item.reviewsDisplay})
             </span>
-          </span>
+          </div>
         </div>
 
-        <h3 className="mt-1.5 line-clamp-2 text-sm font-extrabold leading-snug text-slate-900 group-hover:text-rose-600 transition-colors">
+        {/* Title */}
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 sm:text-[15px]"
+        >
           {item.title}
-        </h3>
+        </a>
 
-        {!compact && (
-          <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-500">
-            {item.blurb}
-          </p>
-        )}
+        {/* Concise Description */}
+        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-500">
+          {item.blurb}
+        </p>
 
-        {/* Signature ToysUnder Bottom Split Row */}
-        <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-          <div className="leading-tight">
-            <span className="block text-sm font-black text-slate-950">
-              Under ${item.budgetTier}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-              <Truck className="h-2.5 w-2.5" />
-              Amazon US
-            </span>
+        {/* Exact Real Price + Clean CTA */}
+        <div className="mt-4 flex items-end justify-between gap-3 border-t border-slate-100 pt-3.5">
+          <div>
+            <div className="text-xl font-black tracking-tight text-slate-950">
+              {formatPrice(item.priceUsd)}
+            </div>
+            <div className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400">
+              <Truck className="h-3 w-3 text-emerald-600" />
+              <span>Amazon US · {PRICE_UPDATED_LABEL}</span>
+            </div>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-400 px-3 py-2 text-xs font-extrabold text-slate-950 shadow-xs transition-colors group-hover:bg-amber-300">
-            See it
-            <ArrowRight className="h-3.5 w-3.5" />
-          </span>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2.5 text-xs font-extrabold text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
+          >
+            Amazon
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
-    </a>
+    </article>
   );
 }
 
 export function SmartUnder25App() {
-  const [selectedBudget, setSelectedBudget] = useState<BudgetTierId>("all");
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
+  const [selectedBudget, setSelectedBudget] = useState<BudgetFilterId>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("featured");
   const [copied, setCopied] = useState(false);
-  const [countdown, setCountdown] = useState({ h: "08", m: "24", s: "15" });
 
   // Newsletter state
   const [email, setEmail] = useState("");
@@ -139,58 +152,66 @@ export function SmartUnder25App() {
     "idle" | "loading" | "success" | "error"
   >("idle");
 
-  useEffect(() => {
-    setCountdown(getTimeLeftToday());
-    const id = setInterval(() => setCountdown(getTimeLeftToday()), 1000);
-    return () => clearInterval(id);
+  // Counts per category (respecting current budget & search for helpful UX)
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CategoryId, number> = {
+      all: PRODUCTS.length,
+      toys: 0,
+      games: 0,
+      books: 0,
+      gifts: 0,
+      gadgets: 0,
+    };
+    for (const p of PRODUCTS) {
+      counts[p.category] += 1;
+    }
+    return counts;
   }, []);
 
-  const topDeals = useMemo(
-    () => PRODUCTS.filter((p) => p.featuredDeal).slice(0, 8),
-    []
-  );
-  const dailyPicks = useMemo(
-    () => PRODUCTS.filter((p) => p.dailyPick).slice(0, 8),
-    []
-  );
-
   const filteredProducts = useMemo(() => {
+    const budgetOpt = BUDGET_OPTIONS.find((b) => b.id === selectedBudget);
+    const maxPrice = budgetOpt ? budgetOpt.maxPrice : 150;
     const q = searchQuery.trim().toLowerCase();
 
     const list = PRODUCTS.filter((item) => {
       if (selectedCategory !== "all" && item.category !== selectedCategory) {
         return false;
       }
-
-      if (selectedBudget === "under10" && item.budgetTier > 10) return false;
-      if (selectedBudget === "under15" && item.budgetTier > 15) return false;
-      if (selectedBudget === "under20" && item.budgetTier > 20) return false;
-
+      if (selectedBudget !== "all" && item.priceUsd > maxPrice) {
+        return false;
+      }
       if (q.length > 0) {
         const hay =
-          `${item.title} ${item.categoryLabel} ${item.audienceTag} ${item.blurb}`.toLowerCase();
+          `${item.title} ${item.subLabel} ${item.audienceTag} ${item.blurb} ${item.category}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
-
       return true;
     });
 
     return [...list].sort((a, b) => {
-      if (sortMode === "budget-asc") {
-        return a.budgetTier - b.budgetTier || b.reviewsNum - a.reviewsNum;
+      if (sortMode === "price-asc") return a.priceUsd - b.priceUsd;
+      if (sortMode === "price-desc") return b.priceUsd - a.priceUsd;
+      if (sortMode === "reviews-desc") return b.reviewsNum - a.reviewsNum;
+      if (sortMode === "rating-desc") {
+        return b.rating - a.rating || b.reviewsNum - a.reviewsNum;
       }
-      if (sortMode === "reviews-desc") {
-        return b.reviewsNum - a.reviewsNum;
-      }
-      return 0;
+      return a.featuredRank - b.featuredRank;
     });
-  }, [selectedBudget, selectedCategory, searchQuery, sortMode]);
+  }, [selectedCategory, selectedBudget, searchQuery, sortMode]);
 
-  const jumpToDirectory = (budget?: BudgetTierId, category?: CategoryId) => {
-    if (budget) setSelectedBudget(budget);
-    if (category) setSelectedCategory(category);
-    const el = document.getElementById("directory");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+  const activeCategoryMeta =
+    CATEGORIES.find((c) => c.id === selectedCategory) ?? CATEGORIES[0];
+
+  const hasActiveFilters =
+    selectedCategory !== "all" ||
+    selectedBudget !== "all" ||
+    searchQuery.trim().length > 0;
+
+  const resetAll = () => {
+    setSelectedCategory("all");
+    setSelectedBudget("all");
+    setSearchQuery("");
+    setSortMode("featured");
   };
 
   const handleShare = async () => {
@@ -201,8 +222,8 @@ export function SmartUnder25App() {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "SmartUnder25 — 40 Top-Rated Amazon Gifts & Toys Under $25",
-          text: "Found this super clean list of 40 top-rated gifts, toys & games under $25:",
+          title: "SmartUnder25 — Curated Gifts, Toys, Games & Books ($5–$150)",
+          text: "Super clean curated list of 66 top-rated Amazon gifts, kids toys, party games & books:",
           url,
         });
         return;
@@ -238,300 +259,172 @@ export function SmartUnder25App() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900">
-      {/* 1. Sticky White Header (ToysUnder-inspired) */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          {/* Colorful 2x2 Grid Logo */}
-          <a href="#" className="flex items-center gap-2.5 shrink-0">
-            <span className="grid h-8 w-8 grid-cols-2 gap-0.5 rounded-lg bg-white p-0.5 shadow-xs ring-1 ring-slate-200">
-              <span className="rounded-[4px] bg-rose-500" />
-              <span className="rounded-[4px] bg-amber-400" />
-              <span className="rounded-[4px] bg-blue-600" />
-              <span className="rounded-[4px] bg-purple-600" />
+      {/* Clean Sticky Header with Built-in Search */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          {/* Logo */}
+          <button
+            type="button"
+            onClick={resetAll}
+            className="flex shrink-0 items-center gap-2.5 text-left cursor-pointer"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-amber-400 shadow-xs">
+              <Gift className="h-4 w-4" />
             </span>
-            <span className="text-lg font-black tracking-tight text-slate-900">
-              Smart<span className="text-rose-600">Under25</span>
-            </span>
-          </a>
+            <div className="leading-tight">
+              <span className="block text-base font-black tracking-tight text-slate-950">
+                Smart<span className="text-amber-500">Under25</span>
+              </span>
+              <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
+                Curated Amazon Picks · $5 to $150
+              </span>
+            </div>
+          </button>
 
-          {/* Center Nav */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          {/* Desktop Global Search Input */}
+          <div className="relative hidden max-w-md flex-1 md:block">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder='Search 66 picks — "LEGO", "UNO", "cookbook", "lamp"...'
+              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:bg-white focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setSearchQuery("")}
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Right Action */}
+          <div className="flex items-center gap-2">
             <a
-              href="#daily-picks"
-              className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-rose-700"
+              href="#newsletter"
+              className="hidden rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 lg:inline-flex"
             >
-              <Zap className="h-3.5 w-3.5 fill-amber-300 text-amber-300" />
-              Daily Picks
+              Weekly Picks
             </a>
             <button
               type="button"
-              onClick={() => jumpToDirectory("under10", "all")}
-              className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-            >
-              Under $10
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("under15", "all")}
-              className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-            >
-              Under $15
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("under20", "all")}
-              className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-            >
-              Under $20
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("all", "gifts")}
-              className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-            >
-              Gifts
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("all", "toys")}
-              className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-            >
-              Kids Toys
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("all", "games")}
-              className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-            >
-              Card Games
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("all", "gadgets")}
-              className="rounded-full px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer"
-            >
-              Desk Gadgets
-            </button>
-          </nav>
-
-          {/* Right Pills */}
-          <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:inline-flex">
-              <Truck className="h-3.5 w-3.5 text-emerald-600" />
-              US · EN
-            </span>
-            <button
-              type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white transition-all hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition-all hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
             >
               {copied ? (
                 <>
                   <Check className="h-3.5 w-3.5" />
-                  Copied!
+                  <span>Copied!</span>
                 </>
               ) : (
                 <>
                   <Share2 className="h-3.5 w-3.5" />
-                  Share
+                  <span>Share</span>
                 </>
               )}
             </button>
           </div>
         </div>
-
-        {/* Mobile Quick Pill Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto border-t border-slate-100 px-4 py-2 lg:hidden">
-          <a
-            href="#daily-picks"
-            className="shrink-0 rounded-full bg-rose-600 px-3 py-1 text-xs font-extrabold text-white"
-          >
-            ⚡ Daily Picks
-          </a>
-          <button
-            type="button"
-            onClick={() => jumpToDirectory("under10", "all")}
-            className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700"
-          >
-            Under $10
-          </button>
-          <button
-            type="button"
-            onClick={() => jumpToDirectory("under15", "all")}
-            className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700"
-          >
-            Under $15
-          </button>
-          <button
-            type="button"
-            onClick={() => jumpToDirectory("all", "toys")}
-            className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700"
-          >
-            Kids Toys
-          </button>
-          <button
-            type="button"
-            onClick={() => jumpToDirectory("all", "games")}
-            className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700"
-          >
-            Card Games
-          </button>
-          <button
-            type="button"
-            onClick={() => jumpToDirectory("all", "gadgets")}
-            className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700"
-          >
-            Gadgets
-          </button>
-        </div>
       </header>
 
-      {/* 2. Dark Navy Live Picks Strip (Signature ToysUnder Top Band) */}
-      <section className="bg-[#0f172a] py-10 text-white sm:py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">
-                HAND-CHECKED ON AMAZON US · ALL UNDER $25
-              </p>
-              <h2 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
-                Top-rated picks on Amazon right now
-              </h2>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
-                40 crowd-loved gifts, toys, card games &amp; desk finds — all 4.5★+ rated with fast US shipping.
+      <main className="mx-auto max-w-7xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
+        {/* Clean, Friendly Hero Section (No Clutter) */}
+        <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-9">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
+                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                <span>66 Hand-Picked Amazon US Bestsellers · 4.5★+ Only</span>
+              </div>
+              <h1 className="mt-3.5 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[42px] leading-[1.12]">
+                Find the right gift fast —{" "}
+                <span className="text-amber-600">from $5 to $150.</span>
+              </h1>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Browse curated Kids Toys, Party &amp; Board Games, Books,
+                Birthday Gifts, and Desk Gadgets — with real prices and direct
+                Amazon US links.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("all", "all")}
-              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950 transition-colors hover:bg-amber-300 cursor-pointer"
-            >
-              See all 40 picks
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
-            {topDeals.map((item) => (
-              <ProductCard key={item.id} item={item} compact />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Pastel Hero + Inline Email Capture */}
-      <section className="border-b border-slate-200/80 bg-gradient-to-b from-amber-50/70 via-white to-[#f8fafc] py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/70 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-950">
-            <Star className="h-3.5 w-3.5 fill-slate-950 text-slate-950" />
-            ONLY TOP-RATED, CROWD-LOVED FINDS
-          </span>
-
-          <h1 className="mt-5 text-4xl font-black tracking-tight text-slate-950 sm:text-6xl leading-[1.08]">
-            Gifts everyone loves.{" "}
-            <span className="relative inline-block text-rose-600">
-              Prices under $25.
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 280 14"
-                className="absolute -bottom-2 left-0 w-full text-amber-400"
-                fill="none"
-              >
-                <path
-                  d="M3 10.5C75 3.5 198 2.5 277 9.5"
-                  stroke="currentColor"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-lg">
-            Skip hours of scrolling through mediocre Amazon listings. Every item on
-            SmartUnder25 is hand-picked, strictly under $25, and backed by thousands of real US reviews.
-          </p>
-
-          {/* Soft-Yellow Inline Newsletter Box (Exact ToysUnder Pattern) */}
-          <div className="mx-auto mt-7 max-w-lg rounded-2xl border border-amber-200 bg-amber-50 p-3 shadow-xs">
-            {subStatus === "success" ? (
-              <div className="flex items-center justify-center gap-2 py-2 text-sm font-bold text-emerald-800">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                You&apos;re in! Fresh under-$25 picks land every Friday.
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="flex flex-col gap-2 sm:flex-row"
-              >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@email.com"
-                  className="flex-1 rounded-xl border border-amber-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
-                />
+            {/* Mobile Search Bar */}
+            <div className="relative md:hidden">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder='Search 66 picks — "LEGO", "UNO", "book"...'
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
+              />
+              {searchQuery && (
                 <button
-                  type="submit"
-                  disabled={subStatus === "loading"}
-                  className="shrink-0 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-xs transition-colors hover:bg-amber-300 disabled:opacity-60 cursor-pointer"
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-200"
                 >
-                  {subStatus === "loading" ? "Joining..." : "Get weekly picks"}
+                  <X className="h-4 w-4" />
                 </button>
-              </form>
-            )}
+              )}
+            </div>
+
+            {/* Quick Trust Stats (Desktop) */}
+            <div className="hidden shrink-0 items-center gap-6 border-l border-slate-100 pl-6 lg:flex">
+              <div>
+                <div className="text-2xl font-black text-slate-950">66</div>
+                <div className="text-xs font-medium text-slate-500">
+                  Verified Picks
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-black text-slate-950">5</div>
+                <div className="text-xs font-medium text-slate-500">
+                  Categories
+                </div>
+              </div>
+              <div>
+                <div className="text-2xl font-black text-slate-950">$5–$150</div>
+                <div className="text-xs font-medium text-slate-500">
+                  Every Budget
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#daily-picks"
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-xs hover:bg-amber-300"
-            >
-              <Zap className="h-3.5 w-3.5" />
-              See today&apos;s picks
-            </a>
-            <button
-              type="button"
-              onClick={() => jumpToDirectory("all", "all")}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-extrabold text-slate-800 hover:bg-slate-50 cursor-pointer"
-            >
-              Search all 40 finds
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <main className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6">
-        {/* 4. 4 Color-Coded Budget Cards Row */}
-        <section>
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
-            {BUDGET_CARDS.map((card) => {
-              const count = PRODUCTS.filter(
-                (p) => p.budgetTier <= card.maxTier
-              ).length;
+          {/* 5 Clear Category Tabs (Always Visible & Easy to Tap) */}
+          <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-6">
+            {CATEGORIES.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat.id];
+              const active = selectedCategory === cat.id;
               return (
                 <button
-                  key={card.id}
+                  key={cat.id}
                   type="button"
-                  onClick={() => jumpToDirectory(card.id, "all")}
-                  className={`flex flex-col justify-between rounded-2xl p-5 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md cursor-pointer ${card.bgClass} ${card.textClass}`}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    active
+                      ? "bg-slate-900 text-white shadow-sm"
+                      : "border border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300 hover:bg-white"
+                  }`}
                 >
-                  <div>
-                    <span className="text-xs font-extrabold uppercase tracking-wider opacity-90">
-                      Shop Budget
-                    </span>
-                    <h3 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-snug opacity-90">
-                      {card.subtitle}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold">
-                    {count} picks
-                    <ArrowRight className="h-3.5 w-3.5" />
+                  <Icon
+                    className={`h-4 w-4 ${active ? "text-amber-400" : "text-slate-500"}`}
+                  />
+                  <span>{cat.label}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      active
+                        ? "bg-white/15 text-white"
+                        : "bg-slate-200/80 text-slate-600"
+                    }`}
+                  >
+                    {categoryCounts[cat.id]}
                   </span>
                 </button>
               );
@@ -539,383 +432,205 @@ export function SmartUnder25App() {
           </div>
         </section>
 
-        {/* 5. Crimson "Today's Picks" Block with Live Countdown */}
-        <section
-          id="daily-picks"
-          className="mt-12 scroll-mt-24 rounded-3xl bg-rose-600 p-5 text-white shadow-lg sm:p-8"
-        >
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
-                <Zap className="h-3 w-3 fill-amber-300 text-amber-300" />
-                FRESH DAILY
-              </span>
-              <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
-                Today&apos;s Picks Under $25
-              </h2>
-              <p className="mt-1 text-xs text-rose-100 sm:text-sm">
-                Eight standout crowd-pleasers across gifts, toys, card games, and workspace finds.
-              </p>
-            </div>
-
-            {/* Countdown Timer Boxes */}
-            <div className="flex items-center gap-2 self-start sm:self-auto">
-              <span className="text-xs font-bold text-rose-100">
-                New picks in
-              </span>
-              <div className="flex items-center gap-1 font-mono text-sm font-black">
-                <span className="rounded-lg bg-slate-950/35 px-2.5 py-1.5">
-                  {countdown.h}
-                </span>
-                <span>:</span>
-                <span className="rounded-lg bg-slate-950/35 px-2.5 py-1.5">
-                  {countdown.m}
-                </span>
-                <span>:</span>
-                <span className="rounded-lg bg-slate-950/35 px-2.5 py-1.5">
-                  {countdown.s}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
-            {dailyPicks.map((item) => (
-              <ProductCard key={item.id} item={item} compact />
-            ))}
-          </div>
-
-          <p className="mt-5 text-center text-[11px] text-rose-100/90">
-            Tap any card to check live Amazon.com pricing, Prime shipping eligibility, and stock.
-          </p>
-        </section>
-
-        {/* 6. Full Search + Filterable 40-Product Directory */}
-        <section id="directory" className="mt-14 scroll-mt-24">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-blue-600">
-                COMPLETE CURATED CATALOG
-              </span>
-              <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-                Find the right gift in seconds
-              </h2>
-            </div>
-            <span className="text-xs font-bold text-slate-500">
-              Showing {filteredProducts.length} of {PRODUCTS.length} verified picks
+        {/* Budget Filter Bar + Sort Controls */}
+        <section className="mt-5 flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Budget:
             </span>
+            {BUDGET_OPTIONS.map((opt) => {
+              const active = selectedBudget === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setSelectedBudget(opt.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                    active
+                      ? "bg-amber-400 text-slate-950 shadow-xs"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Search Bar + Filter Pills Container */}
-          <div className="mt-5 space-y-4 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
-            {/* Search Input */}
-            <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder='Search all 40 picks — try "candle", "UNO", "magnetic", "fan", or "blanket"...'
-                className="w-full rounded-full border border-slate-300 bg-slate-50 py-3 pr-10 pl-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20 focus:outline-none"
-              />
-              {searchQuery && (
+          <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-2.5 lg:border-t-0 lg:pt-0">
+            <span className="text-xs font-semibold text-slate-500">
+              Showing{" "}
+              <strong className="text-slate-900">
+                {filteredProducts.length}
+              </strong>{" "}
+              {filteredProducts.length === 1 ? "item" : "items"}
+            </span>
+
+            <div className="flex items-center gap-2">
+              {hasActiveFilters && (
                 <button
                   type="button"
-                  aria-label="Clear search"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute top-1/2 right-3.5 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 cursor-pointer"
+                  onClick={resetAll}
+                  className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
                 >
-                  <X className="h-4 w-4" />
+                  <RotateCcw className="h-3 w-3" />
+                  Reset
                 </button>
               )}
-            </div>
 
-            {/* Category Tabs + Budget Pills + Sort */}
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              {/* Category Pills */}
-              <div className="flex flex-wrap gap-2">
-                {CATEGORY_TABS.map((cat) => {
-                  const active = selectedCategory === cat.id;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
-                        active
-                          ? "bg-slate-900 text-white shadow-xs"
-                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                      }`}
-                    >
-                      {cat.id === "all" && <Sparkles className="h-3.5 w-3.5" />}
-                      {cat.id === "gifts" && <Gift className="h-3.5 w-3.5" />}
-                      {cat.id === "toys" && <ToyBrick className="h-3.5 w-3.5" />}
-                      {cat.id === "games" && <PartyPopper className="h-3.5 w-3.5" />}
-                      {cat.id === "gadgets" && <Zap className="h-3.5 w-3.5" />}
-                      {cat.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Budget + Sort */}
-              <div className="flex flex-wrap items-center gap-2">
-                {(
-                  [
-                    { id: "all", label: "All $25" },
-                    { id: "under10", label: "Under $10" },
-                    { id: "under15", label: "Under $15" },
-                    { id: "under20", label: "Under $20" },
-                  ] as const
-                ).map((b) => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => setSelectedBudget(b.id)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                      selectedBudget === b.id
-                        ? "bg-amber-400 text-slate-950"
-                        : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                    }`}
-                  >
-                    {b.label}
-                  </button>
-                ))}
-
-                <select
-                  aria-label="Sort products"
-                  value={sortMode}
-                  onChange={(e) => setSortMode(e.target.value as SortMode)}
-                  className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-slate-900 focus:outline-none cursor-pointer"
-                >
-                  <option value="featured">Editor&apos;s Order</option>
-                  <option value="budget-asc">Lowest Budget First</option>
-                  <option value="reviews-desc">Most Reviewed</option>
-                </select>
-              </div>
+              <select
+                aria-label="Sort products"
+                value={sortMode}
+                onChange={(e) => setSortMode(e.target.value as SortMode)}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 focus:border-slate-900 focus:outline-none cursor-pointer"
+              >
+                <option value="featured">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="reviews-desc">Most Reviewed</option>
+                <option value="rating-desc">Highest Rated</option>
+              </select>
             </div>
           </div>
-
-          {/* 4-Column Product Grid */}
-          {filteredProducts.length === 0 ? (
-            <div className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white py-16 text-center">
-              <p className="text-sm font-bold text-slate-600">
-                No products matched that search or filter combination.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedBudget("all");
-                  setSelectedCategory("all");
-                }}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-extrabold text-white hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Reset all filters
-              </button>
-            </div>
-          ) : (
-            <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
-              {filteredProducts.map((item) => (
-                <ProductCard key={item.id} item={item} />
-              ))}
-            </div>
-          )}
         </section>
 
-        {/* 7. 3-Card Trust Row (Matching ToysUnder) */}
-        <section className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {[
-            {
-              title: "Top-rated only (4.5★+)",
-              desc: "Every single item is backed by hundreds to tens of thousands of verified Amazon US customer reviews.",
-            },
-            {
-              title: "Hand-checked picks",
-              desc: "Zero paid brand placements or filler junk — curated for birthday parties, Secret Santa, and everyday upgrades.",
-            },
-            {
-              title: "Sorted by real budgets",
-              desc: "Jump straight to Under $10, $15, $20, or $25 so you never blow your gift budget.",
-            },
-          ].map((card) => (
-            <div
-              key={card.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+        {/* Active Category Heading */}
+        <div className="mt-7 flex flex-col justify-between gap-1 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+              {activeCategoryMeta.label}
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+              {activeCategoryMeta.description}
+            </p>
+          </div>
+          <p className="text-[11px] text-slate-400">
+            Prices verified on Amazon US ({PRICE_UPDATED_LABEL}) · subject to
+            change
+          </p>
+        </div>
+
+        {/* Clean Responsive Product Grid */}
+        {filteredProducts.length === 0 ? (
+          <div className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-white py-16 text-center">
+            <p className="text-sm font-bold text-slate-700">
+              No products match your current filter or search.
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Try raising your budget ceiling or clearing the search box.
+            </p>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
             >
-              <ShieldCheck className="h-5 w-5 text-emerald-600" />
-              <h3 className="mt-3 text-base font-extrabold text-slate-950">
-                {card.title}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                {card.desc}
+              <RotateCcw className="h-3.5 w-3.5" />
+              Show all 66 picks
+            </button>
+          </div>
+        ) : (
+          <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+            {filteredProducts.map((item) => (
+              <ProductCard key={item.id} item={item} />
+            ))}
+          </section>
+        )}
+
+        {/* Calm Weekly Newsletter Box */}
+        <section
+          id="newsletter"
+          className="mt-16 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-10"
+        >
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
+                <Mail className="h-3.5 w-3.5 text-amber-600" />
+                Free Weekly Gift Radar
+              </span>
+              <h2 className="mt-3 text-2xl font-black tracking-tight text-slate-950">
+                Get 3 hand-picked deals &amp; gift ideas every Friday
+              </h2>
+              <p className="mt-1.5 text-sm text-slate-600">
+                Short 1-minute email featuring top-rated toys, books, party
+                games, and gadgets — no spam, unsubscribe anytime.
               </p>
             </div>
-          ))}
+
+            <div className="lg:col-span-5">
+              {subStatus === "success" ? (
+                <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-900">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                  <span>You&apos;re subscribed! Watch your inbox this Friday.</span>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubscribe}
+                  className="flex flex-col gap-2.5 sm:flex-row"
+                >
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@email.com"
+                    className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={subStatus === "loading"}
+                    className="shrink-0 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-amber-400 hover:text-slate-950 disabled:opacity-60 cursor-pointer"
+                  >
+                    {subStatus === "loading" ? "Joining..." : "Subscribe Free"}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
         </section>
       </main>
 
-      {/* 8. Dark Navy Footer (Exact ToysUnder Footer Layout) */}
-      <footer className="bg-[#0f172a] text-slate-300">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <div className="flex items-center gap-2.5">
-                <span className="grid h-8 w-8 grid-cols-2 gap-0.5 rounded-lg bg-white p-0.5">
-                  <span className="rounded-[4px] bg-rose-500" />
-                  <span className="rounded-[4px] bg-amber-400" />
-                  <span className="rounded-[4px] bg-blue-600" />
-                  <span className="rounded-[4px] bg-purple-600" />
-                </span>
-                <span className="text-lg font-black tracking-tight text-white">
-                  Smart<span className="text-rose-400">Under25</span>
-                </span>
-              </div>
-              <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-400">
-                Curated gifts, kids toys, viral card games, and clever desk finds strictly under $25. Prices and stock are updated live on Amazon.com.
-              </p>
-
-              <div className="mt-5 max-w-sm">
-                <p className="text-xs font-extrabold text-white">
-                  Fresh under-$25 picks every Friday
-                </p>
-                {subStatus === "success" ? (
-                  <p className="mt-2 text-xs font-semibold text-emerald-400">
-                    Subscribed! Watch your inbox this Friday.
-                  </p>
-                ) : (
-                  <form
-                    onSubmit={handleSubscribe}
-                    className="mt-2 flex gap-2"
-                  >
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@email.com"
-                      className="flex-1 rounded-xl border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-xs text-white placeholder:text-slate-400 focus:border-amber-400 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="rounded-xl bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300 cursor-pointer"
-                    >
-                      Join Free
-                    </button>
-                  </form>
-                )}
-              </div>
+      {/* Clean Minimal Footer with Amazon Associates Disclosure */}
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl space-y-5 px-4 py-10 text-xs text-slate-500 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-amber-400">
+                <Gift className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-sm font-black text-slate-950">
+                Smart<span className="text-amber-500">Under25</span>
+              </span>
             </div>
 
-            <div className="md:col-span-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                Shop by Budget
-              </p>
-              <ul className="mt-3 space-y-2 text-xs font-semibold">
-                <li>
-                  <a
-                    href="#daily-picks"
-                    className="text-amber-400 hover:underline"
-                  >
-                    ⚡ Daily Picks
-                  </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("under10", "all")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    Under $10
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("under15", "all")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    Under $15
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("under20", "all")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    Under $20
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("all", "all")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    All Under $25
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div className="md:col-span-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-                Categories
-              </p>
-              <ul className="mt-3 space-y-2 text-xs font-semibold">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("all", "gifts")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    Birthday &amp; Gifts
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("all", "toys")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    Kids &amp; Screen-Free Toys
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("all", "games")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    Card &amp; Party Games
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => jumpToDirectory("all", "gadgets")}
-                    className="hover:text-white cursor-pointer"
-                  >
-                    Desk &amp; Tech Gadgets
-                  </button>
-                </li>
-              </ul>
+            <div className="flex flex-wrap gap-4 font-semibold text-slate-600">
+              {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(c.id);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="hover:text-slate-950 cursor-pointer"
+                >
+                  {c.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Official Amazon Associates Disclosure Box */}
-          <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 text-[11px] leading-relaxed text-slate-400">
-            <strong className="text-slate-200">Affiliate Disclosure:</strong>{" "}
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 leading-relaxed text-slate-500">
+            <strong className="text-slate-700">Affiliate Disclosure:</strong>{" "}
             SmartUnder25.com is reader-supported. As an Amazon Associate I earn
             from qualifying purchases. When you buy through links on our site,
-            we may earn a small commission at no extra cost to you. Live
-            pricing, Prime delivery eligibility, and availability are subject to
-            change on Amazon.com.
+            we may earn a small commission at no extra cost to you. Product
+            prices displayed above were checked on Amazon.com as of{" "}
+            {PRICE_UPDATED_LABEL} and are subject to change; please verify live
+            pricing and shipping availability on Amazon.com before purchasing.
           </div>
 
-          <p className="mt-6 text-center text-[11px] text-slate-500">
+          <p className="text-center text-[11px] text-slate-400">
             © {new Date().getFullYear()} SmartUnder25 · smartunder25.com
           </p>
         </div>
