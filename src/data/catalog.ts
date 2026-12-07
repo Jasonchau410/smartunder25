@@ -1,3 +1,5 @@
+import { EXTRA_PRODUCTS } from "./extraProducts";
+
 export type CategoryId = "all" | "toys" | "games" | "books" | "gifts" | "gadgets";
 export type BudgetFilterId =
   | "all"
@@ -37,10 +39,10 @@ export interface ProductItem {
 }
 
 /**
- * 66 verified real Amazon US products ($5.50 – $139.95) across 5 categories:
- * Kids Toys (15), Party & Board Games (14), Books (10), Birthday & Gifts (12), Desk & Gadgets (15).
+ * 150 verified real Amazon US products ($5.50 – $139.95) across 5 categories:
+ * Kids Toys (30), Party & Board Games (30), Books (30), Birthday & Gifts (30), Desk & Gadgets (30).
  */
-export const PRODUCTS: ProductItem[] = [
+const BASE_PRODUCTS: ProductItem[] = [
   // =====================================
   // KIDS TOYS (15 items · $6.98 – $139.95)
   // =====================================
@@ -1117,6 +1119,8 @@ export const PRODUCTS: ProductItem[] = [
     featuredRank: 26,
   },
 ];
+
+export const PRODUCTS: ProductItem[] = [...BASE_PRODUCTS, ...EXTRA_PRODUCTS];
 
 export const BUDGET_OPTIONS: {
   id: BudgetFilterId;

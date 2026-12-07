@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   ChevronRight,
   Gift,
@@ -17,7 +16,7 @@ import {
   getGuideBySlug,
   getGuideProducts,
 } from "@/data/guides";
-import { PRICE_UPDATED_LABEL, buildAmazonUrl } from "@/data/catalog";
+import { PRICE_UPDATED_LABEL, PRODUCTS, buildAmazonUrl } from "@/data/catalog";
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -85,7 +84,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
               href="/"
               className="rounded-full px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950"
             >
-              All 66 Picks
+              All {PRODUCTS.length} Picks
             </Link>
             <Link
               href="/guides"
@@ -213,8 +212,8 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                         rel="noopener noreferrer sponsored"
                         className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
                       >
-                        Amazon
-                        <ArrowUpRight className="h-3 w-3" />
+                        See it
+                        <ArrowRight className="h-3 w-3" />
                       </a>
                     </td>
                   </tr>
@@ -298,8 +297,8 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                         rel="noopener noreferrer sponsored"
                         className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
                       >
-                        Check on Amazon
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        See it
+                        <ArrowRight className="h-3.5 w-3.5" />
                       </a>
                     </div>
                   </div>

@@ -4,7 +4,6 @@ import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Check,
   CheckCircle2,
@@ -133,8 +132,8 @@ function ProductCard({ item }: { item: ProductItem }) {
             rel="noopener noreferrer sponsored"
             className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2.5 text-xs font-extrabold text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
           >
-            Amazon
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            See it
+            <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </div>
       </div>
@@ -142,11 +141,14 @@ function ProductCard({ item }: { item: ProductItem }) {
   );
 }
 
+const PAGE_SIZE = 24;
+
 export function SmartUnder25App() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
   const [selectedBudget, setSelectedBudget] = useState<BudgetFilterId>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("featured");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [copied, setCopied] = useState(false);
 
   // Newsletter state
@@ -215,7 +217,21 @@ export function SmartUnder25App() {
     setSelectedBudget("all");
     setSearchQuery("");
     setSortMode("featured");
+    setVisibleCount(PAGE_SIZE);
   };
+
+  const handleCategoryChange = (cat: CategoryId) => {
+    setSelectedCategory(cat);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleBudgetChange = (budget: BudgetFilterId) => {
+    setSelectedBudget(budget);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const visibleProducts = filteredProducts.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filteredProducts.length - visibleCount);
 
   const handleShare = async () => {
     const url =
@@ -290,8 +306,11 @@ export function SmartUnder25App() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder='Search 66 picks — "LEGO", "UNO", "cookbook", "lamp"...'
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              placeholder={`Search ${PRODUCTS.length} picks — "LEGO", "UNO", "cookbook", "lamp"...`}
               className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:bg-white focus:outline-none"
             />
             {searchQuery && (
@@ -349,7 +368,7 @@ export function SmartUnder25App() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                <span>66 Hand-Picked Amazon US Bestsellers · 4.5★+ Only</span>
+                <span>{PRODUCTS.length} Hand-Picked Amazon US Bestsellers · 4.5★+ Only</span>
               </div>
               <h1 className="mt-3.5 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[42px] leading-[1.12]">
                 Find the right gift fast —{" "}
@@ -368,8 +387,11 @@ export function SmartUnder25App() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder='Search 66 picks — "LEGO", "UNO", "book"...'
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                placeholder={`Search ${PRODUCTS.length} picks — "LEGO", "UNO", "book"...`}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
               />
               {searchQuery && (
@@ -387,7 +409,9 @@ export function SmartUnder25App() {
             {/* Quick Trust Stats (Desktop) */}
             <div className="hidden shrink-0 items-center gap-6 border-l border-slate-100 pl-6 lg:flex">
               <div>
-                <div className="text-2xl font-black text-slate-950">66</div>
+                <div className="text-2xl font-black text-slate-950">
+                  {PRODUCTS.length}
+                </div>
                 <div className="text-xs font-medium text-slate-500">
                   Verified Picks
                 </div>
@@ -416,7 +440,7 @@ export function SmartUnder25App() {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
+                  onClick={() => handleCategoryChange(cat.id)}
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     active
                       ? "bg-slate-900 text-white shadow-sm"
@@ -455,7 +479,7 @@ export function SmartUnder25App() {
                 <button
                   key={opt.id}
                   type="button"
-                  onClick={() => setSelectedBudget(opt.id)}
+                  onClick={() => handleBudgetChange(opt.id)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                     active
                       ? "bg-amber-400 text-slate-950 shadow-xs"
@@ -536,15 +560,37 @@ export function SmartUnder25App() {
               className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Show all 66 picks
+              Show all {PRODUCTS.length} picks
             </button>
           </div>
         ) : (
-          <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
-            {filteredProducts.map((item) => (
-              <ProductCard key={item.id} item={item} />
-            ))}
-          </section>
+          <>
+            <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+              {visibleProducts.map((item) => (
+                <ProductCard key={item.id} item={item} />
+              ))}
+            </section>
+
+            {remainingCount > 0 && (
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-extrabold text-white shadow-xs transition-all hover:bg-amber-400 hover:text-slate-950 active:scale-95 cursor-pointer"
+                >
+                  Load more picks ({remainingCount} left)
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredProducts.length)}
+                  className="rounded-full border border-slate-200 bg-white px-5 py-3 text-xs font-bold text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 cursor-pointer"
+                >
+                  Show all {filteredProducts.length}
+                </button>
+              </div>
+            )}
+          </>
         )}
 
         {/* Popular Gift Guides Strip */}
@@ -685,7 +731,7 @@ export function SmartUnder25App() {
                   key={c.id}
                   type="button"
                   onClick={() => {
-                    setSelectedCategory(c.id);
+                    handleCategoryChange(c.id);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   className="hover:text-slate-950 cursor-pointer"

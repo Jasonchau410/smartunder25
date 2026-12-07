@@ -6,7 +6,7 @@ import {
   GUIDE_GROUPS,
   getGuideProducts,
 } from "@/data/guides";
-import { PRICE_UPDATED_LABEL } from "@/data/catalog";
+import { PRICE_UPDATED_LABEL, PRODUCTS } from "@/data/catalog";
 
 export const metadata: Metadata = {
   title: "Gift Guides Hub | SmartUnder25.com — 18 Curated Amazon Buying Guides",
@@ -39,7 +39,7 @@ export default function GuidesHubPage() {
               href="/"
               className="rounded-full px-3.5 py-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
             >
-              Browse All 66 Picks
+              Browse All {PRODUCTS.length} Picks
             </Link>
             <Link
               href="/guides"
