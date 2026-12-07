@@ -10,7 +10,8 @@ import {
   Star,
   Wand2,
 } from "lucide-react";
-import { PRODUCTS, buildAmazonUrl, type ProductItem } from "@/data/catalog";
+import { PRODUCTS, type ProductItem } from "@/data/catalog";
+import { AmazonLink } from "@/components/AmazonLink";
 
 type RecipientKey = "kids" | "friends" | "coworker" | "tech";
 type FinderBudgetKey = "10" | "25" | "50" | "150";
@@ -306,16 +307,17 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
       <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
         {picks.map((item, idx) => {
           const isSaved = savedAsins.includes(item.asin);
-          const href = buildAmazonUrl(item.asin);
           return (
             <div
               key={item.id}
               className="group flex items-center gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs transition-all hover:border-slate-300 hover:shadow-md"
             >
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
+              <AmazonLink
+                asin={item.asin}
+                title={item.title}
+                priceUsd={item.priceUsd}
+                category={item.category}
+                placement="gift_finder"
                 className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-2"
               >
                 <img
@@ -326,7 +328,7 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
                 <span className="absolute top-1 left-1 rounded-md bg-slate-900 px-1.5 py-0.5 text-[10px] font-black text-amber-400">
                   #{idx + 1}
                 </span>
-              </a>
+              </AmazonLink>
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
@@ -350,28 +352,32 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
                   </button>
                 </div>
 
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
+                <AmazonLink
+                  asin={item.asin}
+                  title={item.title}
+                  priceUsd={item.priceUsd}
+                  category={item.category}
+                  placement="gift_finder"
                   className="mt-1 line-clamp-2 text-xs font-extrabold leading-snug text-slate-900 hover:text-blue-700"
                 >
                   {item.title}
-                </a>
+                </AmazonLink>
 
                 <div className="mt-2.5 flex items-center justify-between gap-2">
                   <span className="text-base font-black text-slate-950">
                     ${item.priceUsd.toFixed(2)}
                   </span>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
+                  <AmazonLink
+                    asin={item.asin}
+                    title={item.title}
+                    priceUsd={item.priceUsd}
+                    category={item.category}
+                    placement="gift_finder"
                     className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-950 hover:bg-amber-300"
                   >
                     See it
                     <ArrowRight className="h-3 w-3" />
-                  </a>
+                  </AmazonLink>
                 </div>
               </div>
             </div>
@@ -391,23 +397,27 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
               </span>
               <span className="text-emerald-900">
                 Pair{" "}
-                <a
-                  href={buildAmazonUrl(under25Bundle.a.asin)}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
+                <AmazonLink
+                  asin={under25Bundle.a.asin}
+                  title={under25Bundle.a.title}
+                  priceUsd={under25Bundle.a.priceUsd}
+                  category={under25Bundle.a.category}
+                  placement="gift_finder_combo"
                   className="font-bold underline decoration-emerald-400 hover:text-slate-950"
                 >
                   {under25Bundle.a.title} (${under25Bundle.a.priceUsd.toFixed(2)})
-                </a>{" "}
+                </AmazonLink>{" "}
                 +{" "}
-                <a
-                  href={buildAmazonUrl(under25Bundle.b.asin)}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
+                <AmazonLink
+                  asin={under25Bundle.b.asin}
+                  title={under25Bundle.b.title}
+                  priceUsd={under25Bundle.b.priceUsd}
+                  category={under25Bundle.b.category}
+                  placement="gift_finder_combo"
                   className="font-bold underline decoration-emerald-400 hover:text-slate-950"
                 >
                   {under25Bundle.b.title} (${under25Bundle.b.priceUsd.toFixed(2)})
-                </a>
+                </AmazonLink>
               </span>
             </div>
           </div>

@@ -17,6 +17,7 @@ import {
   getGuideProducts,
 } from "@/data/guides";
 import { PRICE_UPDATED_LABEL, PRODUCTS, buildAmazonUrl } from "@/data/catalog";
+import { AmazonLink } from "@/components/AmazonLink";
 import { SiteFooter } from "@/components/SiteFooter";
 
 interface GuidePageProps {
@@ -272,11 +273,14 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                   { label: "Best Budget", item: budgetPick },
                   { label: "Most Reviewed", item: mostReviewedPick },
                 ].map((slot) => (
-                  <a
+                  <AmazonLink
                     key={slot.label}
-                    href={buildAmazonUrl(slot.item.asin)}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
+                    asin={slot.item.asin}
+                    title={slot.item.title}
+                    priceUsd={slot.item.priceUsd}
+                    category={slot.item.category}
+                    placement="guide_quick_winner"
+                    guideSlug={guide.slug}
                     className="flex items-center justify-between gap-2 rounded-xl border border-amber-200/90 bg-white px-3.5 py-2.5 text-xs transition-all hover:border-slate-900"
                   >
                     <div className="min-w-0">
@@ -290,7 +294,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                     <span className="shrink-0 font-black text-slate-950">
                       ${slot.item.priceUsd.toFixed(2)}
                     </span>
-                  </a>
+                  </AmazonLink>
                 ))}
               </div>
             )}
@@ -332,15 +336,18 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                       ${item.priceUsd.toFixed(2)}
                     </td>
                     <td className="px-5 py-3 text-right whitespace-nowrap">
-                      <a
-                        href={buildAmazonUrl(item.asin)}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
+                      <AmazonLink
+                        asin={item.asin}
+                        title={item.title}
+                        priceUsd={item.priceUsd}
+                        category={item.category}
+                        placement="guide_table"
+                        guideSlug={guide.slug}
                         className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
                       >
                         See it
                         <ArrowRight className="h-3 w-3" />
-                      </a>
+                      </AmazonLink>
                     </td>
                   </tr>
                 ))}
@@ -355,17 +362,18 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             Every Pick in This Guide
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
-            {items.map((item, idx) => {
-              const href = buildAmazonUrl(item.asin);
-              return (
+            {items.map((item, idx) => (
                 <article
                   key={item.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
+                  <AmazonLink
+                    asin={item.asin}
+                    title={item.title}
+                    priceUsd={item.priceUsd}
+                    category={item.category}
+                    placement="guide_card"
+                    guideSlug={guide.slug}
                     className="relative flex aspect-[4/3] items-center justify-center bg-white p-5"
                   >
                     <img
@@ -380,7 +388,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                     <span className="absolute top-3 right-3 rounded-full border border-slate-200 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
                       {item.audienceTag}
                     </span>
-                  </a>
+                  </AmazonLink>
 
                   <div className="flex flex-1 flex-col border-t border-slate-100 p-4 sm:p-5">
                     <div className="flex items-center justify-between text-xs">
@@ -393,14 +401,17 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                       </span>
                     </div>
 
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
+                    <AmazonLink
+                      asin={item.asin}
+                      title={item.title}
+                      priceUsd={item.priceUsd}
+                      category={item.category}
+                      placement="guide_card"
+                      guideSlug={guide.slug}
                       className="mt-2 text-base font-extrabold leading-snug text-slate-950 hover:text-blue-700"
                     >
                       {item.title}
-                    </a>
+                    </AmazonLink>
 
                     <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
                       {item.blurb}
@@ -417,20 +428,22 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                         </div>
                       </div>
 
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
+                      <AmazonLink
+                        asin={item.asin}
+                        title={item.title}
+                        priceUsd={item.priceUsd}
+                        category={item.category}
+                        placement="guide_card"
+                        guideSlug={guide.slug}
                         className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
                       >
                         See it
                         <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
+                      </AmazonLink>
                     </div>
                   </div>
                 </article>
-              );
-            })}
+              ))}
           </div>
         </section>
 

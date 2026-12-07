@@ -28,12 +28,12 @@ import {
   CATEGORIES,
   PRICE_UPDATED_LABEL,
   PRODUCTS,
-  buildAmazonUrl,
   type BudgetFilterId,
   type CategoryId,
   type ProductItem,
   type SortMode,
 } from "@/data/catalog";
+import { AmazonLink } from "@/components/AmazonLink";
 import { GiftFinder } from "@/components/GiftFinder";
 import { GIFT_GUIDES } from "@/data/guides";
 
@@ -72,16 +72,16 @@ function ProductCard({
   isSaved: boolean;
   onToggleSave: (asin: string) => void;
 }) {
-  const href = buildAmazonUrl(item.asin);
-
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
       {/* Clickable Image Stage */}
       <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-white p-5">
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
+        <AmazonLink
+          asin={item.asin}
+          title={item.title}
+          priceUsd={item.priceUsd}
+          category={item.category}
+          placement="home_grid"
           className="flex h-full w-full items-center justify-center"
         >
           <img
@@ -90,7 +90,7 @@ function ProductCard({
             loading="lazy"
             className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
-        </a>
+        </AmazonLink>
 
         {/* Audience Tag */}
         <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-slate-200/80 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 backdrop-blur-xs">
@@ -132,14 +132,16 @@ function ProductCard({
         </div>
 
         {/* Title */}
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
+        <AmazonLink
+          asin={item.asin}
+          title={item.title}
+          priceUsd={item.priceUsd}
+          category={item.category}
+          placement="home_grid"
           className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 sm:text-[15px]"
         >
           {item.title}
-        </a>
+        </AmazonLink>
 
         {/* Concise Description */}
         <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-500">
@@ -158,15 +160,17 @@ function ProductCard({
             </div>
           </div>
 
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+          <AmazonLink
+            asin={item.asin}
+            title={item.title}
+            priceUsd={item.priceUsd}
+            category={item.category}
+            placement="home_grid"
             className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2.5 text-xs font-extrabold text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
           >
             See it
             <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+          </AmazonLink>
         </div>
       </div>
     </article>
@@ -978,10 +982,12 @@ export function SmartUnder25App() {
                       key={item.asin}
                       className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3"
                     >
-                      <a
-                        href={buildAmazonUrl(item.asin)}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
+                      <AmazonLink
+                        asin={item.asin}
+                        title={item.title}
+                        priceUsd={item.priceUsd}
+                        category={item.category}
+                        placement="shortlist_drawer"
                         className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 border border-slate-100"
                       >
                         <img
@@ -989,30 +995,34 @@ export function SmartUnder25App() {
                           alt={item.title}
                           className="h-full w-full object-contain"
                         />
-                      </a>
+                      </AmazonLink>
                       <div className="min-w-0 flex-1">
-                        <a
-                          href={buildAmazonUrl(item.asin)}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
+                        <AmazonLink
+                          asin={item.asin}
+                          title={item.title}
+                          priceUsd={item.priceUsd}
+                          category={item.category}
+                          placement="shortlist_drawer"
                           className="line-clamp-2 text-xs font-bold text-slate-900 hover:text-blue-700"
                         >
                           {item.title}
-                        </a>
+                        </AmazonLink>
                         <div className="mt-1.5 flex items-center justify-between">
                           <span className="text-sm font-black text-slate-950">
                             {formatPrice(item.priceUsd)}
                           </span>
                           <div className="flex items-center gap-1.5">
-                            <a
-                              href={buildAmazonUrl(item.asin)}
-                              target="_blank"
-                              rel="noopener noreferrer sponsored"
+                            <AmazonLink
+                              asin={item.asin}
+                              title={item.title}
+                              priceUsd={item.priceUsd}
+                              category={item.category}
+                              placement="shortlist_drawer"
                               className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:bg-amber-300"
                             >
                               See it
                               <ArrowRight className="h-3 w-3" />
-                            </a>
+                            </AmazonLink>
                             <button
                               type="button"
                               aria-label="Remove item"
