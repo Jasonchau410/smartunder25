@@ -69,7 +69,7 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
       }
 
       if (budgetDef && budgetDef.id !== "all") {
-        const price = locale === "en" ? item.priceUsd : item.priceHkd;
+        const price = locale === "en" ? item.tierUsd : item.tierHkd;
         const min = "minPrice" in budgetDef ? budgetDef.minPrice : 0;
         if (price > budgetDef.maxPrice || price < min) {
           return false;
@@ -81,9 +81,7 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
 
     return [...list].sort((a, b) => {
       if (sortMode === "price-asc") {
-        return locale === "en"
-          ? a.priceUsd - b.priceUsd
-          : a.priceHkd - b.priceHkd;
+        return locale === "en" ? a.tierUsd - b.tierUsd : a.tierHkd - b.tierHkd;
       }
       if (sortMode === "rating-desc") {
         return b.rating - a.rating || a.featuredRank - b.featuredRank;
@@ -326,16 +324,9 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
           <section className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => {
               const localized = item[locale];
-              const priceLabel =
-                locale === "en" ? `$${item.priceUsd}` : `HK$${item.priceHkd}`;
-              const origPriceLabel =
-                locale === "en"
-                  ? item.originalPriceUsd
-                    ? `$${item.originalPriceUsd}`
-                    : null
-                  : item.originalPriceHkd
-                    ? `HK$${item.originalPriceHkd}`
-                    : null;
+              const priceTierPill = t.priceTierLabel(
+                locale === "en" ? item.tierUsd : item.tierHkd
+              );
               const categoryLabel =
                 t.categories.find((c) => c.id === item.category)?.label ?? "";
 
@@ -358,9 +349,9 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
                       {localized.badge}
                     </span>
 
-                    {/* Top Right Price Pill */}
-                    <span className="absolute top-3 right-3 rounded-full bg-white/95 px-3 py-1 text-sm font-black text-gray-950 shadow-sm backdrop-blur-xs">
-                      {priceLabel}
+                    {/* Top Right Budget Tier Pill (Amazon Associates Compliant) */}
+                    <span className="absolute top-3 right-3 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-gray-950 shadow-sm backdrop-blur-xs">
+                      {priceTierPill}
                     </span>
                   </div>
 
@@ -399,11 +390,9 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
                         </span>
                       </div>
 
-                      {origPriceLabel && (
-                        <span className="text-[11px] font-semibold text-gray-400 line-through">
-                          {origPriceLabel}
-                        </span>
-                      )}
+                      <span className="text-[11px] font-semibold text-amber-700">
+                        {priceTierPill}
+                      </span>
                     </div>
 
                     {/* Why It Wins */}
@@ -426,6 +415,9 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
                         </span>
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
+                      <p className="mt-1.5 text-center text-[11px] text-gray-400">
+                        {t.livePriceHint}
+                      </p>
                     </div>
                   </div>
                 </article>
