@@ -36,6 +36,7 @@ function matchesRecipient(item: ProductItem, recipient: RecipientKey): boolean {
   }
   if (recipient === "coworker") {
     return (
+      item.category === "fidget" ||
       hay.includes("coworker") ||
       hay.includes("office") ||
       hay.includes("wfh") ||
@@ -47,6 +48,7 @@ function matchesRecipient(item: ProductItem, recipient: RecipientKey): boolean {
   if (recipient === "tech") {
     return (
       item.category === "gadgets" ||
+      item.category === "fidget" ||
       hay.includes("tech") ||
       hay.includes("gamer") ||
       hay.includes("lego") ||
@@ -80,6 +82,7 @@ function matchesVibe(item: ProductItem, vibe: VibeKey): boolean {
   if (vibe === "practical") {
     return (
       item.category === "gadgets" ||
+      item.category === "fidget" ||
       hay.includes("charger") ||
       hay.includes("stand") ||
       hay.includes("blanket") ||

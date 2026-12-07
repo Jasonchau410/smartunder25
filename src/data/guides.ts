@@ -278,6 +278,18 @@ export const GIFT_GUIDES: GiftGuide[] = [
       ].includes(p.id),
   },
   {
+    slug: "best-wfh-stress-relief-desk-toys",
+    group: "category",
+    title: "Best WFH Stress-Relief & Desk Fidget Toys for Adults",
+    shortTitle: "WFH Stress-Relief Toys",
+    eyebrow: "WFH Stress Relief",
+    description:
+      "Silent rollers, weighted infinity cubes, magnetic sliders, tactile keycap clickers, and mini Zen gardens built for calm focus during long remote workdays.",
+    quickAnswer:
+      "For zero noise on Zoom calls, grab the ONO Roller ($40.00) or Speks Odds Magnetic Balls ($24.95). Under $10, the classic Infinity Cube ($9.99, 23K+ reviews) and 4-Key Mechanical Clicker ($6.99) are unbeatable.",
+    filter: (p) => p.category === "fidget",
+  },
+  {
     slug: "best-gift-books-kids-and-adults",
     group: "category",
     title: "Best Gift Books for Kids & Adults",

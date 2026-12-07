@@ -1,6 +1,14 @@
 import { EXTRA_PRODUCTS } from "./extraProducts";
+import { WFH_FIDGET_PRODUCTS } from "./wfhFidgetProducts";
 
-export type CategoryId = "all" | "toys" | "games" | "books" | "gifts" | "gadgets";
+export type CategoryId =
+  | "all"
+  | "toys"
+  | "games"
+  | "books"
+  | "fidget"
+  | "gifts"
+  | "gadgets";
 export type BudgetFilterId =
   | "under25"
   | "under10"
@@ -1119,7 +1127,11 @@ const BASE_PRODUCTS: ProductItem[] = [
   },
 ];
 
-export const PRODUCTS: ProductItem[] = [...BASE_PRODUCTS, ...EXTRA_PRODUCTS];
+export const PRODUCTS: ProductItem[] = [
+  ...BASE_PRODUCTS,
+  ...WFH_FIDGET_PRODUCTS,
+  ...EXTRA_PRODUCTS,
+];
 
 export const BUDGET_OPTIONS: {
   id: BudgetFilterId;
@@ -1131,7 +1143,7 @@ export const BUDGET_OPTIONS: {
   { id: "under10", label: "Under $10", maxPrice: 10 },
   { id: "under50", label: "Under $50", maxPrice: 50 },
   { id: "upgrades", label: "Upgrades ($25–$150)", minPrice: 25.01, maxPrice: 150 },
-  { id: "all", label: "All 150 ($5–$150)", maxPrice: 150 },
+  { id: "all", label: "All 170 ($5–$150)", maxPrice: 150 },
 ];
 
 export const CATEGORIES: {
@@ -1144,7 +1156,7 @@ export const CATEGORIES: {
     id: "all",
     label: "All Picks",
     shortLabel: "All",
-    description: "Every curated find across all 5 categories, from $5.50 to $139.95.",
+    description: "Every curated find across all 6 categories, from $5.50 to $139.95.",
   },
   {
     id: "toys",
@@ -1163,6 +1175,12 @@ export const CATEGORIES: {
     label: "Books",
     shortLabel: "Books",
     description: "Bestselling kids hardcovers, cookbooks, travel guides & fun gift reads.",
+  },
+  {
+    id: "fidget",
+    label: "WFH Stress Relief",
+    shortLabel: "WFH Relief",
+    description: "Silent rollers, infinity cubes, magnetic sliders, clickers & mini Zen gardens for calm focus.",
   },
   {
     id: "gifts",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Brain,
   Check,
   CheckCircle2,
   Compass,
@@ -36,12 +37,14 @@ import {
   type SortMode,
 } from "@/data/catalog";
 import { GiftFinder } from "@/components/GiftFinder";
+import { GIFT_GUIDES } from "@/data/guides";
 
 const CATEGORY_ICONS: Record<CategoryId, typeof Sparkles> = {
   all: Sparkles,
   toys: ToyBrick,
   games: PartyPopper,
   books: BookOpen,
+  fidget: Brain,
   gifts: Gift,
   gadgets: Zap,
 };
@@ -50,6 +53,7 @@ const CATEGORY_BADGE_COLORS: Record<Exclude<CategoryId, "all">, string> = {
   toys: "bg-sky-50 text-sky-700 border-sky-200/80",
   games: "bg-violet-50 text-violet-700 border-violet-200/80",
   books: "bg-amber-50 text-amber-800 border-amber-200/80",
+  fidget: "bg-teal-50 text-teal-700 border-teal-200/80",
   gifts: "bg-rose-50 text-rose-700 border-rose-200/80",
   gadgets: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
 };
@@ -273,6 +277,7 @@ export function SmartUnder25App() {
       toys: 0,
       games: 0,
       books: 0,
+      fidget: 0,
       gifts: 0,
       gadgets: 0,
     };
@@ -582,7 +587,9 @@ export function SmartUnder25App() {
                 </div>
               </div>
               <div>
-                <div className="text-2xl font-black text-slate-950">18</div>
+                <div className="text-2xl font-black text-slate-950">
+                  {GIFT_GUIDES.length}
+                </div>
                 <div className="text-xs font-medium text-slate-500">
                   Gift Guides
                 </div>
@@ -791,7 +798,7 @@ export function SmartUnder25App() {
               href="/guides"
               className="inline-flex items-center gap-1 text-xs font-extrabold text-blue-700 hover:underline"
             >
-              View all 18 Gift Guides
+              View all {GIFT_GUIDES.length} Gift Guides
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -799,14 +806,14 @@ export function SmartUnder25App() {
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
+                slug: "best-wfh-stress-relief-desk-toys",
+                tag: "New · WFH",
+                title: "WFH Stress-Relief & Desk Fidget Toys",
+              },
+              {
                 slug: "best-kids-birthday-party-gifts",
                 tag: "Birthday",
                 title: "Kids' Birthday Party Gifts Under $25",
-              },
-              {
-                slug: "best-white-elephant-and-secret-santa-gifts",
-                tag: "Office & Holiday",
-                title: "White Elephant & Secret Santa Picks",
               },
               {
                 slug: "best-party-and-card-games",
@@ -1049,7 +1056,7 @@ export function SmartUnder25App() {
 
             <div className="flex flex-wrap gap-4 font-semibold text-slate-600">
               <Link href="/guides" className="text-amber-600 hover:underline">
-                Gift Guides (18)
+                Gift Guides ({GIFT_GUIDES.length})
               </Link>
               {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
                 <button
