@@ -6,12 +6,21 @@ import {
   GUIDE_GROUPS,
   getGuideProducts,
 } from "@/data/guides";
-import { PRICE_UPDATED_LABEL, PRODUCTS } from "@/data/catalog";
+import { PRODUCTS } from "@/data/catalog";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Gift Guides Hub | SmartUnder25.com — 18 Curated Amazon Buying Guides",
-  description:
-    "Browse 18 hand-checked gift guides organized by budget ($10 to $150), occasion, category, and age — covering Kids Toys, Party Games, Books, and Desk Gadgets.",
+  title: `Gift Guides Hub | SmartUnder25.com — ${GIFT_GUIDES.length} Curated Amazon Buying Guides`,
+  description: `Browse ${GIFT_GUIDES.length} hand-checked gift guides organized by budget ($10 to $150), occasion, category, and age — covering Kids Toys, Party Games, Books, WFH Stress Relief, and Desk Gadgets.`,
+  alternates: {
+    canonical: "/guides",
+  },
+  openGraph: {
+    title: `Gift Guides Hub — ${GIFT_GUIDES.length} Curated Amazon Buying Guides | SmartUnder25.com`,
+    description: `Browse ${GIFT_GUIDES.length} hand-checked gift guides organized by budget ($10 to $150), occasion, category, and age.`,
+    url: "https://www.smartunder25.com/guides",
+    type: "website",
+  },
 };
 
 export default function GuidesHubPage() {
@@ -175,19 +184,7 @@ export default function GuidesHubPage() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl space-y-3 px-4 py-8 text-xs text-slate-500 sm:px-6">
-          <p>
-            <strong className="text-slate-700">Affiliate Disclosure:</strong>{" "}
-            As an Amazon Associate I earn from qualifying purchases. Prices
-            shown were verified on Amazon.com as of {PRICE_UPDATED_LABEL} and
-            are subject to change.
-          </p>
-          <p className="text-[11px] text-slate-400">
-            © {new Date().getFullYear()} SmartUnder25 · smartunder25.com
-          </p>
-        </div>
-      </footer>
+      <SiteFooter maxWidth="max-w-7xl" />
     </div>
   );
 }

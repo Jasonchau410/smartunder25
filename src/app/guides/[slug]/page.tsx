@@ -17,6 +17,7 @@ import {
   getGuideProducts,
 } from "@/data/guides";
 import { PRICE_UPDATED_LABEL, PRODUCTS, buildAmazonUrl } from "@/data/catalog";
+import { SiteFooter } from "@/components/SiteFooter";
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -37,11 +38,22 @@ export async function generateMetadata({
   return {
     title: `${guide.title} | SmartUnder25.com`,
     description: guide.description,
+    alternates: {
+      canonical: `/guides/${guide.slug}`,
+    },
     openGraph: {
       title: `${guide.title} — SmartUnder25.com`,
       description: guide.description,
-      url: `https://smartunder25.com/guides/${guide.slug}`,
+      url: `https://www.smartunder25.com/guides/${guide.slug}`,
       type: "article",
+      images: [
+        {
+          url: "/og-cover.png",
+          width: 1600,
+          height: 900,
+          alt: `${guide.title} — SmartUnder25.com`,
+        },
+      ],
     },
   };
 }
@@ -65,8 +77,108 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
     3
   );
 
+  const minPrice = items.length
+    ? Math.min(...items.map((i) => i.priceUsd))
+    : 0;
+  const maxPrice = items.length
+    ? Math.max(...items.map((i) => i.priceUsd))
+    : 0;
+
+  const faqs = [
+    {
+      question: `What is the #1 recommended pick in "${guide.shortTitle}"?`,
+      answer: guide.quickAnswer,
+    },
+    ...(budgetPick && mostReviewedPick
+      ? [
+          {
+            question: `What is the best budget option and most-reviewed pick in this guide?`,
+            answer: `The most affordable pick is ${budgetPick.title} at $${budgetPick.priceUsd.toFixed(2)} (${budgetPick.rating.toFixed(1)}★), while the most reviewed crowd favorite is ${mostReviewedPick.title} with ${mostReviewedPick.reviewsDisplay} verified Amazon buyer reviews ($${mostReviewedPick.priceUsd.toFixed(2)}). All ${items.length} picks in this guide range from $${minPrice.toFixed(2)} to $${maxPrice.toFixed(2)}.`,
+          },
+        ]
+      : []),
+    {
+      question: "How does SmartUnder25 choose products for this buying guide?",
+      answer: `Every item on SmartUnder25.com is independently hand-selected for high verified Amazon US buyer ratings (typically 4.5★+), proven review depth, and practical gift appeal — with zero paid brand placements. Prices were checked on Amazon.com as of ${PRICE_UPDATED_LABEL} and may change.`,
+    },
+  ];
+
+  const guideSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.smartunder25.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Gift Guides",
+            item: "https://www.smartunder25.com/guides",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: guide.shortTitle,
+            item: `https://www.smartunder25.com/guides/${guide.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: guide.title,
+        description: guide.description,
+        url: `https://www.smartunder25.com/guides/${guide.slug}`,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "Product",
+            name: item.title,
+            description: item.blurb,
+            image: item.imageUrl,
+            sku: item.asin,
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "USD",
+              price: item.priceUsd.toFixed(2),
+              availability: "https://schema.org/InStock",
+              url: buildAmazonUrl(item.asin),
+            },
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: item.rating.toFixed(1),
+              reviewCount: item.reviewsNum,
+            },
+          },
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(guideSchema) }}
+      />
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -127,6 +239,20 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
 
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {guide.description}
+          </p>
+
+          {/* Above-the-First-Link FTC & Amazon Associates Disclosure */}
+          <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+            <strong className="text-slate-700">Reader-supported:</strong> As an
+            Amazon Associate I earn from qualifying purchases at no extra cost
+            to you.{" "}
+            <Link
+              href="/affiliate-disclosure"
+              className="font-semibold text-slate-700 underline hover:text-slate-950"
+            >
+              Affiliate Disclosure
+            </Link>
+            .
           </p>
 
           {/* ToysUnder-Style "QUICK ANSWER" Box */}
@@ -308,6 +434,25 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           </div>
         </section>
 
+        {/* Frequently Asked Questions (Direct Answers for Readers & AI Search) */}
+        <section className="mt-12 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+          <h2 className="text-lg font-black tracking-tight text-slate-950 sm:text-xl">
+            Frequently Asked Questions
+          </h2>
+          <div className="mt-4 divide-y divide-slate-100">
+            {faqs.map((faq) => (
+              <div key={faq.question} className="py-4 first:pt-1 last:pb-0">
+                <h3 className="text-sm font-extrabold text-slate-900">
+                  {faq.question}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Related Guides */}
         <section className="mt-14 border-t border-slate-200 pt-10">
           <div className="flex items-center justify-between">
@@ -346,19 +491,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl space-y-2 px-4 py-8 text-xs text-slate-500 sm:px-6">
-          <p>
-            <strong className="text-slate-700">Affiliate Disclosure:</strong>{" "}
-            SmartUnder25.com is reader-supported. As an Amazon Associate I earn
-            from qualifying purchases. Prices shown were verified on Amazon.com
-            as of {PRICE_UPDATED_LABEL} and are subject to change.
-          </p>
-          <p className="text-[11px] text-slate-400">
-            © {new Date().getFullYear()} SmartUnder25 · smartunder25.com
-          </p>
-        </div>
-      </footer>
+      <SiteFooter maxWidth="max-w-6xl" />
     </div>
   );
 }

@@ -3,20 +3,72 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.smartunder25.com"),
   title: "SmartUnder25.com | 170 Curated Gifts, Kids Toys, Party Games, Books & WFH Stress Relief",
   description:
     "Browse 170 hand-picked, top-rated Amazon US bestsellers across Kids Toys, Party & Board Games, Books, WFH Stress Relief, Birthday Gifts, and Desk Gadgets — from $5 to $150.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "SmartUnder25.com — 170 Curated Amazon Picks Across Toys, Games, Books & WFH Relief",
     description:
       "Clean, fast gift discovery sorted by category and budget ($10 to $150) with verified ratings, 10-second Gift Finder, and real prices.",
-    url: "https://smartunder25.com",
+    url: "https://www.smartunder25.com",
     siteName: "SmartUnder25",
     type: "website",
+    images: [
+      {
+        url: "/og-cover.png",
+        width: 1600,
+        height: 900,
+        alt: "SmartUnder25.com — 10-Second Gift Finder & 170 Hand-Picked Amazon Gifts",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@smartunder25",
+    creator: "@smartunder25",
+    title: "SmartUnder25.com — 10-Second Gift Finder & 170 Curated Amazon Picks",
+    description:
+      "Stop scrolling past sponsored junk. Find top-rated gifts, kids toys, party games, books & WFH stress-relief toys under $25 in 10 seconds.",
+    images: ["/og-cover.png"],
   },
   other: {
     "p:domain_verify": "d6128c19a6489b84915176483d526a1d",
   },
+};
+
+const SITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.smartunder25.com/#organization",
+      name: "SmartUnder25",
+      url: "https://www.smartunder25.com",
+      logo: "https://www.smartunder25.com/og-cover.png",
+      description:
+        "Independent gift discovery website and 10-second Gift Finder curating 170+ top-rated Amazon US gifts, kids toys, party games, books, and WFH stress-relief desk toys.",
+      sameAs: [
+        "https://x.com/smartunder25",
+        "https://www.facebook.com/profile.php?id=61597530621563",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.smartunder25.com/#website",
+      url: "https://www.smartunder25.com",
+      name: "SmartUnder25",
+      description:
+        "10-Second Interactive Gift Finder and 19 curated Amazon US buying guides across Kids Toys, Party Games, Books, WFH Stress Relief, Birthday Gifts, and Desk Gadgets.",
+      publisher: {
+        "@id": "https://www.smartunder25.com/#organization",
+      },
+      inLanguage: "en-US",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -27,6 +79,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen antialiased selection:bg-amber-300 selection:text-gray-950">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_SCHEMA) }}
+        />
         {children}
         <Analytics />
       </body>

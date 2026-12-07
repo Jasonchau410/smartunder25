@@ -632,6 +632,26 @@ export function SmartUnder25App() {
           </div>
         </section>
 
+        {/* Above-the-First-Link Amazon Associates Disclosure */}
+        <p className="mt-4 px-1 text-[11px] text-slate-500">
+          <strong className="text-slate-700">Reader-supported:</strong> As an
+          Amazon Associate I earn from qualifying purchases at no extra cost to
+          you.{" "}
+          <Link
+            href="/affiliate-disclosure"
+            className="font-semibold text-slate-700 underline hover:text-slate-950"
+          >
+            Affiliate Disclosure
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/about"
+            className="font-semibold text-slate-700 underline hover:text-slate-950"
+          >
+            How we pick products
+          </Link>
+        </p>
+
         {/* Feature 1: 10-Second Interactive Gift Finder + Smart $25 Combo */}
         <GiftFinder savedAsins={savedAsins} onToggleSave={toggleSave} />
 
@@ -731,8 +751,8 @@ export function SmartUnder25App() {
               No products match your current filter or search.
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Try switching to &ldquo;All 150 ($5–$150)&rdquo; or clearing the
-              search box.
+              Try switching to &ldquo;All {PRODUCTS.length} ($5–$150)&rdquo; or
+              clearing the search box.
             </p>
             <button
               type="button"
@@ -1058,6 +1078,18 @@ export function SmartUnder25App() {
               <Link href="/guides" className="text-amber-600 hover:underline">
                 Gift Guides ({GIFT_GUIDES.length})
               </Link>
+              <Link href="/about" className="hover:text-slate-950">
+                About
+              </Link>
+              <Link
+                href="/affiliate-disclosure"
+                className="hover:text-slate-950"
+              >
+                Affiliate Disclosure
+              </Link>
+              <Link href="/privacy" className="hover:text-slate-950">
+                Privacy Policy
+              </Link>
               {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
                 <button
                   key={c.id}
@@ -1076,16 +1108,27 @@ export function SmartUnder25App() {
 
           <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 leading-relaxed text-slate-500">
             <strong className="text-slate-700">Affiliate Disclosure:</strong>{" "}
-            SmartUnder25.com is reader-supported. As an Amazon Associate I earn
-            from qualifying purchases. When you buy through links on our site,
-            we may earn a small commission at no extra cost to you. Product
-            prices displayed above were checked on Amazon.com as of{" "}
-            {PRICE_UPDATED_LABEL} and are subject to change; please verify live
-            pricing and shipping availability on Amazon.com before purchasing.
+            SmartUnder25.com is reader-supported.{" "}
+            <strong className="text-slate-700">
+              As an Amazon Associate I earn from qualifying purchases.
+            </strong>{" "}
+            When you buy through links on our site, we may earn a small
+            commission at no extra cost to you. Product prices and availability
+            displayed above were checked on Amazon.com as of{" "}
+            {PRICE_UPDATED_LABEL} and are subject to change; any price and
+            availability information displayed on Amazon.com at the time of
+            purchase will apply.{" "}
+            <Link
+              href="/affiliate-disclosure"
+              className="font-semibold text-slate-700 underline hover:text-slate-950"
+            >
+              Read full disclosure
+            </Link>
+            .
           </div>
 
           <p className="text-center text-[11px] text-slate-400">
-            © {new Date().getFullYear()} SmartUnder25 · smartunder25.com
+            © {new Date().getFullYear()} SmartUnder25 · www.smartunder25.com
           </p>
         </div>
       </footer>
