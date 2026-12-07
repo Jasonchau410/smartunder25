@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Compass,
   Gift,
+  Heart,
   Mail,
   PartyPopper,
   RotateCcw,
@@ -18,6 +19,7 @@ import {
   Sparkles,
   Star,
   ToyBrick,
+  Trash2,
   Truck,
   X,
   Zap,
@@ -33,6 +35,7 @@ import {
   type ProductItem,
   type SortMode,
 } from "@/data/catalog";
+import { GiftFinder } from "@/components/GiftFinder";
 
 const CATEGORY_ICONS: Record<CategoryId, typeof Sparkles> = {
   all: Sparkles,
@@ -51,34 +54,61 @@ const CATEGORY_BADGE_COLORS: Record<Exclude<CategoryId, "all">, string> = {
   gadgets: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
 };
 
+const PAGE_SIZE = 24;
+const STORAGE_KEY = "smartunder25_saved_asins_v1";
+
 function formatPrice(price: number): string {
   return `$${price.toFixed(2)}`;
 }
 
-function ProductCard({ item }: { item: ProductItem }) {
+function ProductCard({
+  item,
+  isSaved,
+  onToggleSave,
+}: {
+  item: ProductItem;
+  isSaved: boolean;
+  onToggleSave: (asin: string) => void;
+}) {
   const href = buildAmazonUrl(item.asin);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
       {/* Clickable Image Stage */}
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-white p-5"
-      >
-        <img
-          src={item.imageUrl}
-          alt={item.title}
-          loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-        />
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-white p-5">
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="flex h-full w-full items-center justify-center"
+        >
+          <img
+            src={item.imageUrl}
+            alt={item.title}
+            loading="lazy"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </a>
 
-        {/* Subtle Audience Tag */}
-        <span className="absolute top-3 left-3 rounded-full border border-slate-200/80 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 backdrop-blur-xs">
+        {/* Audience Tag */}
+        <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-slate-200/80 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 backdrop-blur-xs">
           {item.audienceTag}
         </span>
-      </a>
+
+        {/* Heart Shortlist Toggle */}
+        <button
+          type="button"
+          onClick={() => onToggleSave(item.asin)}
+          aria-label={isSaved ? "Remove from shortlist" : "Save to shortlist"}
+          className={`absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border shadow-xs transition-all active:scale-90 cursor-pointer ${
+            isSaved
+              ? "border-rose-200 bg-rose-50 text-rose-600"
+              : "border-slate-200/90 bg-white/95 text-slate-400 hover:border-rose-200 hover:text-rose-500"
+          }`}
+        >
+          <Heart className={`h-4 w-4 ${isSaved ? "fill-rose-500" : ""}`} />
+        </button>
+      </div>
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col border-t border-slate-100 p-4 sm:p-5">
@@ -114,7 +144,7 @@ function ProductCard({ item }: { item: ProductItem }) {
           {item.blurb}
         </p>
 
-        {/* Exact Real Price + Clean CTA */}
+        {/* Exact Real Price + Clean See it CTA */}
         <div className="mt-4 flex items-end justify-between gap-3 border-t border-slate-100 pt-3.5">
           <div>
             <div className="text-xl font-black tracking-tight text-slate-950">
@@ -141,15 +171,20 @@ function ProductCard({ item }: { item: ProductItem }) {
   );
 }
 
-const PAGE_SIZE = 24;
-
 export function SmartUnder25App() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
-  const [selectedBudget, setSelectedBudget] = useState<BudgetFilterId>("all");
+  // Brand-aligned default: flagship Under $25 collection first!
+  const [selectedBudget, setSelectedBudget] =
+    useState<BudgetFilterId>("under25");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("featured");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [copied, setCopied] = useState(false);
+
+  // Shortlist state + shared URL state
+  const [savedAsins, setSavedAsins] = useState<string[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sharedBannerCount, setSharedBannerCount] = useState(0);
+  const [copiedShortlist, setCopiedShortlist] = useState(false);
 
   // Newsletter state
   const [email, setEmail] = useState("");
@@ -157,32 +192,115 @@ export function SmartUnder25App() {
     "idle" | "loading" | "success" | "error"
   >("idle");
 
-  // Counts per category (respecting current budget & search for helpful UX)
+  // Load saved shortlist from URL (?saved=...) or localStorage
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sharedParam = params.get("saved");
+      if (sharedParam) {
+        const validSet = new Set(PRODUCTS.map((p) => p.asin));
+        const parsed = sharedParam
+          .split(",")
+          .map((s) => s.trim())
+          .filter((a) => validSet.has(a));
+        if (parsed.length > 0) {
+          setSavedAsins(Array.from(new Set(parsed)));
+          setSharedBannerCount(parsed.length);
+          setDrawerOpen(true);
+          return;
+        }
+      }
+
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as string[];
+        if (Array.isArray(parsed)) setSavedAsins(parsed);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const toggleSave = (asin: string) => {
+    setSavedAsins((prev) => {
+      const next = prev.includes(asin)
+        ? prev.filter((a) => a !== asin)
+        : [...prev, asin];
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const clearSaved = () => {
+    setSavedAsins([]);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const savedProducts = useMemo(
+    () =>
+      savedAsins
+        .map((asin) => PRODUCTS.find((p) => p.asin === asin))
+        .filter((p): p is ProductItem => Boolean(p)),
+    [savedAsins]
+  );
+
+  const savedTotal = useMemo(
+    () => savedProducts.reduce((sum, item) => sum + item.priceUsd, 0),
+    [savedProducts]
+  );
+
+  const under25Count = useMemo(
+    () => PRODUCTS.filter((p) => p.priceUsd <= 25).length,
+    []
+  );
+
+  // Category counts reflecting active budget filter
   const categoryCounts = useMemo(() => {
+    const budgetOpt = BUDGET_OPTIONS.find((b) => b.id === selectedBudget);
+    const minP = budgetOpt?.minPrice ?? 0;
+    const maxP = budgetOpt?.maxPrice ?? 150;
+
     const counts: Record<CategoryId, number> = {
-      all: PRODUCTS.length,
+      all: 0,
       toys: 0,
       games: 0,
       books: 0,
       gifts: 0,
       gadgets: 0,
     };
+
     for (const p of PRODUCTS) {
+      if (selectedBudget !== "all" && (p.priceUsd < minP || p.priceUsd > maxP)) {
+        continue;
+      }
+      counts.all += 1;
       counts[p.category] += 1;
     }
     return counts;
-  }, []);
+  }, [selectedBudget]);
 
   const filteredProducts = useMemo(() => {
     const budgetOpt = BUDGET_OPTIONS.find((b) => b.id === selectedBudget);
-    const maxPrice = budgetOpt ? budgetOpt.maxPrice : 150;
+    const minPrice = budgetOpt?.minPrice ?? 0;
+    const maxPrice = budgetOpt?.maxPrice ?? 150;
     const q = searchQuery.trim().toLowerCase();
 
     const list = PRODUCTS.filter((item) => {
       if (selectedCategory !== "all" && item.category !== selectedCategory) {
         return false;
       }
-      if (selectedBudget !== "all" && item.priceUsd > maxPrice) {
+      if (
+        selectedBudget !== "all" &&
+        (item.priceUsd < minPrice || item.priceUsd > maxPrice)
+      ) {
         return false;
       }
       if (q.length > 0) {
@@ -209,12 +327,12 @@ export function SmartUnder25App() {
 
   const hasActiveFilters =
     selectedCategory !== "all" ||
-    selectedBudget !== "all" ||
+    selectedBudget !== "under25" ||
     searchQuery.trim().length > 0;
 
   const resetAll = () => {
     setSelectedCategory("all");
-    setSelectedBudget("all");
+    setSelectedBudget("under25");
     setSearchQuery("");
     setSortMode("featured");
     setVisibleCount(PAGE_SIZE);
@@ -233,25 +351,30 @@ export function SmartUnder25App() {
   const visibleProducts = filteredProducts.slice(0, visibleCount);
   const remainingCount = Math.max(0, filteredProducts.length - visibleCount);
 
-  const handleShare = async () => {
-    const url =
+  const handleShareShortlist = async () => {
+    const base =
       typeof window !== "undefined"
-        ? window.location.href
-        : "https://smartunder25.com";
+        ? `${window.location.origin}${window.location.pathname}`
+        : "https://www.smartunder25.com";
+    const shareUrl =
+      savedAsins.length > 0
+        ? `${base}?saved=${savedAsins.join(",")}`
+        : base;
+
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "SmartUnder25 — Curated Gifts, Toys, Games & Books ($5–$150)",
-          text: "Super clean curated list of 66 top-rated Amazon gifts, kids toys, party games & books:",
-          url,
+          title: `Help me pick a gift! (${savedProducts.length} ideas on SmartUnder25)`,
+          text: `Shortlisted ${savedProducts.length} gift ideas on SmartUnder25 — which one should I get?`,
+          url: shareUrl,
         });
         return;
       }
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShortlist(true);
+      setTimeout(() => setCopiedShortlist(false), 2400);
     } catch {
-      // Ignore clipboard failures
+      // Ignore clipboard errors
     }
   };
 
@@ -278,9 +401,33 @@ export function SmartUnder25App() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900">
-      {/* Clean Sticky Header with Built-in Search */}
+      {/* Shared Shortlist Incoming Banner */}
+      {sharedBannerCount > 0 && (
+        <div className="bg-slate-900 px-4 py-2.5 text-center text-xs font-bold text-white">
+          <span>
+            Someone shared {sharedBannerCount} shortlisted gift ideas with you!{" "}
+          </span>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="ml-1 underline decoration-amber-400 text-amber-300 hover:text-amber-200 cursor-pointer"
+          >
+            View Shortlist →
+          </button>
+          <button
+            type="button"
+            onClick={() => setSharedBannerCount(0)}
+            aria-label="Dismiss banner"
+            className="ml-3 text-slate-400 hover:text-white cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* Clean Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Logo */}
           <button
             type="button"
@@ -295,7 +442,7 @@ export function SmartUnder25App() {
                 Smart<span className="text-amber-500">Under25</span>
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-                Curated Amazon Picks · $5 to $150
+                Under $25 Core + Upgrades to $150
               </span>
             </div>
           </button>
@@ -309,8 +456,11 @@ export function SmartUnder25App() {
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setVisibleCount(PAGE_SIZE);
+                if (e.target.value.trim().length > 0 && selectedBudget === "under25") {
+                  setSelectedBudget("all");
+                }
               }}
-              placeholder={`Search ${PRODUCTS.length} picks — "LEGO", "UNO", "cookbook", "lamp"...`}
+              placeholder={`Search all ${PRODUCTS.length} picks — "LEGO", "UNO", "cookbook", "lamp"...`}
               className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:bg-white focus:outline-none"
             />
             {searchQuery && (
@@ -325,59 +475,63 @@ export function SmartUnder25App() {
             )}
           </div>
 
-          {/* Right Action */}
+          {/* Right Controls: Gift Guides + Saved Shortlist */}
           <div className="flex items-center gap-2">
             <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950"
             >
               <Compass className="h-3.5 w-3.5 text-amber-500" />
-              <span>Gift Guides</span>
+              <span className="hidden sm:inline">Gift Guides</span>
+              <span className="sm:hidden">Guides</span>
             </Link>
-            <a
-              href="#newsletter"
-              className="hidden rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 lg:inline-flex"
-            >
-              Weekly Picks
-            </a>
+
             <button
               type="button"
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition-all hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
+              onClick={() => setDrawerOpen(true)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+                savedAsins.length > 0
+                  ? "bg-rose-600 text-white shadow-xs hover:bg-rose-700"
+                  : "bg-slate-900 text-white hover:bg-amber-400 hover:text-slate-950"
+              }`}
             >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5" />
-                  <span>Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="h-3.5 w-3.5" />
-                  <span>Share</span>
-                </>
-              )}
+              <Heart
+                className={`h-3.5 w-3.5 ${savedAsins.length > 0 ? "fill-white" : ""}`}
+              />
+              <span>Saved</span>
+              <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
+                {savedAsins.length}
+              </span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
-        {/* Clean, Friendly Hero Section (No Clutter) */}
+      <main className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pt-9">
+        {/* Clean Brand-Aligned Hero */}
         <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-9">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
                 <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                <span>{PRODUCTS.length} Hand-Picked Amazon US Bestsellers · 4.5★+ Only</span>
+                <span>
+                  {under25Count} Core Under-$25 Picks +{" "}
+                  {PRODUCTS.length - under25Count} Curated Upgrades ($25–$150)
+                </span>
               </div>
               <h1 className="mt-3.5 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[42px] leading-[1.12]">
-                Find the right gift fast —{" "}
-                <span className="text-amber-600">from $5 to $150.</span>
+                Smart gifts under $25 —{" "}
+                <span className="text-amber-600">
+                  plus upgrades up to $150.
+                </span>
               </h1>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Browse curated Kids Toys, Party &amp; Board Games, Books,
-                Birthday Gifts, and Desk Gadgets — with real prices and direct
-                Amazon US links.
+                Start with our flagship Under-$25 collection across Kids Toys,
+                Party Games, Books, Gifts &amp; Desk Tech — or tap{" "}
+                <strong className="font-semibold text-slate-900">
+                  Upgrades ($25–$150)
+                </strong>{" "}
+                when you want a bigger milestone gift.
               </p>
             </div>
 
@@ -390,8 +544,11 @@ export function SmartUnder25App() {
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setVisibleCount(PAGE_SIZE);
+                  if (e.target.value.trim().length > 0 && selectedBudget === "under25") {
+                    setSelectedBudget("all");
+                  }
                 }}
-                placeholder={`Search ${PRODUCTS.length} picks — "LEGO", "UNO", "book"...`}
+                placeholder={`Search all ${PRODUCTS.length} picks...`}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
               />
               {searchQuery && (
@@ -417,21 +574,23 @@ export function SmartUnder25App() {
                 </div>
               </div>
               <div>
-                <div className="text-2xl font-black text-slate-950">5</div>
+                <div className="text-2xl font-black text-amber-600">
+                  {under25Count}
+                </div>
                 <div className="text-xs font-medium text-slate-500">
-                  Categories
+                  Under $25 Core
                 </div>
               </div>
               <div>
-                <div className="text-2xl font-black text-slate-950">$5–$150</div>
+                <div className="text-2xl font-black text-slate-950">18</div>
                 <div className="text-xs font-medium text-slate-500">
-                  Every Budget
+                  Gift Guides
                 </div>
               </div>
             </div>
           </div>
 
-          {/* 5 Clear Category Tabs (Always Visible & Easy to Tap) */}
+          {/* 5 Clear Category Tabs */}
           <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-6">
             {CATEGORIES.map((cat) => {
               const Icon = CATEGORY_ICONS[cat.id];
@@ -466,8 +625,11 @@ export function SmartUnder25App() {
           </div>
         </section>
 
-        {/* Budget Filter Bar + Sort Controls */}
-        <section className="mt-5 flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+        {/* Feature 1: 10-Second Interactive Gift Finder + Smart $25 Combo */}
+        <GiftFinder savedAsins={savedAsins} onToggleSave={toggleSave} />
+
+        {/* Feature 3: Brand-Aligned Budget Filter Bar (Under $25 Core vs Upgrades $25-$150) */}
+        <section className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
               <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -529,19 +691,29 @@ export function SmartUnder25App() {
           </div>
         </section>
 
-        {/* Active Category Heading */}
+        {/* Active Section Heading */}
         <div className="mt-7 flex flex-col justify-between gap-1 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
               {activeCategoryMeta.label}
+              {selectedBudget === "under25" && (
+                <span className="ml-2 text-sm font-bold text-amber-600">
+                  · Under $25 Core
+                </span>
+              )}
+              {selectedBudget === "upgrades" && (
+                <span className="ml-2 text-sm font-bold text-blue-600">
+                  · Upgrade Picks ($25–$150)
+                </span>
+              )}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
               {activeCategoryMeta.description}
             </p>
           </div>
           <p className="text-[11px] text-slate-400">
-            Prices verified on Amazon US ({PRICE_UPDATED_LABEL}) · subject to
-            change
+            Tap ♡ on any item to save &amp; share a shortlist · Prices as of{" "}
+            {PRICE_UPDATED_LABEL}
           </p>
         </div>
 
@@ -552,11 +724,17 @@ export function SmartUnder25App() {
               No products match your current filter or search.
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Try raising your budget ceiling or clearing the search box.
+              Try switching to &ldquo;All 150 ($5–$150)&rdquo; or clearing the
+              search box.
             </p>
             <button
               type="button"
-              onClick={resetAll}
+              onClick={() => {
+                setSelectedCategory("all");
+                setSelectedBudget("all");
+                setSearchQuery("");
+                setVisibleCount(PAGE_SIZE);
+              }}
               className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -567,7 +745,12 @@ export function SmartUnder25App() {
           <>
             <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
               {visibleProducts.map((item) => (
-                <ProductCard key={item.id} item={item} />
+                <ProductCard
+                  key={item.id}
+                  item={item}
+                  isSaved={savedAsins.includes(item.asin)}
+                  onToggleSave={toggleSave}
+                />
               ))}
             </section>
 
@@ -659,7 +842,7 @@ export function SmartUnder25App() {
         {/* Calm Weekly Newsletter Box */}
         <section
           id="newsletter"
-          className="mt-16 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-10"
+          className="mt-12 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-10"
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -671,8 +854,8 @@ export function SmartUnder25App() {
                 Get 3 hand-picked deals &amp; gift ideas every Friday
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
-                Short 1-minute email featuring top-rated toys, books, party
-                games, and gadgets — no spam, unsubscribe anytime.
+                Short 1-minute email featuring top-rated under-$25 finds and
+                standout upgrades — no spam, unsubscribe anytime.
               </p>
             </div>
 
@@ -680,7 +863,9 @@ export function SmartUnder25App() {
               {subStatus === "success" ? (
                 <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-900">
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
-                  <span>You&apos;re subscribed! Watch your inbox this Friday.</span>
+                  <span>
+                    You&apos;re subscribed! Watch your inbox this Friday.
+                  </span>
                 </div>
               ) : (
                 <form
@@ -708,6 +893,146 @@ export function SmartUnder25App() {
           </div>
         </section>
       </main>
+
+      {/* Feature 2: Slide-Over Saved Shortlist Drawer with Shareable Vote URL */}
+      {drawerOpen && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-xs"
+          onClick={() => setDrawerOpen(false)}
+        >
+          <aside
+            className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+              <div className="flex items-center gap-2">
+                <Heart className="h-4 w-4 fill-rose-500 text-rose-500" />
+                <h2 className="text-base font-black text-slate-950">
+                  Your Gift Shortlist ({savedProducts.length})
+                </h2>
+              </div>
+              <button
+                type="button"
+                aria-label="Close shortlist"
+                onClick={() => setDrawerOpen(false)}
+                className="rounded-full p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-950 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5">
+              {savedProducts.length === 0 ? (
+                <div className="flex h-full flex-col items-center justify-center text-center">
+                  <Heart className="h-10 w-10 text-slate-200" />
+                  <p className="mt-3 text-sm font-bold text-slate-700">
+                    Your shortlist is empty
+                  </p>
+                  <p className="mt-1 max-w-xs text-xs text-slate-500">
+                    Tap the ♡ icon on any gift to compare options side-by-side
+                    or share a link with a friend or partner to help decide.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {savedProducts.map((item) => (
+                    <div
+                      key={item.asin}
+                      className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3"
+                    >
+                      <a
+                        href={buildAmazonUrl(item.asin)}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 border border-slate-100"
+                      >
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className="h-full w-full object-contain"
+                        />
+                      </a>
+                      <div className="min-w-0 flex-1">
+                        <a
+                          href={buildAmazonUrl(item.asin)}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          className="line-clamp-2 text-xs font-bold text-slate-900 hover:text-blue-700"
+                        >
+                          {item.title}
+                        </a>
+                        <div className="mt-1.5 flex items-center justify-between">
+                          <span className="text-sm font-black text-slate-950">
+                            {formatPrice(item.priceUsd)}
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <a
+                              href={buildAmazonUrl(item.asin)}
+                              target="_blank"
+                              rel="noopener noreferrer sponsored"
+                              className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 hover:bg-amber-300"
+                            >
+                              See it
+                              <ArrowRight className="h-3 w-3" />
+                            </a>
+                            <button
+                              type="button"
+                              aria-label="Remove item"
+                              onClick={() => toggleSave(item.asin)}
+                              className="rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-rose-600 cursor-pointer"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {savedProducts.length > 0 && (
+              <div className="border-t border-slate-200 bg-slate-50 p-5 space-y-3">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-semibold text-slate-600">
+                    Combined Total ({savedProducts.length} items)
+                  </span>
+                  <span className="text-lg font-black text-slate-950">
+                    {formatPrice(savedTotal)}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleShareShortlist}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-extrabold text-white transition-all hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
+                >
+                  {copiedShortlist ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      Shortlist link copied — send to a friend!
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-4 w-4" />
+                      Copy Share Link to Ask a Friend
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={clearSaved}
+                  className="w-full text-center text-[11px] font-semibold text-slate-400 hover:text-rose-600 cursor-pointer"
+                >
+                  Clear shortlist
+                </button>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
 
       {/* Clean Minimal Footer with Amazon Associates Disclosure */}
       <footer className="border-t border-slate-200 bg-white">

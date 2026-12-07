@@ -2,12 +2,11 @@ import { EXTRA_PRODUCTS } from "./extraProducts";
 
 export type CategoryId = "all" | "toys" | "games" | "books" | "gifts" | "gadgets";
 export type BudgetFilterId =
-  | "all"
-  | "under10"
   | "under25"
+  | "under10"
   | "under50"
-  | "under100"
-  | "under150";
+  | "upgrades"
+  | "all";
 export type SortMode =
   | "featured"
   | "price-asc"
@@ -1125,14 +1124,14 @@ export const PRODUCTS: ProductItem[] = [...BASE_PRODUCTS, ...EXTRA_PRODUCTS];
 export const BUDGET_OPTIONS: {
   id: BudgetFilterId;
   label: string;
+  minPrice?: number;
   maxPrice: number;
 }[] = [
-  { id: "all", label: "All Prices", maxPrice: 150 },
+  { id: "under25", label: "Under $25 ★", maxPrice: 25 },
   { id: "under10", label: "Under $10", maxPrice: 10 },
-  { id: "under25", label: "Under $25", maxPrice: 25 },
   { id: "under50", label: "Under $50", maxPrice: 50 },
-  { id: "under100", label: "Under $100", maxPrice: 100 },
-  { id: "under150", label: "Under $150", maxPrice: 150 },
+  { id: "upgrades", label: "Upgrades ($25–$150)", minPrice: 25.01, maxPrice: 150 },
+  { id: "all", label: "All 150 ($5–$150)", maxPrice: 150 },
 ];
 
 export const CATEGORIES: {
