@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
   Brain,
   Check,
-  CheckCircle2,
   Compass,
   Gift,
   Heart,
-  Mail,
   PartyPopper,
   RotateCcw,
   Search,
@@ -189,12 +187,6 @@ export function SmartUnder25App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sharedBannerCount, setSharedBannerCount] = useState(0);
   const [copiedShortlist, setCopiedShortlist] = useState(false);
-
-  // Newsletter state
-  const [email, setEmail] = useState("");
-  const [subStatus, setSubStatus] = useState<
-    "idle" | "loading" | "success" | "error"
-  >("idle");
 
   // Load saved shortlist from URL (?saved=...) or localStorage
   useEffect(() => {
@@ -380,27 +372,6 @@ export function SmartUnder25App() {
       setTimeout(() => setCopiedShortlist(false), 2400);
     } catch {
       // Ignore clipboard errors
-    }
-  };
-
-  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubStatus("loading");
-    try {
-      const res = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, locale: "en" }),
-      });
-      if (!res.ok) {
-        setSubStatus("error");
-        return;
-      }
-      setSubStatus("success");
-      setEmail("");
-    } catch {
-      setSubStatus("error");
     }
   };
 
@@ -866,56 +837,96 @@ export function SmartUnder25App() {
           </div>
         </section>
 
-        {/* Calm Weekly Newsletter Box */}
+        {/* Follow SmartUnder25 Daily Picks (Pinterest + X + Facebook) */}
         <section
-          id="newsletter"
+          id="follow"
           className="mt-12 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-10"
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
-                <Mail className="h-3.5 w-3.5 text-amber-600" />
-                Free Weekly Gift Radar
+                <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+                Daily Gift Radar · Updated Every Day
               </span>
               <h2 className="mt-3 text-2xl font-black tracking-tight text-slate-950">
-                Get 3 hand-picked deals &amp; gift ideas every Friday
+                Follow SmartUnder25 for fresh under-$25 finds
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
-                Short 1-minute email featuring top-rated under-$25 finds and
-                standout upgrades — no spam, unsubscribe anytime.
+                We post visual gift boards, quick under-$25 combos, and
+                crowd-favorite Amazon picks daily — follow along on your
+                favorite feed.
               </p>
             </div>
 
-            <div className="lg:col-span-5">
-              {subStatus === "success" ? (
-                <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-900">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
-                  <span>
-                    You&apos;re subscribed! Watch your inbox this Friday.
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-6">
+              <a
+                href="https://www.pinterest.com/cccx410/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50 hover:shadow-xs"
+              >
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
+                    Pinterest
                   </span>
+                  <p className="mt-1 text-sm font-black text-slate-950">
+                    Visual Gift Boards
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-600">
+                    Save 1000×1500 cheat sheets for birthdays &amp; holidays
+                  </p>
                 </div>
-              ) : (
-                <form
-                  onSubmit={handleSubscribe}
-                  className="flex flex-col gap-2.5 sm:flex-row"
-                >
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@email.com"
-                    className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    disabled={subStatus === "loading"}
-                    className="shrink-0 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-amber-400 hover:text-slate-950 disabled:opacity-60 cursor-pointer"
-                  >
-                    {subStatus === "loading" ? "Joining..." : "Subscribe Free"}
-                  </button>
-                </form>
-              )}
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-700">
+                  Follow Pins
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
+
+              <a
+                href="https://x.com/smartunder25"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:-translate-y-0.5 hover:border-slate-900 hover:bg-white hover:shadow-xs"
+              >
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                    X (Twitter)
+                  </span>
+                  <p className="mt-1 text-sm font-black text-slate-950">
+                    @smartunder25
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-600">
+                    Daily 4-pick shortlists &amp; build-in-public updates
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-slate-900">
+                  Follow on X
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
+
+              <a
+                href="https://www.facebook.com/profile.php?id=61597530621563"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-blue-200/80 bg-blue-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 hover:shadow-xs"
+              >
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">
+                    Facebook Page
+                  </span>
+                  <p className="mt-1 text-sm font-black text-slate-950">
+                    SmartUnder25
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-600">
+                    Parent-approved kids toys, games &amp; gift guides
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-blue-700">
+                  Follow Page
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
             </div>
           </div>
         </section>

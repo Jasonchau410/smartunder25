@@ -111,13 +111,14 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-2">
             <h2 className="text-lg font-extrabold text-slate-950">
-              4. Optional Email Newsletter
+              4. No Account Registration or Email Collection
             </h2>
             <p className="text-sm leading-relaxed text-slate-600">
-              If you voluntarily submit your email address to join our Weekly
-              Gift Radar, your email is used solely to send curated gift ideas
-              and deal updates. You may unsubscribe or request deletion at any
-              time.
+              You can browse all guides, use the Gift Finder, and save
+              shortlists without creating an account or submitting an email
+              address. If you choose to follow SmartUnder25 on Pinterest, X, or
+              Facebook, your activity on those platforms is governed by their
+              respective privacy policies.
             </p>
           </section>
 
