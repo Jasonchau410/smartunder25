@@ -6,15 +6,16 @@ import {
   Check,
   CheckCircle2,
   Gift,
-  Globe,
   Mail,
   PartyPopper,
   RotateCcw,
   Share2,
+  ShieldCheck,
   Sparkles,
   Star,
   Tag,
   ToyBrick,
+  Truck,
   Zap,
 } from "lucide-react";
 import {
@@ -45,8 +46,8 @@ interface SmartUnder25AppProps {
   initialLocale?: Locale;
 }
 
-export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) {
-  const [locale, setLocale] = useState<Locale>(initialLocale);
+export function SmartUnder25App({ initialLocale = "en" }: SmartUnder25AppProps) {
+  const locale = initialLocale;
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
   const [selectedBudget, setSelectedBudget] = useState<BudgetTierId>("all");
   const [sortMode, setSortMode] = useState<SortMode>("featured");
@@ -91,14 +92,17 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
   }, [locale, selectedCategory, selectedBudget, sortMode, t.budgets]);
 
   const handleShare = async () => {
-    const url = typeof window !== "undefined" ? window.location.href : "https://smartunder25.com";
+    const url =
+      typeof window !== "undefined"
+        ? window.location.href
+        : "https://smartunder25.com";
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "SmartUnder25.com",
+          title: "SmartUnder25.com — Great Gifts & Smart Finds Under $25",
           text:
             locale === "en"
-              ? "Curated gifts & smart finds strictly under $25:"
+              ? "Found this super clean list of great gifts & toys strictly under $25:"
               : "HK$200 以下聰明送禮與好物清單：",
           url,
         });
@@ -141,8 +145,8 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
 
   return (
     <div className="min-h-screen bg-[#fafaf9] text-gray-950">
-      {/* Top Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/90 backdrop-blur-md">
+      {/* Clean Native Top Bar (ToysUnder-style) */}
+      <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Brand */}
           <a href="#" className="flex items-center gap-2.5">
@@ -159,37 +163,12 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
             </div>
           </a>
 
-          {/* Right Controls: Region/Language Switcher + Share */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div
-              role="group"
-              aria-label="Switch region and currency"
-              className="inline-flex items-center rounded-full border border-gray-200 bg-gray-100 p-0.5 text-xs font-bold"
-            >
-              <button
-                type="button"
-                onClick={() => setLocale("hk")}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 transition-all cursor-pointer ${
-                  locale === "hk"
-                    ? "bg-white text-gray-950 shadow-xs"
-                    : "text-gray-500 hover:text-gray-900"
-                }`}
-              >
-                <span>香港 HK$</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setLocale("en")}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 transition-all cursor-pointer ${
-                  locale === "en"
-                    ? "bg-white text-gray-950 shadow-xs"
-                    : "text-gray-500 hover:text-gray-900"
-                }`}
-              >
-                <Globe className="h-3 w-3" />
-                <span>EN US$</span>
-              </button>
-            </div>
+          {/* Right Controls: US Prime Shipping Pill + Share */}
+          <div className="flex items-center gap-2.5">
+            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800 md:inline-flex">
+              <Truck className="h-3.5 w-3.5 text-emerald-600" />
+              {t.shippingPill}
+            </span>
 
             <button
               type="button"
@@ -204,7 +183,7 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
               ) : (
                 <>
                   <Share2 className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">{t.shareBtn}</span>
+                  <span>{t.shareBtn}</span>
                 </>
               )}
             </button>
@@ -213,14 +192,14 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
-        {/* Compact ToysUnder-Style Hero */}
+        {/* Action-First Editorial Hero */}
         <section className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-bold text-amber-900">
             <Sparkles className="h-3.5 w-3.5 text-amber-500" />
             <span>{t.heroBadge}</span>
           </div>
 
-          <h1 className="mt-4 text-3xl font-black tracking-tight text-gray-950 sm:text-5xl leading-[1.12]">
+          <h1 className="mt-4 text-4xl font-black tracking-tight text-gray-950 sm:text-5xl leading-[1.1]">
             {t.heroTitle}
             <span className="mt-1 block text-amber-600">
               {t.heroTitleAccent}
@@ -262,7 +241,7 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
 
           <hr className="my-4 border-gray-100" />
 
-          {/* Row 2: Expandable Category Tabs + Sort */}
+          {/* Row 2: Category Tabs + Sort */}
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap gap-2">
               {t.categories.map((cat) => {
@@ -349,7 +328,7 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
                       {localized.badge}
                     </span>
 
-                    {/* Top Right Budget Tier Pill (Amazon Associates Compliant) */}
+                    {/* Top Right Budget Tier Pill */}
                     <span className="absolute top-3 right-3 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-gray-950 shadow-sm backdrop-blur-xs">
                       {priceTierPill}
                     </span>
@@ -377,7 +356,7 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
                       {localized.tagline}
                     </p>
 
-                    {/* Social Proof Review Bar (ToysUnder Signature) */}
+                    {/* Review + US Prime Delivery Bar */}
                     <div className="mt-3 flex items-center justify-between rounded-xl bg-gray-50 px-3 py-2 text-xs">
                       <div className="inline-flex items-center gap-1.5 font-semibold text-gray-700">
                         <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
@@ -390,9 +369,12 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
                         </span>
                       </div>
 
-                      <span className="text-[11px] font-semibold text-amber-700">
-                        {priceTierPill}
-                      </span>
+                      {item.primeFriendly && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                          <Truck className="h-3 w-3" />
+                          <span>Prime</span>
+                        </span>
+                      )}
                     </div>
 
                     {/* Why It Wins */}
@@ -426,10 +408,33 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
           </section>
         )}
 
+        {/* Editorial Trust Strip */}
+        <section className="mt-14 rounded-3xl border border-gray-200/80 bg-white p-6 shadow-xs sm:p-8">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-600">
+            <ShieldCheck className="h-4 w-4" />
+            <span>{t.trustTitle}</span>
+          </div>
+          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {t.trustItems.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-gray-100 bg-[#fafaf9] p-5"
+              >
+                <h3 className="text-sm font-extrabold text-gray-950">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-gray-600 sm:text-sm">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Newsletter Section */}
         <section
           id="newsletter"
-          className="mt-16 overflow-hidden rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/40 p-6 shadow-xs sm:p-10"
+          className="mt-12 overflow-hidden rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50 via-white to-orange-50/40 p-6 shadow-xs sm:p-10"
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -495,7 +500,7 @@ export function SmartUnder25App({ initialLocale = "hk" }: SmartUnder25AppProps) 
             <p className="font-semibold text-gray-700">
               SmartUnder25.com —{" "}
               {locale === "en"
-                ? "Smart Gifts & Everyday Finds Under $25"
+                ? "Great Gifts & Smart Finds Strictly Under $25"
                 : "HK$200 以下聰明送禮與好物清單"}
             </p>
             <p>© {new Date().getFullYear()} SmartUnder25.com</p>
