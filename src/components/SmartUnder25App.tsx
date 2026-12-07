@@ -1,11 +1,14 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
   CheckCircle2,
+  Compass,
   Gift,
   Mail,
   PartyPopper,
@@ -305,6 +308,13 @@ export function SmartUnder25App() {
 
           {/* Right Action */}
           <div className="flex items-center gap-2">
+            <Link
+              href="/guides"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950"
+            >
+              <Compass className="h-3.5 w-3.5 text-amber-500" />
+              <span>Gift Guides</span>
+            </Link>
             <a
               href="#newsletter"
               className="hidden rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 lg:inline-flex"
@@ -537,6 +547,69 @@ export function SmartUnder25App() {
           </section>
         )}
 
+        {/* Popular Gift Guides Strip */}
+        <section className="mt-14 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-600">
+                Curated Buying Guides
+              </span>
+              <h2 className="mt-1 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
+                Popular Gift Guides
+              </h2>
+            </div>
+            <Link
+              href="/guides"
+              className="inline-flex items-center gap-1 text-xs font-extrabold text-blue-700 hover:underline"
+            >
+              View all 18 Gift Guides
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                slug: "best-kids-birthday-party-gifts",
+                tag: "Birthday",
+                title: "Kids' Birthday Party Gifts Under $25",
+              },
+              {
+                slug: "best-white-elephant-and-secret-santa-gifts",
+                tag: "Office & Holiday",
+                title: "White Elephant & Secret Santa Picks",
+              },
+              {
+                slug: "best-party-and-card-games",
+                tag: "Game Night",
+                title: "Best Party & Card Games",
+              },
+              {
+                slug: "best-gift-books-kids-and-adults",
+                tag: "Books",
+                title: "Best Gift Books for Kids & Adults",
+              },
+            ].map((g) => (
+              <Link
+                key={g.slug}
+                href={`/guides/${g.slug}`}
+                className="group rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 transition-all hover:border-slate-300 hover:bg-white hover:shadow-xs"
+              >
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+                  {g.tag}
+                </span>
+                <h3 className="mt-1 text-sm font-extrabold leading-snug text-slate-900 group-hover:text-blue-700">
+                  {g.title}
+                </h3>
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-slate-500 group-hover:text-slate-900">
+                  Read guide
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Calm Weekly Newsletter Box */}
         <section
           id="newsletter"
@@ -604,6 +677,9 @@ export function SmartUnder25App() {
             </div>
 
             <div className="flex flex-wrap gap-4 font-semibold text-slate-600">
+              <Link href="/guides" className="text-amber-600 hover:underline">
+                Gift Guides (18)
+              </Link>
               {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
                 <button
                   key={c.id}

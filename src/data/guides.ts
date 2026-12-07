@@ -1,0 +1,402 @@
+import { PRODUCTS, type ProductItem } from "./catalog";
+
+export type GuideGroup = "budget" | "category" | "occasion" | "recipient";
+
+export interface GiftGuide {
+  slug: string;
+  group: GuideGroup;
+  title: string;
+  shortTitle: string;
+  eyebrow: string;
+  description: string;
+  quickAnswer: string;
+  /** Product IDs or filter rule to populate this guide */
+  filter: (p: ProductItem) => boolean;
+  maxItems?: number;
+}
+
+export const GUIDE_GROUPS: {
+  id: GuideGroup;
+  title: string;
+  subtitle: string;
+}[] = [
+  {
+    id: "budget",
+    title: "Guides by Budget",
+    subtitle: "Never overspend — hand-checked winners at every price ceiling.",
+  },
+  {
+    id: "occasion",
+    title: "Guides by Occasion",
+    subtitle: "Birthday parties, Secret Santa, housewarming & game nights solved fast.",
+  },
+  {
+    id: "category",
+    title: "Guides by Category",
+    subtitle: "Deep dives into Kids Toys, Board Games, Books, and Desk Tech.",
+  },
+  {
+    id: "recipient",
+    title: "Guides by Recipient & Age",
+    subtitle: "Matched to who you are actually shopping for.",
+  },
+];
+
+export const GIFT_GUIDES: GiftGuide[] = [
+  // ========================
+  // BY BUDGET
+  // ========================
+  {
+    slug: "best-gifts-under-10",
+    group: "budget",
+    title: "Best Gifts, Games & Stocking Stuffers Under $10",
+    shortTitle: "Best Gifts Under $10",
+    eyebrow: "Under $10 Guide",
+    description:
+      "Every single pick here is strictly under $10 on Amazon US — proven crowd-pleasers from viral card games to self-care steamers and clever desk hacks.",
+    quickAnswer:
+      "If you only grab one under-$10 hit, Taco Cat Goat Cheese Pizza ($9.95) and Monopoly Deal ($7.99) have over 90,000 combined reviews and work for almost any age.",
+    filter: (p) => p.priceUsd <= 10,
+  },
+  {
+    slug: "best-gifts-under-25",
+    group: "budget",
+    title: "Best Birthday Gifts & Smart Finds Under $25",
+    shortTitle: "Best Gifts Under $25",
+    eyebrow: "Under $25 Guide",
+    description:
+      "Our flagship sweet spot: top-rated gifts, screen-free kids toys, bestselling cookbooks, and cozy throws strictly under $25.",
+    quickAnswer:
+      "For adults, Burt's Bees 6-Piece Tin ($21.75) or Snoop Dogg's Cookbook ($14.40) rarely miss. For kids, Magnetic Building Bricks ($14.24) and NatGeo Dino Terrarium ($16.99) steal the party.",
+    filter: (p) => p.priceUsd <= 25,
+    maxItems: 16,
+  },
+  {
+    slug: "best-gifts-under-50",
+    group: "budget",
+    title: "Best Crowd-Pleasing Gifts Under $50 ($20–$50)",
+    shortTitle: "Best Gifts Under $50",
+    eyebrow: "Under $50 Guide",
+    description:
+      "Step-up gifts that feel substantial without breaking the bank — featuring award-winning board games, LEGO builds, Snap Circuits, and smart reusable notebooks.",
+    quickAnswer:
+      "Snap Circuits Jr. ($32.99) is a 29,000-review STEM classic for kids, while Azul ($31.99) and Ticket to Ride ($38.99) anchor family game nights for years.",
+    filter: (p) => p.priceUsd >= 18 && p.priceUsd <= 50,
+  },
+  {
+    slug: "best-splurge-gifts-under-150",
+    group: "budget",
+    title: "Best Upgrade & Splurge Gifts ($50–$150)",
+    shortTitle: "Splurge Gifts ($50–$150)",
+    eyebrow: "Premium Picks",
+    description:
+      "Milestone birthday and holiday showstoppers — from collector LEGO sets and coding robots to smart lamps, 100W GaN chargers, and levitating pens.",
+    quickAnswer:
+      "Go with the LEGO Fortnite Battle Bus ($99.84) for gamers and kids 10+, or the UGREEN Uno 100W Charger ($59.84) and Hoverpen ($99.00) for tech-loving adults.",
+    filter: (p) => p.priceUsd >= 50 && p.priceUsd <= 150,
+  },
+
+  // ========================
+  // BY OCCASION
+  // ========================
+  {
+    slug: "best-kids-birthday-party-gifts",
+    group: "occasion",
+    title: "Best Kids' Birthday Party Gifts Under $25",
+    shortTitle: "Kids' Birthday Party ($25)",
+    eyebrow: "Birthday Guide",
+    description:
+      "Invited to a classmate's birthday party this weekend? Every toy and kids book here is parent-approved, screen-free, and strictly under $25.",
+    quickAnswer:
+      "You cannot go wrong with BUNMO Pop Tubes ($6.98), Upgraded Magnetic STEM Bricks ($14.24), or NatGeo Little Kids First Big Book of Why ($15.27).",
+    filter: (p) =>
+      (p.category === "toys" ||
+        (p.category === "books" &&
+          p.audienceTag.toLowerCase().includes("kid")) ||
+        p.id === "amelia-bedelia-box-set") &&
+      p.priceUsd <= 25,
+  },
+  {
+    slug: "best-white-elephant-and-secret-santa-gifts",
+    group: "occasion",
+    title: "Best White Elephant & Secret Santa Gifts",
+    shortTitle: "Secret Santa & White Elephant",
+    eyebrow: "Holiday & Office",
+    description:
+      "Funny, useful, and genuinely worth fighting over — the highest-rated Secret Santa and White Elephant picks from $6.48 to $25.",
+    quickAnswer:
+      "The Burrito Tortilla Blanket ($13.98), \"My Last Nerve\" Candle ($8.99), and Snoop Dogg's Cookbook ($14.40) get the biggest laughs and actually get kept.",
+    filter: (p) =>
+      [
+        "car-fry-holder",
+        "last-nerve-candle",
+        "shower-steamers-6pk",
+        "novelty-crew-socks",
+        "burrito-blanket",
+        "taco-cat-goat-cheese-pizza",
+        "sriracha-the-game",
+        "people-of-walmart-coloring",
+        "snoop-dogg-cookbook",
+        "tequila-mockingbird-book",
+        "excel-shortcuts-mousepad",
+        "cassette-tape-dispenser",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-housewarming-gifts",
+    group: "occasion",
+    title: "Best Housewarming & Host Gifts",
+    shortTitle: "Housewarming & Host Gifts",
+    eyebrow: "Home & Hosting",
+    description:
+      "Never show up empty-handed — cozy lamps, aromatherapy gifts, cocktail recipe books, and tabletop upgrades any host will put out right away.",
+    quickAnswer:
+      "Pair the Candle Warmer Lamp ($16.19) with Tequila Mockingbird ($6.48), or upgrade to the Govee Smart Table Lamp 2 ($53.99) for close friends.",
+    filter: (p) =>
+      [
+        "candle-warmer-lamp",
+        "tequila-mockingbird-book",
+        "wooden-tree-coasters",
+        "movie-night-popcorn-set",
+        "sherpa-blanket-hoodie",
+        "govee-table-lamp-2",
+        "ornithography-book",
+        "50-states-5000-ideas",
+        "shower-steamers-6pk",
+        "smart-mug-warmer",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-wfh-and-desk-upgrades",
+    group: "occasion",
+    title: "Best Desk & Work-From-Home Upgrades",
+    shortTitle: "WFH & Desk Upgrades",
+    eyebrow: "Workspace Guide",
+    description:
+      "Practical desk tools, silent fans, ergonomic risers, smart notebooks, and creator mics that make 9-to-5 hours noticeably better.",
+    quickAnswer:
+      "Start with Lamicall's Aluminum Phone Stand ($12.99) and the Excel Shortcuts Mouse Pad ($7.99), or splurge on the UGREEN 100W Robot Charger ($59.84).",
+    filter: (p) => p.category === "gadgets",
+  },
+  {
+    slug: "best-travel-and-road-trip-games",
+    group: "occasion",
+    title: "Best Travel & Road-Trip Games & Books",
+    shortTitle: "Travel & Road-Trip Picks",
+    eyebrow: "On-The-Go",
+    description:
+      "Compact card games, mess-free kids toys, and road-trip books that slip into a carry-on and beat airport or backseat boredom.",
+    quickAnswer:
+      "Spot It! ($5.50), Flip 7 ($7.97), Monopoly Deal ($7.99), and National Geographic's 50 States, 5,000 Ideas ($25.95) pack flat and deliver hours of fun.",
+    filter: (p) =>
+      [
+        "spot-it-classic",
+        "flip-7-card-game",
+        "monopoly-deal",
+        "scrabble-slam",
+        "uno-no-mercy-tin",
+        "bunmo-pop-tubes",
+        "how-to-draw-everything",
+        "50-states-5000-ideas",
+        "ultimate-random-fun-facts",
+        "gaiatop-usb-desk-fan",
+      ].includes(p.id),
+  },
+
+  // ========================
+  // BY CATEGORY
+  // ========================
+  {
+    slug: "best-screen-free-kids-toys",
+    group: "category",
+    title: "Best Screen-Free Kids Toys (Ages 2–12)",
+    shortTitle: "Screen-Free Kids Toys",
+    eyebrow: "Kids Toys",
+    description:
+      "Zero tablets, zero annoying loud batteries — hands-on building sets, Play-Doh, sensory bins, and science kits parents actually love.",
+    quickAnswer:
+      "BUNMO Pop Tubes ($6.98) for toddlers, Upgraded Magnetic STEM Bricks ($14.24) for ages 4–8, and Snap Circuits Jr. ($32.99) for curious 8+ builders.",
+    filter: (p) => p.category === "toys",
+  },
+  {
+    slug: "best-stem-and-lego-toys",
+    group: "category",
+    title: "Best STEM, Magnetic & LEGO Building Sets",
+    shortTitle: "STEM & LEGO Sets",
+    eyebrow: "STEM & Building",
+    description:
+      "From $8.99 magnetic cubes to Snap Circuits, programmable robots, and collector LEGO builds up to $139.95.",
+    quickAnswer:
+      "Snap Circuits Jr. ($32.99) is unmatched for learning real electronics, while LEGO City Fire Rescue Boat ($28.95) and LEGO Fortnite Battle Bus ($99.84) thrill brick fans.",
+    filter: (p) =>
+      [
+        "soyee-magnetic-cubes",
+        "magnetic-tiles-starter",
+        "upgraded-magnetic-bricks",
+        "natgeo-dino-terrarium",
+        "lego-city-fire-boat",
+        "snap-circuits-jr",
+        "apitor-coding-robot",
+        "lego-fortnite-battle-bus",
+        "lego-star-wars-c3po",
+        "way-things-work-book",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-party-and-card-games",
+    group: "category",
+    title: "Best Party & Card Games for Game Night",
+    shortTitle: "Party & Card Games",
+    eyebrow: "Party Games",
+    description:
+      "Fast-teaching, loud-laughing card and social deduction games that turn any dinner party or family gathering into a hit.",
+    quickAnswer:
+      "Grab Taco Cat Goat Cheese Pizza ($9.95) and Flip 7 ($7.97) for mixed ages, or Secret Hitler ($45.00) for unforgettable 5–10 player adult game nights.",
+    filter: (p) =>
+      p.category === "games" &&
+      p.subLabel !== "Strategy Board" &&
+      p.subLabel !== "Classic Board",
+  },
+  {
+    slug: "best-strategy-board-games",
+    group: "category",
+    title: "Best Family & Strategy Board Games",
+    shortTitle: "Strategy Board Games",
+    eyebrow: "Board Games",
+    description:
+      "Modern tabletop classics with gorgeous components and high replay value — easy enough for beginners, deep enough for board-game veterans.",
+    quickAnswer:
+      "Azul ($31.99) is the prettiest 30-minute strategy game you can buy, and Ticket to Ride ($38.99) remains the #1 gateway board game for families.",
+    filter: (p) =>
+      [
+        "azul-board-game",
+        "ticket-to-ride",
+        "secret-hitler",
+        "7-wonders-board-game",
+        "flip-7-card-game",
+        "monopoly-deal",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-gift-books-kids-and-adults",
+    group: "category",
+    title: "Best Gift Books for Kids & Adults",
+    shortTitle: "Best Gift Books",
+    eyebrow: "Books Guide",
+    description:
+      "From Snoop Dogg's 40,000-review cookbook and witty cocktail guides to National Geographic kids hardcovers and early-reader box sets.",
+    quickAnswer:
+      "From Crook to Cook ($14.40) wins for adults, while National Geographic Little Kids First Big Book of Why ($15.27) is a staple for curious kids.",
+    filter: (p) => p.category === "books",
+  },
+
+  // ========================
+  // BY RECIPIENT & AGE
+  // ========================
+  {
+    slug: "best-gifts-for-coworkers",
+    group: "recipient",
+    title: "Best Gifts for Coworkers & Bosses",
+    shortTitle: "Gifts for Coworkers",
+    eyebrow: "Office Gifts",
+    description:
+      "Work-appropriate, genuinely useful, and zero awkwardness — from $7.99 desk upgrades to executive pens and smart notebooks.",
+    quickAnswer:
+      "Lamicall's Aluminum Phone Stand ($12.99) and Smart Coffee Mug Warmer ($21.99) are universally appreciated, while the novium Hoverpen ($99.00) impresses bosses.",
+    filter: (p) =>
+      [
+        "last-nerve-candle",
+        "excel-shortcuts-mousepad",
+        "gaiatop-usb-desk-fan",
+        "wooden-tree-coasters",
+        "lamicall-phone-stand",
+        "smart-mug-warmer",
+        "rocketbook-smart-notebook",
+        "novium-hoverpen",
+        "burts-bees-tin-6pc",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-gifts-for-tech-lovers",
+    group: "recipient",
+    title: "Best Gifts for Tech Lovers & Gamers",
+    shortTitle: "Tech Lovers & Gamers",
+    eyebrow: "Tech & Gaming",
+    description:
+      "Smart lighting, fast 100W GaN robot chargers, studio USB microphones, and collectible gaming LEGO builds.",
+    quickAnswer:
+      "Under $60, the UGREEN Uno 100W Charger ($59.84) and Govee Smart Lamp 2 ($53.99) feel futuristic; for serious creators, grab the HyperX QuadCast 2 Mic ($118.48).",
+    filter: (p) =>
+      [
+        "lamicall-phone-stand",
+        "magnetic-fidget-pen",
+        "gianotter-monitor-riser",
+        "rocketbook-smart-notebook",
+        "govee-table-lamp-2",
+        "ugreen-uno-100w-charger",
+        "novium-hoverpen",
+        "hyperx-quadcast-2",
+        "lego-fortnite-battle-bus",
+        "lego-star-wars-c3po",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-gifts-for-kids-ages-3-to-7",
+    group: "recipient",
+    title: "Best Gifts for Kids Ages 3–7",
+    shortTitle: "Kids Ages 3–7",
+    eyebrow: "Ages 3–7",
+    description:
+      "Tactile, colorful, and durable toys and picture books tailored for preschoolers, kindergarteners, and early elementary kids.",
+    quickAnswer:
+      "Play-Doh Smoothies ($7.99), Magnetic Building Tiles ($9.99), and NatGeo's Big Book of Why ($15.27) keep ages 3–7 engaged without screens.",
+    filter: (p) =>
+      [
+        "bunmo-pop-tubes",
+        "playdoh-smoothies-blender",
+        "squirrel-finger-puppets",
+        "soyee-magnetic-cubes",
+        "magnetic-tiles-starter",
+        "glow-castle-sand-bin",
+        "lego-city-fire-boat",
+        "natgeo-big-book-why",
+        "how-to-draw-everything",
+        "amelia-bedelia-box-set",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-gifts-for-kids-ages-8-to-12",
+    group: "recipient",
+    title: "Best Gifts for Kids Ages 8–12 (Tweens)",
+    shortTitle: "Kids Ages 8–12",
+    eyebrow: "Ages 8–12",
+    description:
+      "Cool enough for tweens who outgrew toddler toys — coding robots, Snap Circuits, Fortnite LEGO, hilarious card games, and fun STEM reads.",
+    quickAnswer:
+      "Snap Circuits Jr. ($32.99), UNO Show 'Em No Mercy ($14.28), and the NatGeo Dino Terrarium ($16.99) hit the sweet spot between cool and creative.",
+    filter: (p) =>
+      [
+        "upgraded-magnetic-bricks",
+        "natgeo-dino-terrarium",
+        "magic-gel-water-pets",
+        "snap-circuits-jr",
+        "apitor-coding-robot",
+        "lego-fortnite-battle-bus",
+        "uno-no-mercy-tin",
+        "taco-cat-goat-cheese-pizza",
+        "flip-7-card-game",
+        "way-things-work-book",
+      ].includes(p.id),
+  },
+];
+
+export function getGuideProducts(guide: GiftGuide): ProductItem[] {
+  const matched = PRODUCTS.filter(guide.filter).sort(
+    (a, b) => a.featuredRank - b.featuredRank
+  );
+  return guide.maxItems ? matched.slice(0, guide.maxItems) : matched;
+}
+
+export function getGuideBySlug(slug: string): GiftGuide | undefined {
+  return GIFT_GUIDES.find((g) => g.slug === slug);
+}
