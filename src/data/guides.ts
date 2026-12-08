@@ -143,6 +143,58 @@ export const GIFT_GUIDES: GiftGuide[] = [
       ].includes(p.id),
   },
   {
+    slug: "best-stocking-stuffers-under-15",
+    group: "occasion",
+    title: "Best Stocking Stuffers Under $15 for Kids, Teens & Adults",
+    shortTitle: "Stocking Stuffers (<$15)",
+    eyebrow: "Holiday Favorite",
+    description:
+      "Compact, genuinely useful, and zero dollar-store junk — hand-checked stocking stuffers strictly under $15 across games, fidgets, bath treats, and clever desk hacks.",
+    quickAnswer:
+      "Spot It! ($5.50), BUNMO Pop Tubes ($6.98), Taco Cat Goat Cheese Pizza ($9.95), and Shower Steamers ($9.99) fit cleanly in any stocking and get used immediately on Christmas morning.",
+    filter: (p) => p.priceUsd <= 15,
+    maxItems: 18,
+  },
+  {
+    slug: "best-last-minute-christmas-gifts-under-25",
+    group: "occasion",
+    title: "Best Last-Minute Amazon Christmas Gifts Under $25",
+    shortTitle: "Last-Minute Christmas (<$25)",
+    eyebrow: "Fast Prime Picks",
+    description:
+      "Down to the wire? Every crowd-pleasing gift here is strictly under $25 with thousands of verified Amazon US buyer reviews — zero guesswork for family, friends, or kids.",
+    quickAnswer:
+      "When you need a guaranteed safe bet under $25, grab Burt's Bees 6-Piece Tin ($21.75), Candle Warmer Lamp ($16.19), Snoop Dogg's Cookbook ($14.40), or Upgraded Magnetic STEM Bricks ($14.24).",
+    filter: (p) => p.priceUsd <= 25 && p.reviewsNum >= 1000,
+    maxItems: 18,
+  },
+  {
+    slug: "best-secret-santa-gifts-for-coworkers-under-20",
+    group: "occasion",
+    title: "Best Secret Santa Gifts for Coworkers Under $20",
+    shortTitle: "Coworker Secret Santa (<$20)",
+    eyebrow: "Office Under $20",
+    description:
+      "Strictly under a $20 office cap, zero HR awkwardness, and actually useful at a desk — proven picks coworkers keep instead of regifting.",
+    quickAnswer:
+      "Lamicall Aluminum Phone Stand ($12.99), Candle Warmer Lamp ($16.19), and Infinity Cube Fidget ($9.99) feel thoughtful and stay under a strict $20 office limit.",
+    filter: (p) =>
+      p.priceUsd <= 20 &&
+      (p.category === "fidget" ||
+        p.category === "gadgets" ||
+        [
+          "last-nerve-candle",
+          "shower-steamers-6pk",
+          "wooden-tree-coasters",
+          "candle-warmer-lamp",
+          "snoop-dogg-cookbook",
+          "tequila-mockingbird-book",
+          "movie-night-popcorn-set",
+          "burrito-blanket",
+        ].includes(p.id)),
+    maxItems: 16,
+  },
+  {
     slug: "best-housewarming-gifts",
     group: "occasion",
     title: "Best Housewarming & Host Gifts",

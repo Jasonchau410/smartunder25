@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   ChevronRight,
   Gift,
   Sparkles,
@@ -17,6 +19,7 @@ import {
   getGuideProducts,
 } from "@/data/guides";
 import { PRICE_UPDATED_LABEL, PRODUCTS, buildAmazonUrl } from "@/data/catalog";
+import { getProductVerdict } from "@/data/verdicts";
 import { AmazonLink } from "@/components/AmazonLink";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -210,7 +213,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
+      <main className="mx-auto max-w-6xl px-4 pb-28 pt-7 sm:px-6 sm:pt-10 md:pb-20">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -265,12 +268,12 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
               {guide.quickAnswer}
             </p>
 
-            {/* Top 3 Quick Winner Pills */}
+            {/* Top 3 Quick Winner Cards with Real Thumbnails (Mobile-First Above the Fold) */}
             {topPick && budgetPick && mostReviewedPick && (
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
-                  { label: "Top Pick", item: topPick },
-                  { label: "Best Budget", item: budgetPick },
+                  { label: "★ Best Overall", item: topPick },
+                  { label: "Best Value", item: budgetPick },
                   { label: "Most Reviewed", item: mostReviewedPick },
                 ].map((slot) => (
                   <AmazonLink
@@ -281,19 +284,31 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                     category={slot.item.category}
                     placement="guide_quick_winner"
                     guideSlug={guide.slug}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-amber-200/90 bg-white px-3.5 py-2.5 text-xs transition-all hover:border-slate-900"
+                    className="group flex items-center gap-3 rounded-2xl border border-amber-200/90 bg-white p-3 text-xs shadow-2xs transition-all hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-sm"
                   >
-                    <div className="min-w-0">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-1.5">
+                      <img
+                        src={slot.item.imageUrl}
+                        alt={slot.item.title}
+                        className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
                       <span className="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
                         {slot.label}
                       </span>
-                      <span className="block truncate font-bold text-slate-900">
+                      <span className="mt-0.5 block truncate font-extrabold text-slate-950 group-hover:text-blue-700">
                         {slot.item.title}
                       </span>
+                      <div className="mt-1 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-slate-500">
+                          ★ {slot.item.rating.toFixed(1)} ({slot.item.reviewsDisplay})
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-black text-slate-950">
+                          ${slot.item.priceUsd.toFixed(2)} →
+                        </span>
+                      </div>
                     </div>
-                    <span className="shrink-0 font-black text-slate-950">
-                      ${slot.item.priceUsd.toFixed(2)}
-                    </span>
                   </AmazonLink>
                 ))}
               </div>
@@ -362,7 +377,18 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             Every Pick in This Guide
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
-            {items.map((item, idx) => (
+            {items.map((item, idx) => {
+              const verdict = getProductVerdict(item);
+              const awardLabel =
+                idx === 0
+                  ? "★ Best Overall"
+                  : budgetPick && item.id === budgetPick.id
+                    ? "Best Value"
+                    : mostReviewedPick && item.id === mostReviewedPick.id
+                      ? "Most Reviewed"
+                      : null;
+
+              return (
                 <article
                   key={item.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
@@ -384,6 +410,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                     />
                     <span className="absolute top-3 left-3 rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-400">
                       #{idx + 1}
+                      {awardLabel ? ` · ${awardLabel}` : ""}
                     </span>
                     <span className="absolute top-3 right-3 rounded-full border border-slate-200 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
                       {item.audienceTag}
@@ -413,9 +440,27 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                       {item.title}
                     </AmazonLink>
 
-                    <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                       {item.blurb}
                     </p>
+
+                    {/* Honest Editorial Verdict: Why It Wins + Heads-Up Trade-Off */}
+                    <div className="mt-3 flex-1 space-y-2 rounded-xl border border-slate-100 bg-slate-50/90 p-3 text-[11px] leading-relaxed">
+                      <div className="flex items-start gap-1.5 text-slate-700">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        <span>
+                          <strong className="text-slate-900">Why it wins:</strong>{" "}
+                          {verdict.whyItWins}
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-1.5 text-slate-600">
+                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                        <span>
+                          <strong className="text-slate-800">Heads-up:</strong>{" "}
+                          {verdict.headsUp}
+                        </span>
+                      </div>
+                    </div>
 
                     <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-3.5">
                       <div>
@@ -443,7 +488,8 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                     </div>
                   </div>
                 </article>
-              ))}
+              );
+            })}
           </div>
         </section>
 
@@ -505,6 +551,43 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
       </main>
 
       <SiteFooter maxWidth="max-w-6xl" />
+
+      {/* Mobile Sticky Bottom #1 Top Pick Quick Bar */}
+      {topPick && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur-md md:hidden">
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-slate-50 p-1">
+                <img
+                  src={topPick.imageUrl}
+                  alt={topPick.title}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="min-w-0">
+                <span className="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+                  ★ #1 Pick · ${topPick.priceUsd.toFixed(2)}
+                </span>
+                <span className="block truncate text-xs font-extrabold text-slate-950">
+                  {topPick.title}
+                </span>
+              </div>
+            </div>
+            <AmazonLink
+              asin={topPick.asin}
+              title={topPick.title}
+              priceUsd={topPick.priceUsd}
+              category={topPick.category}
+              placement="guide_quick_winner"
+              guideSlug={guide.slug}
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-950 shadow-xs active:scale-95"
+            >
+              See it
+              <ArrowRight className="h-3.5 w-3.5" />
+            </AmazonLink>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

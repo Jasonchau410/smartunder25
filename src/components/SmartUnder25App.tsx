@@ -572,6 +572,47 @@ export function SmartUnder25App() {
             </div>
           </div>
 
+          {/* Holiday & Popular 1-Tap Quick-Jump Chips */}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
+              Trending Now:
+            </span>
+            {[
+              {
+                href: "/guides/best-stocking-stuffers-under-15",
+                label: "Stocking Stuffers (<$15)",
+              },
+              {
+                href: "/guides/best-white-elephant-and-secret-santa-gifts",
+                label: "White Elephant (<$25)",
+              },
+              {
+                href: "/guides/best-last-minute-christmas-gifts-under-25",
+                label: "Last-Minute Christmas",
+              },
+              {
+                href: "/guides/best-secret-santa-gifts-for-coworkers-under-20",
+                label: "Coworker (<$20)",
+              },
+              {
+                href: "/guides/best-gifts-for-kids-ages-3-to-7",
+                label: "Kids Ages 3–7",
+              },
+              {
+                href: "/guides/best-wfh-stress-relief-desk-toys",
+                label: "WFH Desk Toys",
+              },
+            ].map((chip) => (
+              <Link
+                key={chip.href}
+                href={chip.href}
+                className="rounded-full border border-amber-200/90 bg-amber-50/80 px-3 py-1 text-xs font-bold text-slate-800 transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+              >
+                {chip.label}
+              </Link>
+            ))}
+          </div>
+
           {/* 5 Clear Category Tabs */}
           <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-6">
             {CATEGORIES.map((cat) => {
@@ -801,24 +842,24 @@ export function SmartUnder25App() {
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
+                slug: "best-stocking-stuffers-under-15",
+                tag: "Holiday · Under $15",
+                title: "Best Stocking Stuffers Under $15",
+              },
+              {
+                slug: "best-last-minute-christmas-gifts-under-25",
+                tag: "Fast Prime · Under $25",
+                title: "Last-Minute Amazon Christmas Gifts",
+              },
+              {
+                slug: "best-secret-santa-gifts-for-coworkers-under-20",
+                tag: "Office · Under $20",
+                title: "Secret Santa Gifts for Coworkers",
+              },
+              {
                 slug: "best-wfh-stress-relief-desk-toys",
-                tag: "New · WFH",
+                tag: "WFH · Desk Toys",
                 title: "WFH Stress-Relief & Desk Fidget Toys",
-              },
-              {
-                slug: "best-kids-birthday-party-gifts",
-                tag: "Birthday",
-                title: "Kids' Birthday Party Gifts Under $25",
-              },
-              {
-                slug: "best-party-and-card-games",
-                tag: "Game Night",
-                title: "Best Party & Card Games",
-              },
-              {
-                slug: "best-gift-books-kids-and-adults",
-                tag: "Books",
-                title: "Best Gift Books for Kids & Adults",
               },
             ].map((g) => (
               <Link
