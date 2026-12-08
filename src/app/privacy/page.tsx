@@ -69,13 +69,26 @@ export default function PrivacyPolicyPage() {
 
           <section className="space-y-2">
             <h2 className="text-lg font-extrabold text-slate-950">
-              1. Privacy-Friendly Site Analytics
+              1. Site Analytics &amp; Heatmaps
             </h2>
             <p className="text-sm leading-relaxed text-slate-600">
               We use Vercel Web Analytics to understand aggregate site traffic
               (such as popular gift guides, referral sources, and device types).
-              Vercel Web Analytics does not use third-party advertising cookies
-              or track individual visitors across websites.
+              We also partner with Microsoft Clarity to capture how visitors
+              interact with our website through behavioral metrics, heatmaps,
+              and session replay to improve layout and gift recommendations.
+              Website usage data is captured using first- and third-party
+              cookies and other tracking technologies; for more information
+              about how Microsoft collects and uses your data, visit the{" "}
+              <a
+                href="https://privacy.microsoft.com/privacystatement"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-blue-700 hover:underline"
+              >
+                Microsoft Privacy Statement
+              </a>
+              .
             </p>
           </section>
 

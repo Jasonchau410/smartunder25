@@ -45,6 +45,21 @@ export function AmazonLink({
     } catch {
       // Never block outbound navigation if analytics is unavailable
     }
+
+    try {
+      const w = window as unknown as {
+        clarity?: (cmd: string, ...args: string[]) => void;
+      };
+      if (typeof w.clarity === "function") {
+        w.clarity("set", "clicked_asin", asin);
+        w.clarity("set", "clicked_product", title.slice(0, 80));
+        w.clarity("set", "clicked_placement", placement);
+        w.clarity("set", "clicked_guide", guideSlug ?? "home");
+        w.clarity("event", "amazon_click");
+      }
+    } catch {
+      // Never block outbound navigation if Clarity is unavailable
+    }
   };
 
   return (
