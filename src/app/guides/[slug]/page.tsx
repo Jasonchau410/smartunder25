@@ -210,7 +210,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-28 pt-7 sm:px-6 sm:pt-10 md:pb-20">
+      <main className="mx-auto max-w-6xl px-4 pb-28 pt-4 sm:px-6 sm:pt-8 md:pb-20">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -227,23 +227,23 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           <span className="text-slate-900">{guide.shortTitle}</span>
         </nav>
 
-        {/* Guide Header */}
-        <section className="mt-5 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
+        {/* Guide Header (Compact Above-the-Fold on Mobile) */}
+        <section className="mt-3.5 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs sm:mt-5 sm:p-8">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800 ring-1 ring-amber-200/80 sm:text-xs">
             <Sparkles className="h-3.5 w-3.5 text-amber-600" />
             {guide.eyebrow} · Updated {PRICE_UPDATED_LABEL}
           </span>
 
-          <h1 className="mt-3.5 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl leading-[1.12]">
+          <h1 className="mt-2.5 text-2xl font-black tracking-tight text-slate-950 sm:mt-3.5 sm:text-4xl leading-[1.12]">
             {guide.title}
           </h1>
 
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
             {guide.description}
           </p>
 
           {/* Above-the-First-Link FTC & Amazon Associates Disclosure */}
-          <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500 sm:mt-3">
             <strong className="text-slate-700">Reader-supported:</strong> As an
             Amazon Associate I earn from qualifying purchases at no extra cost
             to you.{" "}
@@ -256,59 +256,110 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             .
           </p>
 
-          {/* ToysUnder-Style "QUICK ANSWER" Box */}
-          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/80 p-5">
+          {/* Above-the-Fold "QUICK ANSWER" + Featured Winners Grid */}
+          <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5 sm:mt-5 sm:p-5">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
-              ⚡ Quick Answer
+              ⚡ Quick Answer — Tap Any Pick to Check Live Amazon Price
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-800">
+            <p className="mt-1 text-xs leading-relaxed text-slate-800 sm:text-sm">
               {guide.quickAnswer}
             </p>
 
-            {/* Top 3 Quick Winner Cards with Real Thumbnails (Mobile-First Above the Fold) */}
-            {topPick && budgetPick && mostReviewedPick && (
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {[
-                  { label: "★ Best Overall", item: topPick },
-                  { label: "Best Value", item: budgetPick },
-                  { label: "Most Reviewed", item: mostReviewedPick },
-                ].map((slot) => (
-                  <AmazonLink
-                    key={slot.label}
-                    asin={slot.item.asin}
-                    title={slot.item.title}
-                    priceUsd={slot.item.priceUsd}
-                    category={slot.item.category}
-                    placement="guide_quick_winner"
-                    guideSlug={guide.slug}
-                    className="group flex items-center gap-3 rounded-2xl border border-amber-200/90 bg-white p-3 text-xs shadow-2xs transition-all hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-sm"
-                  >
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-1.5">
-                      <img
-                        src={slot.item.imageUrl}
-                        alt={slot.item.title}
-                        className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
-                        {slot.label}
-                      </span>
-                      <span className="mt-0.5 block truncate font-extrabold text-slate-950 group-hover:text-blue-700">
-                        {slot.item.title}
-                      </span>
-                      <div className="mt-1 flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold text-slate-500">
-                          ★ {slot.item.rating.toFixed(1)} ({slot.item.reviewsDisplay})
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-black text-slate-950">
-                          ${slot.item.priceUsd.toFixed(2)} →
-                        </span>
+            {/* Featured 4-Pick Grid (Ad-Matched Guides) OR Top 3 Quick Winner Cards */}
+            {guide.featuredIds && guide.featuredIds.length >= 4 ? (
+              <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                {items.slice(0, 4).map((item, idx) => {
+                  const labels = [
+                    "★ #1 Crowd Favorite",
+                    "🔥 Office Laugh Hit",
+                    "⭐ 40K+ Reviews",
+                    "🎲 55K+ Reviews",
+                  ];
+                  return (
+                    <AmazonLink
+                      key={item.id}
+                      asin={item.asin}
+                      title={item.title}
+                      priceUsd={item.priceUsd}
+                      category={item.category}
+                      placement="guide_quick_winner"
+                      guideSlug={guide.slug}
+                      className="group flex items-center gap-3 rounded-2xl border border-amber-200/90 bg-white p-2.5 text-xs shadow-2xs transition-all hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-sm sm:flex-col sm:items-stretch sm:p-3"
+                    >
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-1.5 sm:h-28 sm:w-full">
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                        />
                       </div>
-                    </div>
-                  </AmazonLink>
-                ))}
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+                          {labels[idx] ?? `#${idx + 1} Pick`}
+                        </span>
+                        <span className="mt-0.5 block truncate font-extrabold text-slate-950 group-hover:text-blue-700">
+                          {item.title}
+                        </span>
+                        <div className="mt-1.5 flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-slate-500">
+                            ★ {item.rating.toFixed(1)} ({item.reviewsDisplay})
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-black text-slate-950">
+                            ${item.priceUsd.toFixed(2)} →
+                          </span>
+                        </div>
+                      </div>
+                    </AmazonLink>
+                  );
+                })}
               </div>
+            ) : (
+              topPick &&
+              budgetPick &&
+              mostReviewedPick && (
+                <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {[
+                    { label: "★ Best Overall", item: topPick },
+                    { label: "Best Value", item: budgetPick },
+                    { label: "Most Reviewed", item: mostReviewedPick },
+                  ].map((slot) => (
+                    <AmazonLink
+                      key={slot.label}
+                      asin={slot.item.asin}
+                      title={slot.item.title}
+                      priceUsd={slot.item.priceUsd}
+                      category={slot.item.category}
+                      placement="guide_quick_winner"
+                      guideSlug={guide.slug}
+                      className="group flex items-center gap-3 rounded-2xl border border-amber-200/90 bg-white p-3 text-xs shadow-2xs transition-all hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-sm"
+                    >
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-1.5">
+                        <img
+                          src={slot.item.imageUrl}
+                          alt={slot.item.title}
+                          className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+                          {slot.label}
+                        </span>
+                        <span className="mt-0.5 block truncate font-extrabold text-slate-950 group-hover:text-blue-700">
+                          {slot.item.title}
+                        </span>
+                        <div className="mt-1 flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-slate-500">
+                            ★ {slot.item.rating.toFixed(1)} ({slot.item.reviewsDisplay})
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-black text-slate-950">
+                            ${slot.item.priceUsd.toFixed(2)} →
+                          </span>
+                        </div>
+                      </div>
+                    </AmazonLink>
+                  ))}
+                </div>
+              )
             )}
           </div>
         </section>

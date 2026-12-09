@@ -10,6 +10,8 @@ export interface GiftGuide {
   eyebrow: string;
   description: string;
   quickAnswer: string;
+  /** Optional explicit ordered product IDs pinned to the very top of this guide (e.g., matching ad creatives) */
+  featuredIds?: string[];
   /** Product IDs or filter rule to populate this guide */
   filter: (p: ProductItem) => boolean;
   maxItems?: number;
@@ -125,7 +127,13 @@ export const GIFT_GUIDES: GiftGuide[] = [
     description:
       "Funny, useful, and genuinely worth fighting over — the highest-rated Secret Santa and White Elephant picks from $6.48 to $25.",
     quickAnswer:
-      "The Burrito Tortilla Blanket ($13.98), \"My Last Nerve\" Candle ($8.99), and Snoop Dogg's Cookbook ($14.40) get the biggest laughs and actually get kept.",
+      "The Burrito Tortilla Blanket ($13.98), \"My Last Nerve\" Candle ($8.99), Snoop Dogg's Cookbook ($14.40), and Taco Cat Goat Cheese Pizza ($9.95) get the biggest laughs and actually get kept.",
+    featuredIds: [
+      "burrito-blanket",
+      "last-nerve-candle",
+      "snoop-dogg-cookbook",
+      "taco-cat-goat-cheese-pizza",
+    ],
     filter: (p) =>
       [
         "car-fry-holder",
@@ -455,9 +463,18 @@ export const GIFT_GUIDES: GiftGuide[] = [
 ];
 
 export function getGuideProducts(guide: GiftGuide): ProductItem[] {
-  const matched = PRODUCTS.filter(guide.filter).sort(
-    (a, b) => a.featuredRank - b.featuredRank
-  );
+  const matched = PRODUCTS.filter(guide.filter).sort((a, b) => {
+    if (guide.featuredIds && guide.featuredIds.length > 0) {
+      const idxA = guide.featuredIds.indexOf(a.id);
+      const idxB = guide.featuredIds.indexOf(b.id);
+      if (idxA !== -1 || idxB !== -1) {
+        if (idxA === -1) return 1;
+        if (idxB === -1) return -1;
+        return idxA - idxB;
+      }
+    }
+    return a.featuredRank - b.featuredRank;
+  });
   return guide.maxItems ? matched.slice(0, guide.maxItems) : matched;
 }
 
