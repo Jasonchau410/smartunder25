@@ -23,10 +23,20 @@ export type SortMode =
   | "rating-desc";
 
 export const AMAZON_ASSOCIATE_TAG = "smartunder25-20";
-export const PRICE_UPDATED_LABEL = "Dec 7, 2026";
+export const PRICE_UPDATED_LABEL = "Dec 2026";
 
 export function buildAmazonUrl(asin: string): string {
   return `https://www.amazon.com/dp/${asin}?tag=${AMAZON_ASSOCIATE_TAG}`;
+}
+
+export function buildAmazonCartUrl(asins: string[]): string {
+  const unique = Array.from(new Set(asins)).slice(0, 10);
+  const params = new URLSearchParams({ AssociateTag: AMAZON_ASSOCIATE_TAG });
+  unique.forEach((asin, idx) => {
+    params.set(`ASIN.${idx + 1}`, asin);
+    params.set(`Quantity.${idx + 1}`, "1");
+  });
+  return `https://www.amazon.com/gp/aws/cart/add.html?${params.toString()}`;
 }
 
 export interface ProductItem {
@@ -65,7 +75,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 43749,
     reviewsDisplay: "43.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61vH4zx4P9L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61vH4zx4P9L._AC_SL600_.jpg",
     blurb: "Stretch, pop, connect, and twist — hugely popular screen-free sensory toy for car rides and birthdays.",
     featuredRank: 4,
   },
@@ -81,7 +91,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 5314,
     reviewsDisplay: "5.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/712ZSe3sBsL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/712ZSe3sBsL._AC_SL600_.jpg",
     blurb: "Mold pretend fruit and swirl colorful Play-Doh smoothies — zero batteries and huge toddler appeal.",
     featuredRank: 24,
   },
@@ -97,7 +107,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2836,
     reviewsDisplay: "2.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81KDPZ3GLxL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81KDPZ3GLxL._AC_SL600_.jpg",
     blurb: "Pocket-sized imaginative puppet set that sparks instant giggles at bedtime or preschool parties.",
     featuredRank: 45,
   },
@@ -113,7 +123,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1755,
     reviewsDisplay: "1.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81TR-ajgFKL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81TR-ajgFKL._AC_SL600_.jpg",
     blurb: "Pixel-style 1-inch magnetic cubes kids snap into miniature worlds without any screen time.",
     featuredRank: 28,
   },
@@ -129,7 +139,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1068,
     reviewsDisplay: "1.1K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81Ty8VsTSuL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81Ty8VsTSuL._AC_SL600_.jpg",
     blurb: "Budget-friendly translucent magnetic tiles that introduce 3D STEM building for under ten bucks.",
     featuredRank: 32,
   },
@@ -145,7 +155,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 11149,
     reviewsDisplay: "11.1K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81ntQ2B0pxL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81ntQ2B0pxL._AC_SL600_.jpg",
     blurb: "Over 11,000 parent reviews — strong magnets and smooth edges keep young builders busy for hours.",
     featuredRank: 15,
   },
@@ -161,7 +171,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 815,
     reviewsDisplay: "815",
     imageUrl:
-      "https://m.media-amazon.com/images/I/91KVeBCJP7L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/91KVeBCJP7L._AC_SL600_.jpg",
     blurb: "Grow real plants inside a glowing mini dinosaur habitat — part science experiment, part nightlight.",
     featuredRank: 20,
   },
@@ -177,7 +187,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 634,
     reviewsDisplay: "634",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61PA7yaLbZL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61PA7yaLbZL._AC_SL600_.jpg",
     blurb: "Kid-sized Boba Fett starship with projectile launcher and poseable figure — guaranteed Star Wars hit.",
     featuredRank: 46,
   },
@@ -193,7 +203,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1068,
     reviewsDisplay: "1.1K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81C-K4VB-cL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81C-K4VB-cL._AC_SL600_.jpg",
     blurb: "Self-contained play bin with moldable sand and glowing castle pieces for mess-controlled indoor play.",
     featuredRank: 48,
   },
@@ -209,7 +219,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 3292,
     reviewsDisplay: "3.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71pPWtK7cCL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71pPWtK7cCL._AC_SL600_.jpg",
     blurb: "Kids squeeze colored gel into molds and watch squishy 3D water elves form in minutes — huge party hit.",
     featuredRank: 29,
   },
@@ -225,7 +235,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1610,
     reviewsDisplay: "1.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/91mzzPouV6L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/91mzzPouV6L._AC_SL600_.jpg",
     blurb: "Floating LEGO fireboat with water-element cannon, speedboat, and 3 minifigures for imaginative play.",
     featuredRank: 11,
   },
@@ -241,7 +251,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 29181,
     reviewsDisplay: "29.2K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71wjLjOAVBL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71wjLjOAVBL._AC_SL600_.jpg",
     blurb: "Nearly 30,000 glowing reviews — kids snap together real working sirens, fans, and light circuits safely.",
     featuredRank: 5,
   },
@@ -257,7 +267,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 328,
     reviewsDisplay: "328",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71QZ6rXB4LL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71QZ6rXB4LL._AC_SL600_.jpg",
     blurb: "Build 6 motorized robot models and control them with beginner-friendly block coding via app.",
     featuredRank: 34,
   },
@@ -273,7 +283,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2137,
     reviewsDisplay: "2.1K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81HnyxCjtxL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81HnyxCjtxL._AC_SL600_.jpg",
     blurb: "Show-stopping centerpiece build packed with 9 Fortnite minifigures, Slurp Juice, and removable roof.",
     featuredRank: 13,
   },
@@ -289,7 +299,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1266,
     reviewsDisplay: "1.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81SN6Zq2BnL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81SN6Zq2BnL._AC_SL600_.jpg",
     blurb: "4.9★ display masterpiece with posable arms, golden brick details, and collector plaque.",
     featuredRank: 16,
   },
@@ -309,7 +319,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1877,
     reviewsDisplay: "1.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71Pb5-Ug8uL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71Pb5-Ug8uL._AC_SL600_.jpg",
     blurb: "Spot the single matching symbol faster than everyone else — 5 mini-games in one travel-ready deck.",
     featuredRank: 25,
   },
@@ -325,7 +335,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 6841,
     reviewsDisplay: "6.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81TDmzGR+NL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81TDmzGR+NL._AC_SL600_.jpg",
     blurb: "Addictive 4.9★ push-your-luck card game — teaches in 60 seconds and works with any group size.",
     featuredRank: 2,
   },
@@ -341,7 +351,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 36743,
     reviewsDisplay: "36.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81SQgE435+L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81SQgE435+L._AC_SL600_.jpg",
     blurb: "All the sneaky thrills of Monopoly packed into a 15-minute card game nobody ever refuses to play.",
     featuredRank: 6,
   },
@@ -357,7 +367,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1210,
     reviewsDisplay: "1.2K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71Yn1FnHnBL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71Yn1FnHnBL._AC_SL600_.jpg",
     blurb: "Fast-paced 4-letter word race where every card changes the word on the table in real time.",
     featuredRank: 50,
   },
@@ -373,7 +383,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 55168,
     reviewsDisplay: "55.2K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61L3JcwfsDL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61L3JcwfsDL._AC_SL600_.jpg",
     blurb: "55,000+ rave reviews: takes 1 minute to teach and turns any quiet room into nonstop belly laughs.",
     featuredRank: 1,
   },
@@ -389,7 +399,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2937,
     reviewsDisplay: "2.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81hsQ2HK0mL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81hsQ2HK0mL._AC_SL600_.jpg",
     blurb: "Comes in a bright Sriracha-bottle pouch — fast reaction slap game that looks hilarious on gift tables.",
     featuredRank: 51,
   },
@@ -405,7 +415,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 9193,
     reviewsDisplay: "9.2K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/812kGA-waGL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/812kGA-waGL._AC_SL600_.jpg",
     blurb: "The ruthless edition with Draw 10 cards and stacking rules — comes in a sturdy metal collector tin.",
     featuredRank: 14,
   },
@@ -421,7 +431,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2297,
     reviewsDisplay: "2.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61cB6Y33kDL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61cB6Y33kDL._AC_SL600_.jpg",
     blurb: "Surprising true-or-false trivia everyone can guess even without memorizing obscure facts.",
     featuredRank: 42,
   },
@@ -437,7 +447,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 3960,
     reviewsDisplay: "4K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61eVZ9uoj-L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61eVZ9uoj-L._AC_SL600_.jpg",
     blurb: "Family-friendly voting party game that sparks hilarious stories across mixed friend groups.",
     featuredRank: 47,
   },
@@ -453,7 +463,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 5400,
     reviewsDisplay: "5.4K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71nJWOUlnoL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71nJWOUlnoL._AC_SL600_.jpg",
     blurb: "Chaotic rule-stacking party game where forgetting one silly rule costs you the round.",
     featuredRank: 37,
   },
@@ -469,7 +479,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 16793,
     reviewsDisplay: "16.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/717gHLGDGzL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/717gHLGDGzL._AC_SL600_.jpg",
     blurb: "Award-winning tactile tile-drafting board game — gorgeous components, easy to teach, endlessly replayable.",
     featuredRank: 8,
   },
@@ -485,7 +495,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 912,
     reviewsDisplay: "912",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81be7iLdHiL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81be7iLdHiL._AC_SL600_.jpg",
     blurb: "The modern gateway board game every household loves — collect train cards and race across the map.",
     featuredRank: 21,
   },
@@ -501,7 +511,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 15280,
     reviewsDisplay: "15.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/51FQfTXB+HL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/51FQfTXB+HL._AC_SL600_.jpg",
     blurb: "4.9★ legend of adult game nights — wooden placards, hidden roles, and unforgettable bluffing drama.",
     featuredRank: 9,
   },
@@ -517,7 +527,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 3265,
     reviewsDisplay: "3.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81DF9OaRQiL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81DF9OaRQiL._AC_SL600_.jpg",
     blurb: "Simultaneous card drafting lets up to 7 players build ancient civilizations in just 30 minutes.",
     featuredRank: 33,
   },
@@ -537,7 +547,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 7314,
     reviewsDisplay: "7.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81bVk+YVhOL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81bVk+YVhOL._AC_SL600_.jpg",
     blurb: "65 witty literary cocktail recipes with illustrations — one of the best under-$10 host gifts on Amazon.",
     featuredRank: 12,
   },
@@ -553,7 +563,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 893,
     reviewsDisplay: "893",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81zzjYEhbjL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81zzjYEhbjL._AC_SL600_.jpg",
     blurb: "Lushly illustrated hardcover exploring bird folklore around the world — looks boutique on any shelf.",
     featuredRank: 44,
   },
@@ -569,7 +579,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 9860,
     reviewsDisplay: "9.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/613znXUaEWL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/613znXUaEWL._AC_SL600_.jpg",
     blurb: "Step-by-step screen-free drawing guide with 300 adorable animals, foods, and doodles kids actually finish.",
     featuredRank: 18,
   },
@@ -585,7 +595,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 12713,
     reviewsDisplay: "12.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/819lHzOP-1L._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/819lHzOP-1L._AC_SL600_.jpg",
     blurb: "Over 12,000 hilarious reviews — a legendary laugh-out-loud White Elephant or Secret Santa pick.",
     featuredRank: 35,
   },
@@ -601,7 +611,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 40918,
     reviewsDisplay: "40.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81oyKEjy-ML._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81oyKEjy-ML._AC_SL600_.jpg",
     blurb: "40,000+ five-star fans — legitimately delicious comfort-food recipes wrapped in Snoop's iconic humor.",
     featuredRank: 3,
   },
@@ -617,7 +627,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 20710,
     reviewsDisplay: "20.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71itaaDtCRL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71itaaDtCRL._AC_SL600_.jpg",
     blurb: "Bright hardcover answers to every 'Why?' question curious kids ask — over 20,000 parent reviews.",
     featuredRank: 7,
   },
@@ -633,7 +643,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2860,
     reviewsDisplay: "2.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81gL4hdCOiL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81gL4hdCOiL._AC_SL600_.jpg",
     blurb: "Beloved illustrated classic explaining everything from levers to smartphones with playful mammoths.",
     featuredRank: 27,
   },
@@ -649,7 +659,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 9028,
     reviewsDisplay: "9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81Zs6JQzk1L._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81Zs6JQzk1L._AC_SL600_.jpg",
     blurb: "Four laugh-out-loud chapter books in a giftable slipcase that turns reluctant readers into bookworms.",
     featuredRank: 30,
   },
@@ -665,7 +675,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 19098,
     reviewsDisplay: "19.1K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/915CMFqDGdL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/915CMFqDGdL._AC_SL600_.jpg",
     blurb: "Bucket-list road trips, hidden diners, and scenic wonders across every US state — 19,000+ reviews.",
     featuredRank: 19,
   },
@@ -681,7 +691,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2559,
     reviewsDisplay: "2.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71tQRiI6MDL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71tQRiI6MDL._AC_SL600_.jpg",
     blurb: "Packed with surprising history, science, and pop-culture trivia quizzes for coffee tables or road trips.",
     featuredRank: 41,
   },
@@ -701,7 +711,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 918,
     reviewsDisplay: "918",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61d6L9MOSHL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61d6L9MOSHL._AC_SL600_.jpg",
     blurb: "Instant laugh at Secret Santa or road trips — fits standard cup holders and holds drive-thru fries upright.",
     featuredRank: 55,
   },
@@ -717,7 +727,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 4859,
     reviewsDisplay: "4.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61X1oktFmFL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61X1oktFmFL._AC_SL600_.jpg",
     blurb: "Hilarious label meets a genuinely calming lavender soy candle — an easy office or friend favorite.",
     featuredRank: 23,
   },
@@ -733,7 +743,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 5531,
     reviewsDisplay: "5.5K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71tsJE8r5BL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71tsJE8r5BL._AC_SL600_.jpg",
     blurb: "Turns any weekday shower into a eucalyptus-and-lavender spa session — zero bathtub required.",
     featuredRank: 26,
   },
@@ -749,7 +759,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 9811,
     reviewsDisplay: "9.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81dPD2w4wSL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81dPD2w4wSL._AC_SL600_.jpg",
     blurb: "Nearly 10,000 happy buyers — extends neatly for hard-to-reach spots and packs in a slick gift pouch.",
     featuredRank: 39,
   },
@@ -765,7 +775,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2494,
     reviewsDisplay: "2.5K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71PXBU4OCEL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71PXBU4OCEL._AC_SL600_.jpg",
     blurb: "Playful prints with soft everyday comfort — an effortless crowd-pleaser when you need a fun gift fast.",
     featuredRank: 54,
   },
@@ -781,7 +791,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 9038,
     reviewsDisplay: "9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71Y-n6tMjgL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71Y-n6tMjgL._AC_SL600_.jpg",
     blurb: "Soft flannel tortilla throw that gets instant laughs at unboxing and actually gets used on movie nights.",
     featuredRank: 31,
   },
@@ -797,7 +807,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2664,
     reviewsDisplay: "2.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71b0CiGx-wL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71b0CiGx-wL._AC_SL600_.jpg",
     blurb: "Melts jar candles safely without an open flame and doubles as a warm ambient bedside lamp.",
     featuredRank: 17,
   },
@@ -813,7 +823,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 6789,
     reviewsDisplay: "6.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/818hCAEz0tL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/818hCAEz0tL._AC_SL600_.jpg",
     blurb: "Three gourmet popcorn kernels plus five bold seasonings — ready-to-gift box for movie lovers.",
     featuredRank: 36,
   },
@@ -829,7 +839,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 19650,
     reviewsDisplay: "19.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/91dVhVxn+OL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/91dVhVxn+OL._AC_SL600_.jpg",
     blurb: "Six iconic natural beeswax skincare essentials neatly packed in a reusable keepsake tin.",
     featuredRank: 10,
   },
@@ -845,7 +855,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 6598,
     reviewsDisplay: "6.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61BqtWA1DqL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61BqtWA1DqL._AC_SL600_.jpg",
     blurb: "Ultra-plush oversized hoodie blanket with a giant front pocket — feels way pricier than its tag.",
     featuredRank: 22,
   },
@@ -861,7 +871,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 15897,
     reviewsDisplay: "15.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/91M9E0tR9eL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/91M9E0tR9eL._AC_SL600_.jpg",
     blurb: "Nearly 16,000 reviews — vintage washed canvas with smart pockets that fits laptops, books, and daily gear.",
     featuredRank: 38,
   },
@@ -877,7 +887,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 625,
     reviewsDisplay: "625",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71+ZXrMQyFL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71+ZXrMQyFL._AC_SL600_.jpg",
     blurb: "Weighted plush wrap hugs shoulders and upper back with soothing heat after long desk days.",
     featuredRank: 52,
   },
@@ -897,7 +907,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1624,
     reviewsDisplay: "1.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/818li8gtmfL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/818li8gtmfL._AC_SL600_.jpg",
     blurb: "Clever desk upgrade that puts every Excel and Windows keyboard shortcut right beneath your wrist.",
     featuredRank: 43,
   },
@@ -913,7 +923,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 28535,
     reviewsDisplay: "28.5K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61O0JDXqtPL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61O0JDXqtPL._AC_SL600_.jpg",
     blurb: "Whisper-quiet 3-speed breeze that plugs straight into your laptop or power bank — under $10 steal.",
     featuredRank: 40,
   },
@@ -929,7 +939,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 874,
     reviewsDisplay: "874",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71D2J3fG2EL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71D2J3fG2EL._AC_SL600_.jpg",
     blurb: "Stacks into a decorative mini wooden tree when not in use and unfolds automatically under your mug.",
     featuredRank: 57,
   },
@@ -945,7 +955,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 750,
     reviewsDisplay: "750",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61wR6PSRA8L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61wR6PSRA8L._AC_SL600_.jpg",
     blurb: "Pocket-sized everyday multitool packed with practical fix-it tools — easy gift for guys.",
     featuredRank: 56,
   },
@@ -961,7 +971,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 943,
     reviewsDisplay: "943",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61Zng33wALL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61Zng33wALL._AC_SL600_.jpg",
     blurb: "Nostalgic mixtape organizer that holds pens and dispenses sticky tape — instant desk conversation starter.",
     featuredRank: 58,
   },
@@ -977,7 +987,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 39213,
     reviewsDisplay: "39.2K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61Pcu2ZvkUL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61Pcu2ZvkUL._AC_SL600_.jpg",
     blurb: "Nearly 40,000 five-star fans — solid weighted base keeps your phone angled cleanly for video calls.",
     featuredRank: 4,
   },
@@ -993,7 +1003,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1601,
     reviewsDisplay: "1.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/715ij8LcziL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/715ij8LcziL._AC_SL600_.jpg",
     blurb: "Writes like a real pen and snaps apart into magnetic sculptural shapes during long calls.",
     featuredRank: 53,
   },
@@ -1009,7 +1019,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 6356,
     reviewsDisplay: "6.4K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71WJqjPAtxL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71WJqjPAtxL._AC_SL600_.jpg",
     blurb: "Minimalist matte-white tilt fan with strong airflow and low hum for stuffy workspaces.",
     featuredRank: 59,
   },
@@ -1025,7 +1035,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 4611,
     reviewsDisplay: "4.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/711rO4WnvOL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/711rO4WnvOL._AC_SL600_.jpg",
     blurb: "Raises your screen to ergonomic eye level while hiding notebooks and pens in a built-in drawer.",
     featuredRank: 49,
   },
@@ -1041,7 +1051,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 559,
     reviewsDisplay: "559",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71L0uXKTcpL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71L0uXKTcpL._AC_SL600_.jpg",
     blurb: "Five temperature presets plus auto shut-off timer keep morning coffee hot through back-to-back calls.",
     featuredRank: 60,
   },
@@ -1057,7 +1067,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 32137,
     reviewsDisplay: "32.1K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71hJbizdW8L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71hJbizdW8L._AC_SL600_.jpg",
     blurb: "32,000+ fans — write naturally, scan pages straight to Google Drive or Notion, then wipe clean with water.",
     featuredRank: 18,
   },
@@ -1073,7 +1083,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2731,
     reviewsDisplay: "2.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/618yTEtHltL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/618yTEtHltL._AC_SL600_.jpg",
     blurb: "App & voice-controlled ambient desk lamp with 64+ smooth lighting scenes and warm reading mode.",
     featuredRank: 27,
   },
@@ -1089,7 +1099,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 1807,
     reviewsDisplay: "1.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61QZKB8QIRL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61QZKB8QIRL._AC_SL600_.jpg",
     blurb: "Adorable mini-robot charger with expressive LED screen that fast-charges a MacBook Pro + 3 devices at once.",
     featuredRank: 14,
   },
@@ -1105,7 +1115,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 2582,
     reviewsDisplay: "2.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61KITCqU8BL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61KITCqU8BL._AC_SL600_.jpg",
     blurb: "Balances at a gravity-defying 23.5° angle in its magnetic pedestal — unforgettable luxury desk gift.",
     featuredRank: 22,
   },
@@ -1121,7 +1131,7 @@ const BASE_PRODUCTS: ProductItem[] = [
     reviewsNum: 998,
     reviewsDisplay: "998",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71qTtU45xSL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71qTtU45xSL._AC_SL600_.jpg",
     blurb: "Studio-grade tap-to-mute USB mic with built-in shock mount — massive upgrade for gaming, podcasts & Zoom.",
     featuredRank: 26,
   },

@@ -14,12 +14,14 @@ import {
   RotateCcw,
   Search,
   Share2,
+  ShoppingCart,
   SlidersHorizontal,
   Sparkles,
   Star,
   ToyBrick,
   Trash2,
   Truck,
+  Wand2,
   X,
   Zap,
 } from "lucide-react";
@@ -33,7 +35,7 @@ import {
   type ProductItem,
   type SortMode,
 } from "@/data/catalog";
-import { AmazonLink } from "@/components/AmazonLink";
+import { AmazonCartLink, AmazonLink } from "@/components/AmazonLink";
 import { GiftFinder } from "@/components/GiftFinder";
 import { GIFT_GUIDES } from "@/data/guides";
 
@@ -168,7 +170,7 @@ function ProductCard({
             placement="home_grid"
             className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2.5 text-xs font-extrabold text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
           >
-            See it
+            Check Price
             <ArrowRight className="h-3.5 w-3.5" />
           </AmazonLink>
         </div>
@@ -487,25 +489,34 @@ export function SmartUnder25App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 sm:pt-9">
-        {/* Clean Brand-Aligned Hero */}
-        <section className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-9">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <main className="mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 sm:pt-8">
+        {/* Clean Brand-Aligned Hero (Compact on Mobile) */}
+        <section className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                <span>
-                  {under25Count} Core Under-$25 Picks +{" "}
-                  {PRODUCTS.length - under25Count} Curated Upgrades ($25–$150)
-                </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800 ring-1 ring-amber-200/80 sm:text-xs">
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  <span>
+                    {under25Count} Under-$25 Picks +{" "}
+                    {PRODUCTS.length - under25Count} Upgrades ($25–$150)
+                  </span>
+                </div>
+                <a
+                  href="#gift-finder"
+                  className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-[11px] font-extrabold text-amber-400 shadow-xs hover:bg-slate-800 md:hidden"
+                >
+                  <Wand2 className="h-3 w-3" />
+                  10-Sec Finder ↓
+                </a>
               </div>
-              <h1 className="mt-3.5 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[42px] leading-[1.12]">
+              <h1 className="mt-3 text-2xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[42px] leading-[1.12]">
                 Smart gifts under $25 —{" "}
                 <span className="text-amber-600">
                   plus upgrades up to $150.
                 </span>
               </h1>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-base">
                 Start with our flagship Under-$25 collection across Kids Toys,
                 Party Games, Books, Gifts &amp; Desk Tech — or tap{" "}
                 <strong className="font-semibold text-slate-900">
@@ -1092,10 +1103,21 @@ export function SmartUnder25App() {
                   </span>
                 </div>
 
+                <AmazonCartLink
+                  asins={savedProducts.map((p) => p.asin)}
+                  totalUsd={savedTotal}
+                  placement="shortlist_drawer_cart"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-xs font-black text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  Add All {savedProducts.length} to Amazon Cart ({formatPrice(savedTotal)})
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </AmazonCartLink>
+
                 <button
                   type="button"
                   onClick={handleShareShortlist}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-xs font-extrabold text-white transition-all hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-extrabold text-white transition-all hover:bg-slate-800 cursor-pointer"
                 >
                   {copiedShortlist ? (
                     <>

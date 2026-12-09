@@ -6,12 +6,12 @@ import {
   Heart,
   Layers,
   RefreshCw,
-  Sparkles,
+  ShoppingCart,
   Star,
   Wand2,
 } from "lucide-react";
 import { PRODUCTS, type ProductItem } from "@/data/catalog";
-import { AmazonLink } from "@/components/AmazonLink";
+import { AmazonCartLink, AmazonLink } from "@/components/AmazonLink";
 
 type RecipientKey = "kids" | "friends" | "coworker" | "tech";
 type FinderBudgetKey = "10" | "25" | "50" | "150";
@@ -375,7 +375,7 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
                     placement="gift_finder"
                     className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-950 hover:bg-amber-300"
                   >
-                    See it
+                    Check Price
                     <ArrowRight className="h-3 w-3" />
                   </AmazonLink>
                 </div>
@@ -421,9 +421,16 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
               </span>
             </div>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-extrabold text-emerald-800 shadow-xs">
-            <Sparkles className="h-3 w-3 text-amber-500" />2 gifts, 1 budget
-          </span>
+          <AmazonCartLink
+            asins={[under25Bundle.a.asin, under25Bundle.b.asin]}
+            totalUsd={under25Bundle.total}
+            placement="gift_finder_combo_cart"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-emerald-800 active:scale-95"
+          >
+            <ShoppingCart className="h-3.5 w-3.5" />
+            Add Both to Cart (${under25Bundle.total.toFixed(2)})
+            <ArrowRight className="h-3 w-3" />
+          </AmazonCartLink>
         </div>
       )}
     </section>

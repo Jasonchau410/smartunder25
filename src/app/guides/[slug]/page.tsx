@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  AlertCircle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   ChevronRight,
   Gift,
   Sparkles,
-  Star,
-  Truck,
+  Wand2,
 } from "lucide-react";
 import {
   GIFT_GUIDES,
@@ -19,8 +16,8 @@ import {
   getGuideProducts,
 } from "@/data/guides";
 import { PRICE_UPDATED_LABEL, PRODUCTS, buildAmazonUrl } from "@/data/catalog";
-import { getProductVerdict } from "@/data/verdicts";
 import { AmazonLink } from "@/components/AmazonLink";
+import { GuideProductList } from "@/components/GuideProductList";
 import { SiteFooter } from "@/components/SiteFooter";
 
 interface GuidePageProps {
@@ -360,7 +357,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                         guideSlug={guide.slug}
                         className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
                       >
-                        See it
+                        Check Price
                         <ArrowRight className="h-3 w-3" />
                       </AmazonLink>
                     </td>
@@ -371,125 +368,37 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           </div>
         </section>
 
-        {/* Full Visual Cards for This Guide */}
-        <section className="mt-10">
-          <h2 className="text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
-            Every Pick in This Guide
-          </h2>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
-            {items.map((item, idx) => {
-              const verdict = getProductVerdict(item);
-              const awardLabel =
-                idx === 0
-                  ? "★ Best Overall"
-                  : budgetPick && item.id === budgetPick.id
-                    ? "Best Value"
-                    : mostReviewedPick && item.id === mostReviewedPick.id
-                      ? "Most Reviewed"
-                      : null;
+        {/* Full Visual Cards with In-Guide Budget Filter & Honest Verdicts */}
+        <GuideProductList
+          guideSlug={guide.slug}
+          items={items}
+          budgetPickId={budgetPick?.id}
+          mostReviewedPickId={mostReviewedPick?.id}
+        />
 
-              return (
-                <article
-                  key={item.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <AmazonLink
-                    asin={item.asin}
-                    title={item.title}
-                    priceUsd={item.priceUsd}
-                    category={item.category}
-                    placement="guide_card"
-                    guideSlug={guide.slug}
-                    className="relative flex aspect-[4/3] items-center justify-center bg-white p-5"
-                  >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      loading="lazy"
-                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <span className="absolute top-3 left-3 rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-400">
-                      #{idx + 1}
-                      {awardLabel ? ` · ${awardLabel}` : ""}
-                    </span>
-                    <span className="absolute top-3 right-3 rounded-full border border-slate-200 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                      {item.audienceTag}
-                    </span>
-                  </AmazonLink>
-
-                  <div className="flex flex-1 flex-col border-t border-slate-100 p-4 sm:p-5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-blue-600">
-                        {item.subLabel}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-slate-700">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                        {item.rating.toFixed(1)} ({item.reviewsDisplay})
-                      </span>
-                    </div>
-
-                    <AmazonLink
-                      asin={item.asin}
-                      title={item.title}
-                      priceUsd={item.priceUsd}
-                      category={item.category}
-                      placement="guide_card"
-                      guideSlug={guide.slug}
-                      className="mt-2 text-base font-extrabold leading-snug text-slate-950 hover:text-blue-700"
-                    >
-                      {item.title}
-                    </AmazonLink>
-
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {item.blurb}
-                    </p>
-
-                    {/* Honest Editorial Verdict: Why It Wins + Heads-Up Trade-Off */}
-                    <div className="mt-3 flex-1 space-y-2 rounded-xl border border-slate-100 bg-slate-50/90 p-3 text-[11px] leading-relaxed">
-                      <div className="flex items-start gap-1.5 text-slate-700">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                        <span>
-                          <strong className="text-slate-900">Why it wins:</strong>{" "}
-                          {verdict.whyItWins}
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-1.5 text-slate-600">
-                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
-                        <span>
-                          <strong className="text-slate-800">Heads-up:</strong>{" "}
-                          {verdict.headsUp}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-3.5">
-                      <div>
-                        <div className="text-xl font-black text-slate-950">
-                          ${item.priceUsd.toFixed(2)}
-                        </div>
-                        <div className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400">
-                          <Truck className="h-3 w-3 text-emerald-600" />
-                          Amazon US · {PRICE_UPDATED_LABEL}
-                        </div>
-                      </div>
-
-                      <AmazonLink
-                        asin={item.asin}
-                        title={item.title}
-                        priceUsd={item.priceUsd}
-                        category={item.category}
-                        placement="guide_card"
-                        guideSlug={guide.slug}
-                        className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
-                      >
-                        See it
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </AmazonLink>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+        {/* Anti-Bounce Conversion Banner: Send Undecided Shoppers to 10-Sec Gift Finder */}
+        <section className="mt-12 rounded-3xl border border-amber-200/90 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 p-6 text-white shadow-sm sm:p-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                <Wand2 className="h-3.5 w-3.5" />
+                Still Not Sure?
+              </span>
+              <h2 className="mt-2.5 text-xl font-black tracking-tight sm:text-2xl">
+                Match the right gift in 10 seconds (or build a $25 2-item combo)
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                Filter all {PRODUCTS.length} verified Amazon US picks by
+                recipient, exact budget, and gift vibe — zero account required.
+              </p>
+            </div>
+            <Link
+              href="/#gift-finder"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-amber-400 px-5 py-3.5 text-xs font-black text-slate-950 shadow-sm transition-all hover:bg-amber-300 active:scale-95 sm:text-sm"
+            >
+              Try 10-Second Gift Finder
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
 
@@ -582,7 +491,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
               guideSlug={guide.slug}
               className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-950 shadow-xs active:scale-95"
             >
-              See it
+              Check Price
               <ArrowRight className="h-3.5 w-3.5" />
             </AmazonLink>
           </div>

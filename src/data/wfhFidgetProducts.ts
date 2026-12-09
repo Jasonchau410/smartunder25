@@ -13,7 +13,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 22959,
     reviewsDisplay: "23.0K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/615anMYuQmL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/615anMYuQmL._AC_SL600_.jpg",
     blurb: "22,900+ reviews — folds smoothly one-handed during long meetings to keep restless fingers calm.",
     featuredRank: 7,
   },
@@ -29,7 +29,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 5904,
     reviewsDisplay: "5.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71f0iqODdZL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71f0iqODdZL._AC_SL600_.jpg",
     blurb: "Twelve satisfying pentagonal magnets snap into geometric sculptures — modern desk art meets stress relief.",
     featuredRank: 15,
   },
@@ -45,7 +45,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 4327,
     reviewsDisplay: "4.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71pfW7hly5L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71pfW7hly5L._AC_SL600_.jpg",
     blurb: "Machined anodized aluminum upgrade with crisp weighted hinges that feel executive on any desk.",
     featuredRank: 28,
   },
@@ -61,7 +61,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 3821,
     reviewsDisplay: "3.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71qt3vhIjwL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71qt3vhIjwL._AC_SL600_.jpg",
     blurb: "Weighted blocks with smooth rounded corners built for silent, nonstop flipping while brainstorming.",
     featuredRank: 23,
   },
@@ -77,7 +77,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 2853,
     reviewsDisplay: "2.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61UnKoPuDSL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61UnKoPuDSL._AC_SL600_.jpg",
     blurb: "Combines a silent bearing spinner with a satisfying metallic cube feel — pocket-sized work companion.",
     featuredRank: 52,
   },
@@ -93,7 +93,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 2829,
     reviewsDisplay: "2.8K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71pWB-lZTML._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71pWB-lZTML._AC_SL600_.jpg",
     blurb: "The cult-favorite aircraft-aluminum silent roller — completely noiseless so you can roll through any Zoom call.",
     featuredRank: 11,
   },
@@ -109,7 +109,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 2671,
     reviewsDisplay: "2.7K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71-NQefkFEL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71-NQefkFEL._AC_SL600_.jpg",
     blurb: "Rake calming patterns in fine white sand between emails — includes miniature rake, stones, and pagoda.",
     featuredRank: 19,
   },
@@ -125,7 +125,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 2647,
     reviewsDisplay: "2.6K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71SwYhCnFtL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71SwYhCnFtL._AC_SL600_.jpg",
     blurb: "Five different desk stress relievers in one starter pack so you always have the right texture on hand.",
     featuredRank: 44,
   },
@@ -141,7 +141,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 2499,
     reviewsDisplay: "2.5K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71kc2kWGeVL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71kc2kWGeVL._AC_SL600_.jpg",
     blurb: "Soft-touch textured silicone shells silence the magnetic clack — includes a neat zip case for travel.",
     featuredRank: 24,
   },
@@ -157,7 +157,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 2322,
     reviewsDisplay: "2.3K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71yB66wX6RL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71yB66wX6RL._AC_SL600_.jpg",
     blurb: "Lighter soft-touch version of the iconic ONO Roller — ideal for smaller hands and silent focus.",
     featuredRank: 36,
   },
@@ -173,7 +173,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 2154,
     reviewsDisplay: "2.2K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/51qjgylhzKL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/51qjgylhzKL._AC_SL600_.jpg",
     blurb: "Give it a quick twist and watch the spiral optical illusion spin smoothly for minutes on your desk.",
     featuredRank: 21,
   },
@@ -189,7 +189,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 1902,
     reviewsDisplay: "1.9K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/91HgIjQZqSL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/91HgIjQZqSL._AC_SL600_.jpg",
     blurb: "Four galaxy-print infinity cubes for under $10 — keep one at home, one at work, and gift two.",
     featuredRank: 58,
   },
@@ -205,7 +205,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 1545,
     reviewsDisplay: "1.5K",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81VATh8VA5L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81VATh8VA5L._AC_SL600_.jpg",
     blurb: "Crisp tactile mechanical switch clicker keychain — irresistible under-$7 desk toy for keyboard lovers.",
     featuredRank: 29,
   },
@@ -221,7 +221,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 978,
     reviewsDisplay: "978",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61dSb3nLVnL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61dSb3nLVnL._AC_SL600_.jpg",
     blurb: "Generous tabletop Zen tray with bamboo rakes, bridge, and natural river stones for 2-minute mental resets.",
     featuredRank: 47,
   },
@@ -237,7 +237,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 903,
     reviewsDisplay: "903",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71z5xq1Z5HL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71z5xq1Z5HL._AC_SL600_.jpg",
     blurb: "Six differently textured magnetic spheres for quiet rolling, squeezing, and focus without distractions.",
     featuredRank: 54,
   },
@@ -253,7 +253,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 817,
     reviewsDisplay: "817",
     imageUrl:
-      "https://m.media-amazon.com/images/I/81jgc-32wbL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/81jgc-32wbL._AC_SL600_.jpg",
     blurb: "Includes sleek haptic magnetic sliders and pocket spinners crafted for adult EDC fans.",
     featuredRank: 41,
   },
@@ -269,7 +269,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 684,
     reviewsDisplay: "684",
     imageUrl:
-      "https://m.media-amazon.com/images/I/71+Iu5fTiuL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/71+Iu5fTiuL._AC_SL600_.jpg",
     blurb: "Mini 3x3 mechanical numpad fidget with ultra-satisfying clicks for coders and gaming setups.",
     featuredRank: 33,
   },
@@ -285,7 +285,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 623,
     reviewsDisplay: "623",
     imageUrl:
-      "https://m.media-amazon.com/images/I/613cyxn83HL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/613cyxn83HL._AC_SL600_.jpg",
     blurb: "Iconic steel-ball pendulum that adds a timeless executive touch and hypnotic rhythm to your workspace.",
     featuredRank: 49,
   },
@@ -301,7 +301,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 588,
     reviewsDisplay: "588",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61ANqIE0d0L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61ANqIE0d0L._AC_SL600_.jpg",
     blurb: "Splits into two interlocking star prisms and flips smoothly into dozens of mesmerizing 3D shapes.",
     featuredRank: 57,
   },
@@ -317,7 +317,7 @@ export const WFH_FIDGET_PRODUCTS: ProductItem[] = [
     reviewsNum: 427,
     reviewsDisplay: "427",
     imageUrl:
-      "https://m.media-amazon.com/images/I/61bW90Qv8yL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+      "https://m.media-amazon.com/images/I/61bW90Qv8yL._AC_SL600_.jpg",
     blurb: "4.8★ designer silicone magnetic orbs from Speks — whisper-quiet, grippy, and built for nonstop desk focus.",
     featuredRank: 16,
   },

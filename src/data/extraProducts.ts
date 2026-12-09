@@ -12,7 +12,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 13270,
     "reviewsDisplay": "13.3K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81NatkvAvpL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81NatkvAvpL._AC_SL600_.jpg",
     "blurb": "Ten jaw-dropping science experiments disguised as magic tricks — over 13,000 parent reviews.",
     "featuredRank": 61
   },
@@ -27,7 +27,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 18253,
     "reviewsDisplay": "18.3K",
-    "imageUrl": "https://m.media-amazon.com/images/I/91iK4xpkVmL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/91iK4xpkVmL._AC_SL600_.jpg",
     "blurb": "Grow crystals, erupt a volcano, and dig real gemstones with 100+ hands-on experiments.",
     "featuredRank": 62
   },
@@ -42,7 +42,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 40855,
     "reviewsDisplay": "40.9K",
-    "imageUrl": "https://m.media-amazon.com/images/I/91OfXhIP9AL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/91OfXhIP9AL._AC_SL600_.jpg",
     "blurb": "40,000+ five-star fans — massive 100-piece clear magnetic tile box for towering screen-free castles.",
     "featuredRank": 63
   },
@@ -57,7 +57,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 11779,
     "reviewsDisplay": "11.8K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61S+5xlVTaL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61S+5xlVTaL._AC_SL600_.jpg",
     "blurb": "Jumbo easy-grip gears and washable markers let young artists create mesmerizing spiral art.",
     "featuredRank": 64
   },
@@ -72,7 +72,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 8153,
     "reviewsDisplay": "8.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71XvcY5PA9L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71XvcY5PA9L._AC_SL600_.jpg",
     "blurb": "Display-worthy brick skyline featuring the Empire State Building, Chrysler Building & Statue of Liberty.",
     "featuredRank": 65
   },
@@ -87,7 +87,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 7583,
     "reviewsDisplay": "7.6K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81ebdAbqzjL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81ebdAbqzjL._AC_SL600_.jpg",
     "blurb": "Strong internal magnets snap together cleanly from every angle for creative open-ended play.",
     "featuredRank": 66
   },
@@ -102,7 +102,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 4409,
     "reviewsDisplay": "4.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71cB-IslKOL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71cB-IslKOL._AC_SL600_.jpg",
     "blurb": "30 bright, non-sticky air-dry clay colors with sculpting tools — no oven baking needed.",
     "featuredRank": 67
   },
@@ -117,7 +117,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 3056,
     "reviewsDisplay": "3.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71tsL9U2qaL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71tsL9U2qaL._AC_SL600_.jpg",
     "blurb": "Six iconic 12-inch Avengers heroes in one gift box — instant birthday centerpiece for Marvel fans.",
     "featuredRank": 68
   },
@@ -132,7 +132,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 2902,
     "reviewsDisplay": "2.9K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71aiISZZfjL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71aiISZZfjL._AC_SL600_.jpg",
     "blurb": "Hands-on spelling and sight-word matching board that makes preschool reading feel like a game.",
     "featuredRank": 69
   },
@@ -147,7 +147,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 2393,
     "reviewsDisplay": "2.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/817anVfdEjL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/817anVfdEjL._AC_SL600_.jpg",
     "blurb": "Kid-safe motorized drill and 244 colorful bolts let kids build 2D mosaics and 3D dinosaurs.",
     "featuredRank": 70
   },
@@ -162,7 +162,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 2255,
     "reviewsDisplay": "2.3K",
-    "imageUrl": "https://m.media-amazon.com/images/I/91Jhh9aKcmL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/91Jhh9aKcmL._AC_SL600_.jpg",
     "blurb": "Connect roads, bridges, and magnetic city blocks for hours of screen-free car-track adventures.",
     "featuredRank": 71
   },
@@ -177,7 +177,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 1474,
     "reviewsDisplay": "1.5K",
-    "imageUrl": "https://m.media-amazon.com/images/I/91XeGO3Bg-L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/91XeGO3Bg-L._AC_SL600_.jpg",
     "blurb": "Waterproof paddles and velcro balls built for backyard, beach, and park energy burning.",
     "featuredRank": 72
   },
@@ -192,7 +192,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 1075,
     "reviewsDisplay": "1.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81aLpxa149L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81aLpxa149L._AC_SL600_.jpg",
     "blurb": "Colorful interlocking engineering set that builds fine motor skills and problem-solving.",
     "featuredRank": 73
   },
@@ -207,7 +207,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 922,
     "reviewsDisplay": "922",
-    "imageUrl": "https://m.media-amazon.com/images/I/81-drJ6EviL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81-drJ6EviL._AC_SL600_.jpg",
     "blurb": "Generous 150-piece magnetic adventure set so siblings can build huge creations together.",
     "featuredRank": 74
   },
@@ -222,7 +222,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 404,
     "reviewsDisplay": "404",
-    "imageUrl": "https://m.media-amazon.com/images/I/71h5k0evnEL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71h5k0evnEL._AC_SL600_.jpg",
     "blurb": "Translucent chutes, funnels, and glowing marbles teach gravity and cause-and-effect play.",
     "featuredRank": 75
   },
@@ -237,7 +237,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 21266,
     "reviewsDisplay": "21.3K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81UKbciqMdL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81UKbciqMdL._AC_SL600_.jpg",
     "blurb": "21,000+ reviews — clean, laugh-out-loud caption game everyone from kids to parents can play.",
     "featuredRank": 76
   },
@@ -252,7 +252,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 19784,
     "reviewsDisplay": "19.8K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71q3tQu0fzL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71q3tQu0fzL._AC_SL600_.jpg",
     "blurb": "Read silly gibberish phrases aloud and race to decode the hidden everyday expression.",
     "featuredRank": 77
   },
@@ -267,7 +267,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 17009,
     "reviewsDisplay": "17.0K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71HhBMdgrLL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71HhBMdgrLL._AC_SL600_.jpg",
     "blurb": "17,000+ families love these lighthearted questions and silly challenges for holiday dinners.",
     "featuredRank": 78
   },
@@ -282,7 +282,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 11675,
     "reviewsDisplay": "11.7K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81dTQBmNewL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81dTQBmNewL._AC_SL600_.jpg",
     "blurb": "Beat the 10-second timer by shouting a word and pressing its letter on the tactile wheel.",
     "featuredRank": 79
   },
@@ -297,7 +297,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 10911,
     "reviewsDisplay": "10.9K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81WUD2cZo5L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81WUD2cZo5L._AC_SL600_.jpg",
     "blurb": "Give one-word clues to guide friends to an exact shade among 480 gorgeous color squares.",
     "featuredRank": 80
   },
@@ -312,7 +312,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 9245,
     "reviewsDisplay": "9.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81apTNDcG+L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81apTNDcG+L._AC_SL600_.jpg",
     "blurb": "Answer absurd prompts using a tiny pool of fridge-style word magnets — hilarious every round.",
     "featuredRank": 81
   },
@@ -327,7 +327,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 8415,
     "reviewsDisplay": "8.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81IMdtWOf3L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81IMdtWOf3L._AC_SL600_.jpg",
     "blurb": "Everyone knows the secret word except one player trying to blend in — quick, tense, and replayable.",
     "featuredRank": 82
   },
@@ -342,7 +342,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 6093,
     "reviewsDisplay": "6.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81q8B75mMhL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81q8B75mMhL._AC_SL600_.jpg",
     "blurb": "Dry-erase category game where defending your wildly creative answers is half the fun.",
     "featuredRank": 83
   },
@@ -357,7 +357,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 5736,
     "reviewsDisplay": "5.7K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61wtt3uHAIL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61wtt3uHAIL._AC_SL600_.jpg",
     "blurb": "Think like the crowd to score points — the odd answer out gets stuck with the Pink Cow.",
     "featuredRank": 84
   },
@@ -372,7 +372,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 5174,
     "reviewsDisplay": "5.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81wdQ5KpiXL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81wdQ5KpiXL._AC_SL600_.jpg",
     "blurb": "Flip a word card and race to grab the foam mic and sing any song lyric with that word.",
     "featuredRank": 85
   },
@@ -387,7 +387,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 5158,
     "reviewsDisplay": "5.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/91jxT2HWS-L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/91jxT2HWS-L._AC_SL600_.jpg",
     "blurb": "Telepathic spectrum-dial game that sparks epic debates on whether a hotdog is a sandwich.",
     "featuredRank": 86
   },
@@ -402,7 +402,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 4345,
     "reviewsDisplay": "4.3K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71s0N4+PW-L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71s0N4+PW-L._AC_SL600_.jpg",
     "blurb": "54 precision-crafted hardwood blocks — timeless zero-rules tension for every game night.",
     "featuredRank": 87
   },
@@ -417,7 +417,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 2654,
     "reviewsDisplay": "2.7K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81SYDKizNoL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81SYDKizNoL._AC_SL600_.jpg",
     "blurb": "Wear a mystery card on your headband and ask rapid yes/no questions before time runs out.",
     "featuredRank": 88
   },
@@ -432,7 +432,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 2029,
     "reviewsDisplay": "2.0K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81MBgtB-Y8L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81MBgtB-Y8L._AC_SL600_.jpg",
     "blurb": "Get teammates to say the secret word without uttering the forbidden buzzwords — includes squeaker.",
     "featuredRank": 89
   },
@@ -447,7 +447,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 1805,
     "reviewsDisplay": "1.8K",
-    "imageUrl": "https://m.media-amazon.com/images/I/716pCe-n33L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/716pCe-n33L._AC_SL600_.jpg",
     "blurb": "One player has the true trivia answer while everyone else makes up hilarious fake ones.",
     "featuredRank": 90
   },
@@ -462,7 +462,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 455,
     "reviewsDisplay": "455",
-    "imageUrl": "https://m.media-amazon.com/images/I/81-ZhxEhSWL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81-ZhxEhSWL._AC_SL600_.jpg",
     "blurb": "Updated 2nd edition of the world's favorite one-word clue team game with refreshed artwork.",
     "featuredRank": 91
   },
@@ -477,7 +477,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 431121,
     "reviewsDisplay": "431K",
-    "imageUrl": "https://m.media-amazon.com/images/I/8151hnV9SrL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/8151hnV9SrL._AC_SL600_.jpg",
     "blurb": "Over 430,000 Amazon reviews — unforgettable WWII historical fiction of two sisters' courage.",
     "featuredRank": 92
   },
@@ -492,7 +492,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 289189,
     "reviewsDisplay": "289K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81Nzlrfud+L._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81Nzlrfud+L._AC_SL600_.jpg",
     "blurb": "289,000+ fans — page-turning space survival adventure from the author of The Martian.",
     "featuredRank": 93
   },
@@ -507,7 +507,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 255710,
     "reviewsDisplay": "256K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71lZ34u4IML._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71lZ34u4IML._AC_SL600_.jpg",
     "blurb": "Warm, witty, and deeply moving bestseller loved by over a quarter-million readers.",
     "featuredRank": 94
   },
@@ -522,7 +522,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 51925,
     "reviewsDisplay": "51.9K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81RXfoKnM9L._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81RXfoKnM9L._AC_SL600_.jpg",
     "blurb": "Remarkable true-inspired story of J.P. Morgan's brilliant librarian — 51,000+ reviews.",
     "featuredRank": 95
   },
@@ -537,7 +537,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 37879,
     "reviewsDisplay": "37.9K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81eXS0KA5yL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81eXS0KA5yL._AC_SL600_.jpg",
     "blurb": "Gripping companion novel exploring guilt, courage, and redemption across decades.",
     "featuredRank": 96
   },
@@ -552,7 +552,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 22580,
     "reviewsDisplay": "22.6K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81SBYhzgiNL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81SBYhzgiNL._AC_SL600_.jpg",
     "blurb": "Heartfelt contemporary novel whose title alone makes it a thoughtful ready-to-wrap gift.",
     "featuredRank": 97
   },
@@ -567,7 +567,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 5068,
     "reviewsDisplay": "5.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/715Lge-WQPL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/715Lge-WQPL._AC_SL600_.jpg",
     "blurb": "Unbelievable true story of a Marine who tracked down his neighborhood buddies in Vietnam with cold beer.",
     "featuredRank": 98
   },
@@ -582,7 +582,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 2405,
     "reviewsDisplay": "2.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81LDFz47KSL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81LDFz47KSL._AC_SL600_.jpg",
     "blurb": "Crisp photography and engineering stories behind the 100 most iconic automobiles ever built.",
     "featuredRank": 99
   },
@@ -597,7 +597,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 1914,
     "reviewsDisplay": "1.9K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71Nkbksy6LL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71Nkbksy6LL._AC_SL600_.jpg",
     "blurb": "Simple 5-step drawing tutorials for unicorns, space rockets, pets, and snacks.",
     "featuredRank": 100
   },
@@ -612,7 +612,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.9,
     "reviewsNum": 1693,
     "reviewsDisplay": "1.7K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81zdXb2G3IL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81zdXb2G3IL._AC_SL600_.jpg",
     "blurb": "4.9★ faux-leather gift edition with concise one-minute daily reflections.",
     "featuredRank": 101
   },
@@ -627,7 +627,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 1598,
     "reviewsDisplay": "1.6K",
-    "imageUrl": "https://m.media-amazon.com/images/I/91b-SlUElBS._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/91b-SlUElBS._AC_SL600_.jpg",
     "blurb": "Lonely Planet's stunning visual tour of all 230 countries — gorgeous coffee-table gift.",
     "featuredRank": 102
   },
@@ -642,7 +642,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.9,
     "reviewsNum": 1402,
     "reviewsDisplay": "1.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81HRdJC7bJL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81HRdJC7bJL._AC_SL600_.jpg",
     "blurb": "4.9★ uplifting hardcover gift book designed for peaceful morning routines.",
     "featuredRank": 103
   },
@@ -657,7 +657,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 1027,
     "reviewsDisplay": "1.0K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81iUau6LRmL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81iUau6LRmL._AC_SL600_.jpg",
     "blurb": "Fascinating daily chronicle of breakthroughs, battles, and pop-culture moments for every calendar date.",
     "featuredRank": 104
   },
@@ -672,7 +672,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 877,
     "reviewsDisplay": "877",
-    "imageUrl": "https://m.media-amazon.com/images/I/815nDRwB4iL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/815nDRwB4iL._AC_SL600_.jpg",
     "blurb": "America's Test Kitchen's 650+ foolproof recipes scaled perfectly for two with zero wasted groceries.",
     "featuredRank": 105
   },
@@ -687,7 +687,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 831,
     "reviewsDisplay": "831",
-    "imageUrl": "https://m.media-amazon.com/images/I/715JzcEyWLL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/715JzcEyWLL._AC_SL600_.jpg",
     "blurb": "Bite-sized bizarre facts and witty bathroom trivia that always wins laughs at gift exchanges.",
     "featuredRank": 106
   },
@@ -702,7 +702,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 593,
     "reviewsDisplay": "593",
-    "imageUrl": "https://m.media-amazon.com/images/I/71AuoQR0XaL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71AuoQR0XaL._AC_SL600_.jpg",
     "blurb": "True underdog sports comebacks that motivate young athletes on and off the field.",
     "featuredRank": 107
   },
@@ -717,7 +717,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 572,
     "reviewsDisplay": "572",
-    "imageUrl": "https://m.media-amazon.com/images/I/81tocB7B8DL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81tocB7B8DL._AC_SL600_.jpg",
     "blurb": "The #1 trusted full-color reference guide for US coin collectors and hobbyists.",
     "featuredRank": 108
   },
@@ -732,7 +732,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 501,
     "reviewsDisplay": "501",
-    "imageUrl": "https://m.media-amazon.com/images/I/61aJ8s17SKL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61aJ8s17SKL._AC_SL600_.jpg",
     "blurb": "Practical illustrated handbook covering budgeting, cooking, car basics, and real-world independence.",
     "featuredRank": 109
   },
@@ -747,7 +747,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 332,
     "reviewsDisplay": "332",
-    "imageUrl": "https://m.media-amazon.com/images/I/71R7DRDxWGL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71R7DRDxWGL._AC_SL600_.jpg",
     "blurb": "Mind-blowing science, history, and nature facts tailored for curious tween readers.",
     "featuredRank": 110
   },
@@ -762,7 +762,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 222,
     "reviewsDisplay": "222",
-    "imageUrl": "https://m.media-amazon.com/images/I/81izAZm9wFL._AC_AIweblab1378949,T3_SF344,218_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81izAZm9wFL._AC_SL600_.jpg",
     "blurb": "Official park insider tips, dining picks, and ride strategies for planning a dream Disney trip.",
     "featuredRank": 111
   },
@@ -777,7 +777,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.9,
     "reviewsNum": 16997,
     "reviewsDisplay": "17.0K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81Nm76b7hxL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81Nm76b7hxL._AC_SL600_.jpg",
     "blurb": "4.9★ rating across 17,000 reviews — heartfelt sculpted jewelry box gift with sentiment card.",
     "featuredRank": 112
   },
@@ -792,7 +792,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 16832,
     "reviewsDisplay": "16.8K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71oE25m-vuL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71oE25m-vuL._AC_SL600_.jpg",
     "blurb": "16,000+ glowing reviews — bendable magnetic LED wand retrieves dropped bolts and keys effortlessly.",
     "featuredRank": 113
   },
@@ -807,7 +807,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 11214,
     "reviewsDisplay": "11.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81ahIq8Y0EL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81ahIq8Y0EL._AC_SL600_.jpg",
     "blurb": "Slide-out stainless cheese knife drawer and grooved bamboo tray — #1 housewarming crowd-pleaser.",
     "featuredRank": 114
   },
@@ -822,7 +822,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 10795,
     "reviewsDisplay": "10.8K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81m8e-ueKiL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81m8e-ueKiL._AC_SL600_.jpg",
     "blurb": "Over 10,000 laughs — slam it on your desk whenever work emails get out of hand.",
     "featuredRank": 115
   },
@@ -837,7 +837,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 9125,
     "reviewsDisplay": "9.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71v7Kmsp0tL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71v7Kmsp0tL._AC_SL600_.jpg",
     "blurb": "Paint with plain water and watch brushstrokes gently fade away — endlessly calming desk centerpiece.",
     "featuredRank": 116
   },
@@ -852,7 +852,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 7281,
     "reviewsDisplay": "7.3K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81giNCIRH5L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81giNCIRH5L._AC_SL600_.jpg",
     "blurb": "Turns any home Old Fashioned into a smoky cocktail-bar experience — arrives in a sleek gift box.",
     "featuredRank": 117
   },
@@ -867,7 +867,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 6417,
     "reviewsDisplay": "6.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/712gLdTuXWL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/712gLdTuXWL._AC_SL600_.jpg",
     "blurb": "Compatible with classic building bricks so you can customize your morning coffee mug.",
     "featuredRank": 118
   },
@@ -882,7 +882,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 5556,
     "reviewsDisplay": "5.6K",
-    "imageUrl": "https://m.media-amazon.com/images/I/518v1zAXsFL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/518v1zAXsFL._AC_SL600_.jpg",
     "blurb": "Set your own 5-letter secret code to hide rings, notes, or cash inside a metallic cryptex vault.",
     "featuredRank": 119
   },
@@ -897,7 +897,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 3754,
     "reviewsDisplay": "3.8K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71V4w9Gkg+L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71V4w9Gkg+L._AC_SL600_.jpg",
     "blurb": "4.8★ clean-burning aromatherapy candle in a minimalist jar ready for any birthday.",
     "featuredRank": 120
   },
@@ -912,7 +912,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 3665,
     "reviewsDisplay": "3.7K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61vWJmOj2vL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61vWJmOj2vL._AC_SL600_.jpg",
     "blurb": "Self-adjusting steel-pin socket grips almost any nut or bolt — super clever under-$20 toolbox upgrade.",
     "featuredRank": 121
   },
@@ -927,7 +927,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 3147,
     "reviewsDisplay": "3.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81scU6f+gOL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81scU6f+gOL._AC_SL600_.jpg",
     "blurb": "Fluffy reversible sherpa loungewear that keeps you warm from couch marathons to chilly mornings.",
     "featuredRank": 122
   },
@@ -942,7 +942,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 2429,
     "reviewsDisplay": "2.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61-i5awq1jL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61-i5awq1jL._AC_SL600_.jpg",
     "blurb": "Laser-engraved bamboo keepsake board that doubles as kitchen decor and daily prep surface.",
     "featuredRank": 123
   },
@@ -957,7 +957,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 2205,
     "reviewsDisplay": "2.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/91hwvqkfK+L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/91hwvqkfK+L._AC_SL600_.jpg",
     "blurb": "4.8★ Bedsure quality with ribbed cuffs and deep pockets — feels like wrapping up in a cloud.",
     "featuredRank": 124
   },
@@ -972,7 +972,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 1158,
     "reviewsDisplay": "1.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81EgxOrnwzL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81EgxOrnwzL._AC_SL600_.jpg",
     "blurb": "Cheeky novelty bedside light guaranteed to get the loudest laugh at adult birthday or White Elephant parties.",
     "featuredRank": 125
   },
@@ -987,7 +987,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 857,
     "reviewsDisplay": "857",
-    "imageUrl": "https://m.media-amazon.com/images/I/81kD-IFvqvL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81kD-IFvqvL._AC_SL600_.jpg",
     "blurb": "Aesthetic bamboo-lid glass tumbler with glass straw packed in an elegant ready-to-give box.",
     "featuredRank": 126
   },
@@ -1002,7 +1002,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 792,
     "reviewsDisplay": "792",
-    "imageUrl": "https://m.media-amazon.com/images/I/71l0Ob66+UL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71l0Ob66+UL._AC_SL600_.jpg",
     "blurb": "Button-up sherpa shawl stays draped over your shoulders hands-free while reading or working.",
     "featuredRank": 127
   },
@@ -1017,7 +1017,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 511,
     "reviewsDisplay": "511",
-    "imageUrl": "https://m.media-amazon.com/images/I/81CoTAGDlOL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81CoTAGDlOL._AC_SL600_.jpg",
     "blurb": "4.8★ lighthearted mini gift set when you want an affordable smile for Father's Day or birthdays.",
     "featuredRank": 128
   },
@@ -1032,7 +1032,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 429,
     "reviewsDisplay": "429",
-    "imageUrl": "https://m.media-amazon.com/images/I/71ZUWaau-LL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71ZUWaau-LL._AC_SL600_.jpg",
     "blurb": "Relatable engraved stainless tumbler that keeps coffee hot for hours and sparks office laughs.",
     "featuredRank": 129
   },
@@ -1047,7 +1047,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 17363,
     "reviewsDisplay": "17.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/716+VfcW-lL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/716+VfcW-lL._AC_SL600_.jpg",
     "blurb": "17,000+ reviews — retractable soft brush and microfiber pad keep laptops spotless in seconds.",
     "featuredRank": 130
   },
@@ -1062,7 +1062,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 17166,
     "reviewsDisplay": "17.2K",
-    "imageUrl": "https://m.media-amazon.com/images/I/517--AzIfcL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/517--AzIfcL._AC_SL600_.jpg",
     "blurb": "Folds completely flat for travel yet holds phones and tablets rock-steady at eye level.",
     "featuredRank": 131
   },
@@ -1077,7 +1077,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 11316,
     "reviewsDisplay": "11.3K",
-    "imageUrl": "https://m.media-amazon.com/images/I/81zVdexSRrL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81zVdexSRrL._AC_SL600_.jpg",
     "blurb": "Solid ash-wood valet stand organizes phone, watch, wallet, and keys neatly in one spot.",
     "featuredRank": 132
   },
@@ -1092,7 +1092,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 11039,
     "reviewsDisplay": "11.0K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71AJth10-BL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71AJth10-BL._AC_SL600_.jpg",
     "blurb": "11,000+ fans — packs a keycap puller, spray bottle, earbud nib, and brush into one compact cube.",
     "featuredRank": 133
   },
@@ -1107,7 +1107,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 3644,
     "reviewsDisplay": "3.6K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71kOmOYSbwL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71kOmOYSbwL._AC_SL600_.jpg",
     "blurb": "Full-desk stitched pad printed with every time-saving Excel, Word & Windows shortcut.",
     "featuredRank": 134
   },
@@ -1122,7 +1122,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.8,
     "reviewsNum": 3108,
     "reviewsDisplay": "3.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61ObCS8g2BL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61ObCS8g2BL._AC_SL600_.jpg",
     "blurb": "4.8★ sleek space-gray aluminum stand that pairs cleanly with MacBooks and modern monitors.",
     "featuredRank": 135
   },
@@ -1137,7 +1137,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 2499,
     "reviewsDisplay": "2.5K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71PUwM9s-uL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71PUwM9s-uL._AC_SL600_.jpg",
     "blurb": "Textured whisper-quiet magnetic fidget spheres that relieve stress without clicking on Zoom calls.",
     "featuredRank": 136
   },
@@ -1152,7 +1152,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 2398,
     "reviewsDisplay": "2.4K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61ZQDMV1oaL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61ZQDMV1oaL._AC_SL600_.jpg",
     "blurb": "Clips onto airplane tray tables, luggage handles, or desks for hands-free inflight streaming.",
     "featuredRank": 137
   },
@@ -1167,7 +1167,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 1753,
     "reviewsDisplay": "1.8K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61SOWyTTbuL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61SOWyTTbuL._AC_SL600_.jpg",
     "blurb": "Transformer-style 65W GaN fast charger with glowing eyes that turns charging into desk art.",
     "featuredRank": 138
   },
@@ -1182,7 +1182,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 1591,
     "reviewsDisplay": "1.6K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71lUF0xA+OL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71lUF0xA+OL._AC_SL600_.jpg",
     "blurb": "Oversized RGB mouse pad with built-in magnetic wireless phone charger right on your desk.",
     "featuredRank": 139
   },
@@ -1197,7 +1197,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 1124,
     "reviewsDisplay": "1.1K",
-    "imageUrl": "https://m.media-amazon.com/images/I/71SqK5FxyrL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71SqK5FxyrL._AC_SL600_.jpg",
     "blurb": "Smooth-writing metallic pens stamped with hilariously relatable corporate catchphrases.",
     "featuredRank": 140
   },
@@ -1212,7 +1212,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.6,
     "reviewsNum": 1035,
     "reviewsDisplay": "1.0K",
-    "imageUrl": "https://m.media-amazon.com/images/I/61WIGTueBvL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61WIGTueBvL._AC_SL600_.jpg",
     "blurb": "Real glowing Edison LED bulb that levitates and spins mid-air above a walnut base.",
     "featuredRank": 141
   },
@@ -1227,7 +1227,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 604,
     "reviewsDisplay": "604",
-    "imageUrl": "https://m.media-amazon.com/images/I/71SuTtTjwvL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/71SuTtTjwvL._AC_SL600_.jpg",
     "blurb": "Illuminated floating globe rotates effortlessly inside a sleek C-shaped magnetic frame.",
     "featuredRank": 142
   },
@@ -1242,7 +1242,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.7,
     "reviewsNum": 442,
     "reviewsDisplay": "442",
-    "imageUrl": "https://m.media-amazon.com/images/I/81jVjL7vP3L._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/81jVjL7vP3L._AC_SL600_.jpg",
     "blurb": "Real matte-black and gold-trace PCB coasters — instant hit for programmers and hardware fans.",
     "featuredRank": 143
   },
@@ -1257,7 +1257,7 @@ export const EXTRA_PRODUCTS: ProductItem[] = [
     "rating": 4.5,
     "reviewsNum": 401,
     "reviewsDisplay": "401",
-    "imageUrl": "https://m.media-amazon.com/images/I/61EE5b798wL._AC_AIweblab1378949,T3_SF320,320_PQ65_.jpg?aicid=productui-image-1",
+    "imageUrl": "https://m.media-amazon.com/images/I/61EE5b798wL._AC_SL600_.jpg",
     "blurb": "Stand-up Bellroy organizer folds open flat on your desk to neatly stage chargers, mice, and dongles.",
     "featuredRank": 144
   }

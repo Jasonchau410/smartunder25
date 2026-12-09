@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { track } from "@vercel/analytics";
-import { buildAmazonUrl } from "@/data/catalog";
+import { buildAmazonCartUrl, buildAmazonUrl } from "@/data/catalog";
 
 export interface AmazonLinkProps {
   asin: string;
@@ -65,6 +65,64 @@ export function AmazonLink({
   return (
     <a
       href={buildAmazonUrl(asin)}
+      target="_blank"
+      rel="noopener noreferrer sponsored"
+      onClick={handleClick}
+      className={className}
+    >
+      {children}
+    </a>
+  );
+}
+
+export interface AmazonCartLinkProps {
+  asins: string[];
+  totalUsd: number;
+  placement: "gift_finder_combo_cart" | "shortlist_drawer_cart";
+  className?: string;
+  children: ReactNode;
+}
+
+export function AmazonCartLink({
+  asins,
+  totalUsd,
+  placement,
+  className,
+  children,
+}: AmazonCartLinkProps) {
+  const handleClick = () => {
+    try {
+      track("amazon_click", {
+        asin: asins.slice(0, 4).join(","),
+        title: `Multi-item Cart (${asins.length} items)`,
+        price: Number(totalUsd.toFixed(2)),
+        category: "bundle",
+        placement,
+        guide: "home",
+      });
+    } catch {
+      // Ignore analytics errors
+    }
+
+    try {
+      const w = window as unknown as {
+        clarity?: (cmd: string, ...args: string[]) => void;
+      };
+      if (typeof w.clarity === "function") {
+        w.clarity("set", "clicked_asin", asins.slice(0, 4).join(","));
+        w.clarity("set", "clicked_product", `Cart Bundle (${asins.length} items)`);
+        w.clarity("set", "clicked_placement", placement);
+        w.clarity("set", "clicked_guide", "home");
+        w.clarity("event", "amazon_click");
+      }
+    } catch {
+      // Ignore Clarity errors
+    }
+  };
+
+  return (
+    <a
+      href={buildAmazonCartUrl(asins)}
       target="_blank"
       rel="noopener noreferrer sponsored"
       onClick={handleClick}
