@@ -150,17 +150,24 @@ function ProductCard({
           {item.blurb}
         </p>
 
-        {/* Exact Real Price + Clean See it CTA */}
+        {/* Exact Real Price + Clean Check Price CTA */}
         <div className="mt-4 flex items-end justify-between gap-3 border-t border-slate-100 pt-3.5">
-          <div>
-            <div className="text-xl font-black tracking-tight text-slate-950">
+          <AmazonLink
+            asin={item.asin}
+            title={item.title}
+            priceUsd={item.priceUsd}
+            category={item.category}
+            placement="home_grid"
+            className="group/price"
+          >
+            <div className="text-xl font-black tracking-tight text-slate-950 group-hover/price:text-blue-700">
               {formatPrice(item.priceUsd)}
             </div>
             <div className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400">
               <Truck className="h-3 w-3 text-emerald-600" />
               <span>Amazon US · {PRICE_UPDATED_LABEL}</span>
             </div>
-          </div>
+          </AmazonLink>
 
           <AmazonLink
             asin={item.asin}

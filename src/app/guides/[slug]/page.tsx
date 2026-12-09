@@ -336,7 +336,17 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                 {items.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
                     <td className="px-5 py-3 font-bold text-slate-900">
-                      {item.title}
+                      <AmazonLink
+                        asin={item.asin}
+                        title={item.title}
+                        priceUsd={item.priceUsd}
+                        category={item.category}
+                        placement="guide_table"
+                        guideSlug={guide.slug}
+                        className="hover:text-blue-700 hover:underline"
+                      >
+                        {item.title}
+                      </AmazonLink>
                     </td>
                     <td className="px-4 py-3 text-slate-600">
                       {item.audienceTag}
@@ -345,7 +355,17 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                       ★ {item.rating.toFixed(1)} ({item.reviewsDisplay})
                     </td>
                     <td className="px-4 py-3 font-black text-slate-950 whitespace-nowrap">
-                      ${item.priceUsd.toFixed(2)}
+                      <AmazonLink
+                        asin={item.asin}
+                        title={item.title}
+                        priceUsd={item.priceUsd}
+                        category={item.category}
+                        placement="guide_table"
+                        guideSlug={guide.slug}
+                        className="hover:text-blue-700"
+                      >
+                        ${item.priceUsd.toFixed(2)}
+                      </AmazonLink>
                     </td>
                     <td className="px-5 py-3 text-right whitespace-nowrap">
                       <AmazonLink

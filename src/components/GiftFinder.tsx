@@ -364,9 +364,16 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
                 </AmazonLink>
 
                 <div className="mt-2.5 flex items-center justify-between gap-2">
-                  <span className="text-base font-black text-slate-950">
+                  <AmazonLink
+                    asin={item.asin}
+                    title={item.title}
+                    priceUsd={item.priceUsd}
+                    category={item.category}
+                    placement="gift_finder"
+                    className="text-base font-black text-slate-950 hover:text-blue-700"
+                  >
                     ${item.priceUsd.toFixed(2)}
-                  </span>
+                  </AmazonLink>
                   <AmazonLink
                     asin={item.asin}
                     title={item.title}

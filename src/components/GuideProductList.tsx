@@ -197,15 +197,23 @@ export function GuideProductList({
                 </div>
 
                 <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-3.5">
-                  <div>
-                    <div className="text-xl font-black text-slate-950">
+                  <AmazonLink
+                    asin={item.asin}
+                    title={item.title}
+                    priceUsd={item.priceUsd}
+                    category={item.category}
+                    placement="guide_card"
+                    guideSlug={guideSlug}
+                    className="group/price"
+                  >
+                    <div className="text-xl font-black text-slate-950 group-hover/price:text-blue-700">
                       ${item.priceUsd.toFixed(2)}
                     </div>
                     <div className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400">
                       <Truck className="h-3 w-3 text-emerald-600" />
                       Amazon US · {PRICE_UPDATED_LABEL}
                     </div>
-                  </div>
+                  </AmazonLink>
 
                   <AmazonLink
                     asin={item.asin}
