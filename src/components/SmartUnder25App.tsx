@@ -923,7 +923,7 @@ export function SmartUnder25App() {
 
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-6">
               <a
-                href="https://www.pinterest.com/cccx410/"
+                href="https://www.pinterest.com/SmartUnder25/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex flex-col justify-between rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50 hover:shadow-xs"

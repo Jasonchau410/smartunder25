@@ -53,7 +53,7 @@ const SITE_SCHEMA = {
       description:
         "Independent gift discovery website and 10-second Gift Finder curating 170+ top-rated Amazon US gifts, kids toys, party games, books, and WFH stress-relief desk toys.",
       sameAs: [
-        "https://www.pinterest.com/cccx410/",
+        "https://www.pinterest.com/SmartUnder25/",
         "https://x.com/smartunder25",
         "https://www.facebook.com/profile.php?id=61597530621563",
       ],

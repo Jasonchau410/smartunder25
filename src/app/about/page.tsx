@@ -42,7 +42,7 @@ export default function AboutPage() {
       name: "SmartUnder25",
       url: "https://www.smartunder25.com",
       sameAs: [
-        "https://www.pinterest.com/cccx410/",
+        "https://www.pinterest.com/SmartUnder25/",
         "https://x.com/smartunder25",
         "https://www.facebook.com/profile.php?id=61597530621563",
       ],
@@ -205,7 +205,7 @@ export default function AboutPage() {
             </Link>
             , or follow our daily gift picks and contact us via{" "}
             <a
-              href="https://www.pinterest.com/cccx410/"
+              href="https://www.pinterest.com/SmartUnder25/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-blue-700 hover:underline"
