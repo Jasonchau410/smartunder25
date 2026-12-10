@@ -37,6 +37,7 @@ import {
   type SortMode,
 } from "@/data/catalog";
 import { AmazonCartLink, AmazonLink } from "@/components/AmazonLink";
+import { AmazonBountyBanner } from "@/components/AmazonBountyBanner";
 import { GiftFinder } from "@/components/GiftFinder";
 import { SocialLinksRow } from "@/components/SocialLinksRow";
 import { GIFT_GUIDES } from "@/data/guides";
@@ -854,6 +855,12 @@ export function SmartUnder25App() {
             )}
           </>
         )}
+
+        {/* Amazon Free Trial Perks (Prime 30-Day Free Shipping + Audible / Kindle Unlimited) */}
+        <AmazonBountyBanner
+          variant="holiday-duo"
+          placement="home_holiday_duo"
+        />
 
         {/* Free Printable Holiday Packs Showcase Banner */}
         <section className="mt-14 overflow-hidden rounded-3xl border-2 border-violet-200/90 bg-gradient-to-br from-violet-50 via-white to-amber-50/80 p-6 shadow-xs sm:p-8">

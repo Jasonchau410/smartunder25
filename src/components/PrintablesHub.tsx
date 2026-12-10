@@ -19,6 +19,7 @@ import {
 } from "@/data/printables";
 import { PRICE_UPDATED_LABEL, PRODUCTS, type ProductItem } from "@/data/catalog";
 import { AmazonLink } from "@/components/AmazonLink";
+import { AmazonBountyBanner } from "@/components/AmazonBountyBanner";
 
 const UNLOCK_STORAGE_KEY = "smartunder25_printables_unlocked_v1";
 
@@ -570,6 +571,13 @@ export function PrintablesHub() {
             </article>
           ))}
         </div>
+
+        {/* Fast Holiday Delivery Prime Trial Banner */}
+        <AmazonBountyBanner
+          variant="prime"
+          placement="printables_prime_banner"
+          compact
+        />
       </section>
     </>
   );

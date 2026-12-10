@@ -18,6 +18,7 @@ import {
 } from "@/data/guides";
 import { PRICE_UPDATED_LABEL, PRODUCTS, buildAmazonUrl } from "@/data/catalog";
 import { AmazonLink } from "@/components/AmazonLink";
+import { AmazonBountyBanner } from "@/components/AmazonBountyBanner";
 import { GuideProductList } from "@/components/GuideProductList";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -394,6 +395,21 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           </div>
         </section>
 
+        {/* High-Intent Top Bounty Strip on Last-Minute Christmas (Prime) & Gift Books (Audible) */}
+        {(guide.slug === "best-last-minute-christmas-gifts-under-25" ||
+          guide.slug === "best-gift-books-kids-and-adults") && (
+          <AmazonBountyBanner
+            variant={
+              guide.slug === "best-gift-books-kids-and-adults"
+                ? "audible"
+                : "prime"
+            }
+            placement="guide_top_bounty"
+            guideSlug={guide.slug}
+            compact
+          />
+        )}
+
         {/* At-a-Glance Comparison Table */}
         <section className="mt-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs">
           <div className="border-b border-slate-100 px-5 py-4 sm:px-6">
@@ -486,6 +502,22 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           budgetPickId={budgetPick?.id}
           mostReviewedPickId={mostReviewedPick?.id}
         />
+
+        {/* Contextual Amazon Bounty Trial Banner (Prime $12 / Audible $20 / Kindle Unlimited $3) */}
+        {guide.slug !== "best-last-minute-christmas-gifts-under-25" &&
+          guide.slug !== "best-gift-books-kids-and-adults" && (
+            <AmazonBountyBanner
+              variant={
+                guide.slug.includes("book") ||
+                guide.slug.includes("travel") ||
+                guide.slug.includes("wfh")
+                  ? "audible"
+                  : "prime"
+              }
+              placement="guide_bounty_banner"
+              guideSlug={guide.slug}
+            />
+          )}
 
         {/* Contextual Free Printables Bonus Banner (Turns Guide & Ad Traffic into Email Subscribers!) */}
         {(() => {
