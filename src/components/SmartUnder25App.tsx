@@ -38,6 +38,7 @@ import {
 } from "@/data/catalog";
 import { AmazonCartLink, AmazonLink } from "@/components/AmazonLink";
 import { GiftFinder } from "@/components/GiftFinder";
+import { SocialLinksRow } from "@/components/SocialLinksRow";
 import { GIFT_GUIDES } from "@/data/guides";
 
 const CATEGORY_ICONS: Record<CategoryId, typeof Sparkles> = {
@@ -415,20 +416,20 @@ export function SmartUnder25App() {
         </div>
       )}
 
-      {/* Clean Sticky Header */}
+      {/* Clean Sticky Header (Zero Horizontal Overflow on 360px+ Mobile) */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           {/* Logo */}
           <button
             type="button"
             onClick={resetAll}
-            className="flex shrink-0 items-center gap-2.5 text-left cursor-pointer"
+            className="flex shrink-0 items-center gap-1.5 text-left cursor-pointer sm:gap-2.5"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-amber-400 shadow-xs">
-              <Gift className="h-4 w-4" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-amber-400 shadow-xs sm:h-9 sm:w-9">
+              <Gift className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </span>
             <div className="leading-tight">
-              <span className="block text-base font-black tracking-tight text-slate-950">
+              <span className="block text-sm font-black tracking-tight text-slate-950 sm:text-base">
                 Smart<span className="text-amber-500">Under25</span>
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
@@ -466,12 +467,12 @@ export function SmartUnder25App() {
           </div>
 
           {/* Right Controls: Free Printables + Gift Guides + Saved Shortlist */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Link
               href="/printables"
-              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-2 text-xs font-bold text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-100 sm:px-3"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-1.5 text-[11px] font-bold text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-100 sm:px-3 sm:py-2 sm:text-xs"
             >
-              <Printer className="h-3.5 w-3.5 text-violet-600" />
+              <Printer className="hidden h-3.5 w-3.5 text-violet-600 sm:block" />
               <span>Printables</span>
               <span className="hidden rounded-full bg-violet-700 px-1.5 py-0.5 text-[9px] font-black uppercase text-white sm:inline">
                 NEW
@@ -480,9 +481,9 @@ export function SmartUnder25App() {
 
             <Link
               href="/guides"
-              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 sm:px-3"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 sm:gap-1.5 sm:px-3 sm:py-2 sm:text-xs"
             >
-              <Compass className="h-3.5 w-3.5 text-amber-500" />
+              <Compass className="hidden h-3.5 w-3.5 text-amber-500 sm:block" />
               <span className="hidden sm:inline">Gift Guides</span>
               <span className="sm:hidden">Guides</span>
             </Link>
@@ -490,7 +491,8 @@ export function SmartUnder25App() {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
+              aria-label={`Open saved shortlist (${savedAsins.length})`}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-extrabold transition-all cursor-pointer sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs ${
                 savedAsins.length > 0
                   ? "bg-rose-600 text-white shadow-xs hover:bg-rose-700"
                   : "bg-slate-900 text-white hover:bg-amber-400 hover:text-slate-950"
@@ -499,7 +501,7 @@ export function SmartUnder25App() {
               <Heart
                 className={`h-3.5 w-3.5 ${savedAsins.length > 0 ? "fill-white" : ""}`}
               />
-              <span>Saved</span>
+              <span className="hidden sm:inline">Saved</span>
               <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
                 {savedAsins.length}
               </span>
@@ -517,8 +519,7 @@ export function SmartUnder25App() {
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800 ring-1 ring-amber-200/80 sm:text-xs">
                   <Sparkles className="h-3.5 w-3.5 text-amber-500" />
                   <span>
-                    {under25Count} Under-$25 Picks +{" "}
-                    {PRODUCTS.length - under25Count} Upgrades ($25–$150)
+                    {`${under25Count} Under-$25 Picks + ${PRODUCTS.length - under25Count} Upgrades ($25–$150)`}
                   </span>
                 </div>
                 <a
@@ -736,20 +737,9 @@ export function SmartUnder25App() {
 
           <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-2.5 lg:border-t-0 lg:pt-0">
             <span className="text-xs font-semibold text-slate-500">
-              Showing{" "}
-              <strong className="text-slate-900">
-                {visibleProducts.length}
-              </strong>
-              {visibleProducts.length < filteredProducts.length ? (
-                <>
-                  {" "}
-                  of{" "}
-                  <strong className="text-slate-900">
-                    {filteredProducts.length}
-                  </strong>
-                </>
-              ) : null}{" "}
-              {filteredProducts.length === 1 ? "item" : "items"}
+              {visibleProducts.length < filteredProducts.length
+                ? `Showing ${visibleProducts.length} of ${filteredProducts.length} items`
+                : `Showing ${filteredProducts.length} ${filteredProducts.length === 1 ? "item" : "items"}`}
             </span>
 
             <div className="flex items-center gap-2">
@@ -827,7 +817,7 @@ export function SmartUnder25App() {
               className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Show all {PRODUCTS.length} picks
+              <span>{`Show all ${PRODUCTS.length} picks`}</span>
             </button>
           </div>
         ) : (
@@ -850,7 +840,7 @@ export function SmartUnder25App() {
                   onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                   className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-extrabold text-white shadow-xs transition-all hover:bg-amber-400 hover:text-slate-950 active:scale-95 cursor-pointer"
                 >
-                  Load more picks ({remainingCount} left)
+                  <span>{`Load more picks (${remainingCount} left)`}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <button
@@ -858,7 +848,7 @@ export function SmartUnder25App() {
                   onClick={() => setVisibleCount(filteredProducts.length)}
                   className="rounded-full border border-slate-200 bg-white px-5 py-3 text-xs font-bold text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 cursor-pointer"
                 >
-                  Show all {filteredProducts.length}
+                  {`Show all ${filteredProducts.length}`}
                 </button>
               </div>
             )}
@@ -948,7 +938,7 @@ export function SmartUnder25App() {
               href="/guides"
               className="inline-flex items-center gap-1 text-xs font-extrabold text-blue-700 hover:underline"
             >
-              View all {GIFT_GUIDES.length} Gift Guides
+              <span>{`View all ${GIFT_GUIDES.length} Gift Guides`}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -1244,8 +1234,7 @@ export function SmartUnder25App() {
               <div className="border-t border-slate-200 bg-slate-50 p-5 space-y-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-semibold text-slate-600">
-                    Combined Total ({savedProducts.length}{" "}
-                    {savedProducts.length === 1 ? "item" : "items"})
+                    {`Combined Total (${savedProducts.length} ${savedProducts.length === 1 ? "item" : "items"})`}
                   </span>
                   <span className="text-lg font-black text-slate-950">
                     {formatPrice(savedTotal)}
@@ -1259,7 +1248,7 @@ export function SmartUnder25App() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-xs font-black text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
                 >
                   <ShoppingCart className="h-4 w-4" />
-                  Add All {savedProducts.length} to Amazon Cart ({formatPrice(savedTotal)})
+                  <span>{`Add All ${savedProducts.length} to Amazon Cart (${formatPrice(savedTotal)})`}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </AmazonCartLink>
 
@@ -1309,7 +1298,7 @@ export function SmartUnder25App() {
 
             <div className="flex flex-wrap gap-4 font-semibold text-slate-600">
               <Link href="/guides" className="text-amber-600 hover:underline">
-                Gift Guides ({GIFT_GUIDES.length})
+                {`Gift Guides (${GIFT_GUIDES.length})`}
               </Link>
               <Link href="/printables" className="text-violet-700 hover:underline">
                 Free Printables
@@ -1342,41 +1331,7 @@ export function SmartUnder25App() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-[11px] font-bold">
-            <span className="mr-1 text-slate-400">Follow SmartUnder25:</span>
-            {[
-              {
-                label: "Pinterest",
-                href: "https://www.pinterest.com/SmartUnder25/",
-              },
-              {
-                label: "Instagram",
-                href: "https://www.instagram.com/smartunder25/",
-              },
-              {
-                label: "YouTube Shorts",
-                href: "https://www.youtube.com/@smartunder25",
-              },
-              {
-                label: "Facebook",
-                href: "https://www.facebook.com/profile.php?id=61597530621563",
-              },
-              {
-                label: "X (@smartunder25)",
-                href: "https://x.com/smartunder25",
-              },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-600 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-950"
-              >
-                {s.label}
-              </a>
-            ))}
-          </div>
+          <SocialLinksRow />
 
           <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 leading-relaxed text-slate-500">
             <strong className="text-slate-700">Affiliate Disclosure:</strong>{" "}
@@ -1400,7 +1355,7 @@ export function SmartUnder25App() {
           </div>
 
           <p className="text-center text-[11px] text-slate-400">
-            © {new Date().getFullYear()} SmartUnder25 · www.smartunder25.com
+            {`© ${new Date().getFullYear()} SmartUnder25 · www.smartunder25.com`}
           </p>
         </div>
       </footer>

@@ -181,6 +181,14 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
     return [...diverseHead, ...rest];
   }, [recipient, budget, vibe]);
 
+  const budgetTotalCount = useMemo(() => {
+    const maxPrice = Number(budget);
+    const minPrice = budget === "150" ? 25.01 : 0;
+    return PRODUCTS.filter(
+      (p) => p.priceUsd <= maxPrice && p.priceUsd >= minPrice
+    ).length;
+  }, [budget]);
+
   const picks = useMemo(() => {
     if (pool.length <= 3) return pool;
     const start = (pageOffset * 3) % pool.length;
@@ -244,7 +252,7 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
           className="inline-flex w-fit items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-extrabold text-slate-800 shadow-xs transition-all hover:border-slate-300 hover:bg-slate-50 active:scale-95 cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5 text-amber-600" />
-          Shuffle 3 new ideas ({pool.length} matches)
+          <span>{`Shuffle 3 new ideas (${pool.length} matches)`}</span>
         </button>
       </div>
 
@@ -344,27 +352,7 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
       {/* Explicit Match Context Line */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
         <span>
-          Showing picks{" "}
-          <strong className="text-slate-900">
-            {pool.length === 0 ? 0 : ((pageOffset * 3) % pool.length) + 1}–
-            {Math.min(
-              ((pageOffset * 3) % Math.max(pool.length, 1)) + picks.length,
-              pool.length
-            )}
-          </strong>{" "}
-          of <strong className="text-slate-900">{pool.length}</strong> matches
-          for{" "}
-          <strong className="text-slate-900">
-            {RECIPIENT_LABELS[recipient]}
-          </strong>{" "}
-          ·{" "}
-          <strong className="text-slate-900">{BUDGET_LABELS[budget]}</strong>
-          {vibe !== "any" ? (
-            <>
-              {" "}
-              · <strong className="text-slate-900">{VIBE_LABELS[vibe]}</strong>
-            </>
-          ) : null}
+          {`Showing picks ${pool.length === 0 ? 0 : ((pageOffset * 3) % pool.length) + 1}–${Math.min(((pageOffset * 3) % Math.max(pool.length, 1)) + picks.length, pool.length)} of ${pool.length} matches for ${RECIPIENT_LABELS[recipient]} · ${BUDGET_LABELS[budget]}${vibe !== "any" ? ` · ${VIBE_LABELS[vibe]}` : ""} (out of ${budgetTotalCount} total ${BUDGET_LABELS[budget].toLowerCase()} picks across all recipients)`}
         </span>
       </div>
 
@@ -503,7 +491,7 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
             className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-emerald-800 active:scale-95"
           >
             <ShoppingCart className="h-3.5 w-3.5" />
-            Add Both to Cart (${under25Bundle.total.toFixed(2)})
+            <span>{`Add Both to Cart ($${under25Bundle.total.toFixed(2)})`}</span>
             <ArrowRight className="h-3 w-3" />
           </AmazonCartLink>
         </div>

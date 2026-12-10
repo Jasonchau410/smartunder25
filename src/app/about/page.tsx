@@ -41,6 +41,11 @@ export default function AboutPage() {
       "@type": "Organization",
       name: "SmartUnder25",
       url: "https://www.smartunder25.com",
+      founder: {
+        "@type": "Person",
+        name: "Jason C.",
+        jobTitle: "Founder & Lead Gift Curator",
+      },
       sameAs: [
         "https://www.pinterest.com/SmartUnder25/",
         "https://www.instagram.com/smartunder25/",
@@ -70,19 +75,19 @@ export default function AboutPage() {
             </span>
           </Link>
 
-          <nav className="flex items-center gap-2 text-xs font-bold">
+          <nav className="flex shrink-0 items-center gap-1.5 text-xs font-bold sm:gap-2">
             <Link
               href="/"
-              className="rounded-full px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950 sm:px-3"
             >
-              All {PRODUCTS.length} Picks
+              {`All ${PRODUCTS.length} Picks`}
             </Link>
             <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-white hover:bg-slate-800"
+              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-white hover:bg-slate-800 sm:px-3.5"
             >
               <BookOpen className="h-3.5 w-3.5 text-amber-400" />
-              Gift Guides ({GIFT_GUIDES.length})
+              <span>{`Gift Guides (${GIFT_GUIDES.length})`}</span>
             </Link>
           </nav>
         </div>
@@ -110,30 +115,32 @@ export default function AboutPage() {
             Gifts, and Desk Gadgets.
           </p>
 
-          {/* Transparent Editorial Team & Verification Box */}
+          {/* Transparent Founder & Editorial Verification Box */}
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-slate-50/90 p-5 sm:flex-row sm:items-start">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-sm font-black text-amber-400 shadow-xs">
-              S25
+              JC
             </div>
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-sm font-extrabold text-slate-950">
-                  SmartUnder25 Editorial &amp; Research Desk
+                  Jason C. — Founder &amp; Lead Curator
                 </h2>
                 <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                  Last Catalog Audit: {PRICE_UPDATED_LABEL}
+                  {`Last Catalog Audit: ${PRICE_UPDATED_LABEL}`}
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-                We run SmartUnder25 as a transparent, research-first curation
-                project. Rather than claiming we personally unboxed all{" "}
-                {PRODUCTS.length} items, we are upfront about how our picks are
-                built: we audit Amazon US listings for real buyer depth, read
-                through critical 1-star to 3-star reviews to write honest{" "}
-                <strong className="text-slate-800">Heads-up</strong> notes
-                (like missing batteries, click noise on Zoom calls, or sizing
-                quirks), and verify current US pricing before publishing. Any
-                future hands-on tested items will be explicitly labeled with
+                Hi, I&apos;m Jason C., founder of SmartUnder25.com. I built this
+                site after getting tired of spending an hour scrolling past
+                sponsored knockoffs every time I needed a quick $20 Secret Santa
+                or kid&apos;s birthday gift. Rather than pretending I personally
+                unboxed all {PRODUCTS.length} items, SmartUnder25 is 100%
+                transparent: I audit Amazon US listings for real buyer review
+                depth, read through critical 1-star to 3-star reviews to write
+                honest <strong className="text-slate-800">Heads-up</strong>{" "}
+                warnings (like missing batteries, click noise on Zoom calls, or
+                sizing quirks), and verify current US prices before publishing.
+                Any future hands-on tested items will be clearly badged with
                 original photos and test dates.
               </p>
             </div>

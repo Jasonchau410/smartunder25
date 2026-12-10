@@ -43,19 +43,19 @@ export default function GuidesHubPage() {
             </div>
           </Link>
 
-          <nav className="flex shrink-0 items-center gap-1.5 text-xs font-bold sm:gap-2">
+          <nav className="flex shrink-0 items-center gap-1 text-xs font-bold sm:gap-2">
             <Link
               href="/"
-              className="whitespace-nowrap rounded-full px-3 py-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 sm:px-3.5"
+              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 sm:px-3.5 sm:py-2 sm:text-xs"
             >
-              <span className="hidden sm:inline">Browse </span>All{" "}
-              {PRODUCTS.length} Picks
+              <span className="hidden sm:inline">{`Browse All ${PRODUCTS.length} Picks`}</span>
+              <span className="sm:hidden">{`All ${PRODUCTS.length} Picks`}</span>
             </Link>
             <Link
               href="/printables"
-              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full bg-violet-50 px-3 py-2 text-violet-900 hover:bg-violet-100"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1.5 text-[11px] text-violet-900 hover:bg-violet-100 sm:px-3 sm:py-2 sm:text-xs"
             >
-              <Printer className="h-3.5 w-3.5 text-violet-600" />
+              <Printer className="hidden h-3.5 w-3.5 text-violet-600 sm:block" />
               Printables
             </Link>
             <Link

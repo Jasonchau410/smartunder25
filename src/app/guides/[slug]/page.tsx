@@ -193,18 +193,18 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             </span>
           </Link>
 
-          <nav className="flex shrink-0 items-center gap-1.5 text-xs font-bold sm:gap-2">
+          <nav className="flex shrink-0 items-center gap-1 text-xs font-bold sm:gap-2">
             <Link
               href="/"
-              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950 sm:px-3"
+              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] text-slate-600 hover:bg-slate-100 hover:text-slate-950 sm:px-3 sm:text-xs"
             >
-              All {PRODUCTS.length} Picks
+              {`All ${PRODUCTS.length} Picks`}
             </Link>
             <Link
               href="/printables"
-              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1.5 text-violet-900 hover:bg-violet-100 sm:px-3"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1.5 text-[11px] text-violet-900 hover:bg-violet-100 sm:px-3 sm:text-xs"
             >
-              <Printer className="h-3.5 w-3.5 text-violet-600" />
+              <Printer className="hidden h-3.5 w-3.5 text-violet-600 sm:block" />
               Printables
             </Link>
             <Link
@@ -251,15 +251,18 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           </p>
 
           {/* Editorial Byline & Transparency Strip */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-            <span className="inline-flex items-center gap-1.5 font-bold text-slate-700">
+          <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 font-bold text-slate-700 hover:text-slate-950"
+            >
               <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-slate-900 text-[9px] font-black text-amber-400">
-                S25
+                JC
               </span>
-              Curated by SmartUnder25 Editorial Desk
-            </span>
+              Curated by Jason C. (Founder)
+            </Link>
             <span>·</span>
-            <span>Prices checked {PRICE_UPDATED_LABEL}</span>
+            <span>{`Prices checked ${PRICE_UPDATED_LABEL}`}</span>
             <span>·</span>
             <Link
               href="/about#methodology"
