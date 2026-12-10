@@ -906,7 +906,7 @@ export function SmartUnder25App() {
           className="mt-12 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-10"
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
                 <Sparkles className="h-3.5 w-3.5 text-amber-600" />
                 Daily Gift Radar · Updated Every Day
@@ -921,26 +921,72 @@ export function SmartUnder25App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-6">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-7 lg:grid-cols-3">
               <a
                 href="https://www.pinterest.com/SmartUnder25/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50 hover:shadow-xs"
+                className="group flex flex-col justify-between rounded-2xl border border-rose-200/80 bg-rose-50/60 p-3.5 transition-all hover:-translate-y-0.5 hover:border-rose-300 hover:bg-rose-50 hover:shadow-xs"
               >
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">
                     Pinterest
                   </span>
                   <p className="mt-1 text-sm font-black text-slate-950">
-                    Visual Gift Boards
+                    Visual Boards
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-600">
-                    Save 1000×1500 cheat sheets for birthdays &amp; holidays
+                    Save gift cheat sheets
                   </p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-700">
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-extrabold text-rose-700">
                   Follow Pins
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/smartunder25/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-fuchsia-200/80 bg-fuchsia-50/60 p-3.5 transition-all hover:-translate-y-0.5 hover:border-fuchsia-300 hover:bg-fuchsia-50 hover:shadow-xs"
+              >
+                <div>
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-fuchsia-700">
+                    Instagram Reels
+                  </span>
+                  <p className="mt-1 text-sm font-black text-slate-950">
+                    @smartunder25
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-600">
+                    Quick 20-sec gift demos
+                  </p>
+                </div>
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-extrabold text-fuchsia-700">
+                  Watch Reels
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
+
+              <a
+                href="https://www.youtube.com/@smartunder25"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-2xl border border-red-200/80 bg-red-50/60 p-3.5 transition-all hover:-translate-y-0.5 hover:border-red-300 hover:bg-red-50 hover:shadow-xs"
+              >
+                <div>
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-red-700">
+                    YouTube Shorts
+                  </span>
+                  <p className="mt-1 text-sm font-black text-slate-950">
+                    @smartunder25
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-600">
+                    Top-3 holiday roundups
+                  </p>
+                </div>
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-extrabold text-red-700">
+                  Subscribe
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </a>
@@ -949,20 +995,20 @@ export function SmartUnder25App() {
                 href="https://x.com/smartunder25"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:-translate-y-0.5 hover:border-slate-900 hover:bg-white hover:shadow-xs"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 transition-all hover:-translate-y-0.5 hover:border-slate-900 hover:bg-white hover:shadow-xs"
               >
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
                     X (Twitter)
                   </span>
                   <p className="mt-1 text-sm font-black text-slate-950">
                     @smartunder25
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-600">
-                    Daily 4-pick shortlists &amp; build-in-public updates
+                    Daily 4-pick shortlists
                   </p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-slate-900">
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-extrabold text-slate-900">
                   Follow on X
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -972,20 +1018,20 @@ export function SmartUnder25App() {
                 href="https://www.facebook.com/profile.php?id=61597530621563"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-blue-200/80 bg-blue-50/60 p-4 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 hover:shadow-xs"
+                className="group flex flex-col justify-between rounded-2xl border border-blue-200/80 bg-blue-50/60 p-3.5 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 hover:shadow-xs sm:col-span-2 lg:col-span-2"
               >
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700">
                     Facebook Page
                   </span>
                   <p className="mt-1 text-sm font-black text-slate-950">
                     SmartUnder25
                   </p>
                   <p className="mt-0.5 text-[11px] text-slate-600">
-                    Parent-approved kids toys, games &amp; gift guides
+                    Daily gift guides, family board games &amp; parent-approved kids toys
                   </p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-blue-700">
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-extrabold text-blue-700">
                   Follow Page
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>

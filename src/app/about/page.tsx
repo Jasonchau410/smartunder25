@@ -43,6 +43,8 @@ export default function AboutPage() {
       url: "https://www.smartunder25.com",
       sameAs: [
         "https://www.pinterest.com/SmartUnder25/",
+        "https://www.instagram.com/smartunder25/",
+        "https://www.youtube.com/@smartunder25",
         "https://x.com/smartunder25",
         "https://www.facebook.com/profile.php?id=61597530621563",
       ],
@@ -211,6 +213,24 @@ export default function AboutPage() {
               className="font-bold text-blue-700 hover:underline"
             >
               Pinterest (SmartUnder25)
+            </a>
+            ,{" "}
+            <a
+              href="https://www.instagram.com/smartunder25/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-blue-700 hover:underline"
+            >
+              Instagram (@smartunder25)
+            </a>
+            ,{" "}
+            <a
+              href="https://www.youtube.com/@smartunder25"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-blue-700 hover:underline"
+            >
+              YouTube (@smartunder25)
             </a>
             ,{" "}
             <a
