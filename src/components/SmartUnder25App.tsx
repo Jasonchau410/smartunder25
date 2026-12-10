@@ -719,8 +719,17 @@ export function SmartUnder25App() {
             <span className="text-xs font-semibold text-slate-500">
               Showing{" "}
               <strong className="text-slate-900">
-                {filteredProducts.length}
-              </strong>{" "}
+                {visibleProducts.length}
+              </strong>
+              {visibleProducts.length < filteredProducts.length ? (
+                <>
+                  {" "}
+                  of{" "}
+                  <strong className="text-slate-900">
+                    {filteredProducts.length}
+                  </strong>
+                </>
+              ) : null}{" "}
               {filteredProducts.length === 1 ? "item" : "items"}
             </span>
 
@@ -909,15 +918,14 @@ export function SmartUnder25App() {
             <div className="lg:col-span-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200/80">
                 <Sparkles className="h-3.5 w-3.5 text-amber-600" />
-                Daily Gift Radar · Updated Every Day
+                SmartUnder25 Gift Radar · Boards &amp; Short Videos
               </span>
               <h2 className="mt-3 text-2xl font-black tracking-tight text-slate-950">
                 Follow SmartUnder25 for fresh under-$25 finds
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
-                We post visual gift boards, quick under-$25 combos, and
-                crowd-favorite Amazon picks daily — follow along on your
-                favorite feed.
+                Save our visual gift boards, quick under-$25 combos, and
+                short-form top-3 gift videos across your favorite feeds.
               </p>
             </div>
 
@@ -1149,7 +1157,8 @@ export function SmartUnder25App() {
               <div className="border-t border-slate-200 bg-slate-50 p-5 space-y-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-semibold text-slate-600">
-                    Combined Total ({savedProducts.length} items)
+                    Combined Total ({savedProducts.length}{" "}
+                    {savedProducts.length === 1 ? "item" : "items"})
                   </span>
                   <span className="text-lg font-black text-slate-950">
                     {formatPrice(savedTotal)}
@@ -1241,6 +1250,42 @@ export function SmartUnder25App() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-[11px] font-bold">
+            <span className="mr-1 text-slate-400">Follow SmartUnder25:</span>
+            {[
+              {
+                label: "Pinterest",
+                href: "https://www.pinterest.com/SmartUnder25/",
+              },
+              {
+                label: "Instagram",
+                href: "https://www.instagram.com/smartunder25/",
+              },
+              {
+                label: "YouTube Shorts",
+                href: "https://www.youtube.com/@smartunder25",
+              },
+              {
+                label: "Facebook",
+                href: "https://www.facebook.com/profile.php?id=61597530621563",
+              },
+              {
+                label: "X (@smartunder25)",
+                href: "https://x.com/smartunder25",
+              },
+            ].map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-600 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-950"
+              >
+                {s.label}
+              </a>
+            ))}
           </div>
 
           <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 leading-relaxed text-slate-500">

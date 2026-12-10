@@ -73,8 +73,9 @@ export default function AffiliateDisclosurePage() {
             </h2>
             <p className="text-sm leading-relaxed text-slate-600">
               SmartUnder25.com is a reader-supported gift discovery website.
-              When you click on product links (such as &ldquo;See it&rdquo; or
-              product images) on our website and complete a qualifying purchase
+              When you click on product links (such as &ldquo;Check Price&rdquo;
+              buttons or product images) on our website and complete a
+              qualifying purchase
               on Amazon.com, we may earn a small affiliate commission.{" "}
               <strong className="text-slate-800">
                 This comes at zero extra cost to you

@@ -107,8 +107,29 @@ function matchesVibe(item: ProductItem, vibe: VibeKey): boolean {
   );
 }
 
+const RECIPIENT_LABELS: Record<RecipientKey, string> = {
+  kids: "Kids (3–12)",
+  friends: "Friends & Family",
+  coworker: "Coworker",
+  tech: "Tech & Gamers",
+};
+
+const BUDGET_LABELS: Record<FinderBudgetKey, string> = {
+  "10": "Under $10",
+  "25": "Under $25",
+  "50": "Under $50",
+  "150": "Upgrade $25–$150",
+};
+
+const VIBE_LABELS: Record<VibeKey, string> = {
+  any: "Any Vibe",
+  fun: "Funny & Party",
+  practical: "Practical",
+  creative: "STEM & Books",
+};
+
 export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
-  const [recipient, setRecipient] = useState<RecipientKey>("kids");
+  const [recipient, setRecipient] = useState<RecipientKey>("friends");
   const [budget, setBudget] = useState<FinderBudgetKey>("25");
   const [vibe, setVibe] = useState<VibeKey>("any");
   const [pageOffset, setPageOffset] = useState(0);
@@ -138,9 +159,26 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
       matched = PRODUCTS.filter((p) => p.priceUsd <= maxPrice);
     }
 
-    return [...matched].sort(
-      (a, b) => b.rating - a.rating || b.reviewsNum - a.reviewsNum
+    // Rank by review depth + rating, then spread across categories so top 3 feel varied
+    const ranked = [...matched].sort(
+      (a, b) =>
+        b.rating * Math.log10(Math.max(b.reviewsNum, 10)) -
+        a.rating * Math.log10(Math.max(a.reviewsNum, 10))
     );
+
+    if (ranked.length <= 3) return ranked;
+    const diverseHead: ProductItem[] = [];
+    const seenCats = new Set<string>();
+    const rest: ProductItem[] = [];
+    for (const item of ranked) {
+      if (diverseHead.length < 3 && !seenCats.has(item.category)) {
+        diverseHead.push(item);
+        seenCats.add(item.category);
+      } else {
+        rest.push(item);
+      }
+    }
+    return [...diverseHead, ...rest];
   }, [recipient, budget, vibe]);
 
   const picks = useMemo(() => {
@@ -303,8 +341,35 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
         </div>
       </div>
 
+      {/* Explicit Match Context Line */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-600">
+        <span>
+          Showing picks{" "}
+          <strong className="text-slate-900">
+            {pool.length === 0 ? 0 : ((pageOffset * 3) % pool.length) + 1}–
+            {Math.min(
+              ((pageOffset * 3) % Math.max(pool.length, 1)) + picks.length,
+              pool.length
+            )}
+          </strong>{" "}
+          of <strong className="text-slate-900">{pool.length}</strong> matches
+          for{" "}
+          <strong className="text-slate-900">
+            {RECIPIENT_LABELS[recipient]}
+          </strong>{" "}
+          ·{" "}
+          <strong className="text-slate-900">{BUDGET_LABELS[budget]}</strong>
+          {vibe !== "any" ? (
+            <>
+              {" "}
+              · <strong className="text-slate-900">{VIBE_LABELS[vibe]}</strong>
+            </>
+          ) : null}
+        </span>
+      </div>
+
       {/* 3 Instant Pick Cards */}
-      <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+      <div className="mt-2.5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
         {picks.map((item, idx) => {
           const isSaved = savedAsins.includes(item.asin);
           return (
@@ -362,6 +427,9 @@ export function GiftFinder({ savedAsins, onToggleSave }: GiftFinderProps) {
                 >
                   {item.title}
                 </AmazonLink>
+                <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">
+                  {item.blurb}
+                </p>
 
                 <div className="mt-2.5 flex items-center justify-between gap-2">
                   <AmazonLink

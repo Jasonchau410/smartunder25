@@ -242,6 +242,25 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             {guide.description}
           </p>
 
+          {/* Editorial Byline & Transparency Strip */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+            <span className="inline-flex items-center gap-1.5 font-bold text-slate-700">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-slate-900 text-[9px] font-black text-amber-400">
+                S25
+              </span>
+              Curated by SmartUnder25 Editorial Desk
+            </span>
+            <span>·</span>
+            <span>Prices checked {PRICE_UPDATED_LABEL}</span>
+            <span>·</span>
+            <Link
+              href="/about#methodology"
+              className="font-semibold text-blue-700 hover:underline"
+            >
+              How we pick products
+            </Link>
+          </div>
+
           {/* Above-the-First-Link FTC & Amazon Associates Disclosure */}
           <p className="mt-2 text-[11px] leading-relaxed text-slate-500 sm:mt-3">
             <strong className="text-slate-700">Reader-supported:</strong> As an
@@ -376,17 +395,19 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="px-5 py-3">Product</th>
-                  <th className="px-4 py-3">Best For</th>
-                  <th className="px-4 py-3">Rating</th>
-                  <th className="px-4 py-3">Price</th>
-                  <th className="px-5 py-3 text-right">Link</th>
+                  <th className="px-3 py-2.5 sm:px-5 sm:py-3">Product</th>
+                  <th className="hidden px-4 py-3 sm:table-cell">Best For</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Rating</th>
+                  <th className="px-2.5 py-2.5 sm:px-4 sm:py-3">Price</th>
+                  <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3">
+                    Link
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {items.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
-                    <td className="px-5 py-3 font-bold text-slate-900">
+                    <td className="px-3 py-2.5 font-bold text-slate-900 sm:px-5 sm:py-3">
                       <AmazonLink
                         asin={item.asin}
                         title={item.title}
@@ -394,18 +415,25 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                         category={item.category}
                         placement="guide_table"
                         guideSlug={guide.slug}
-                        className="hover:text-blue-700 hover:underline"
+                        className="line-clamp-2 hover:text-blue-700 hover:underline sm:line-clamp-none"
                       >
                         {item.title}
                       </AmazonLink>
+                      <span className="mt-0.5 block text-[10px] font-medium text-slate-400 sm:hidden">
+                        {item.audienceTag}
+                      </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="hidden px-4 py-3 text-slate-600 sm:table-cell">
                       {item.audienceTag}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
-                      ★ {item.rating.toFixed(1)} ({item.reviewsDisplay})
+                    <td className="px-2.5 py-2.5 font-semibold text-slate-700 whitespace-nowrap sm:px-4 sm:py-3">
+                      ★ {item.rating.toFixed(1)}
+                      <span className="hidden sm:inline">
+                        {" "}
+                        ({item.reviewsDisplay})
+                      </span>
                     </td>
-                    <td className="px-4 py-3 font-black text-slate-950 whitespace-nowrap">
+                    <td className="px-2.5 py-2.5 font-black text-slate-950 whitespace-nowrap sm:px-4 sm:py-3">
                       <AmazonLink
                         asin={item.asin}
                         title={item.title}
@@ -418,7 +446,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                         ${item.priceUsd.toFixed(2)}
                       </AmazonLink>
                     </td>
-                    <td className="px-5 py-3 text-right whitespace-nowrap">
+                    <td className="px-3 py-2.5 text-right whitespace-nowrap sm:px-5 sm:py-3">
                       <AmazonLink
                         asin={item.asin}
                         title={item.title}
@@ -426,9 +454,10 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                         category={item.category}
                         placement="guide_table"
                         guideSlug={guide.slug}
-                        className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
+                        className="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-950 hover:bg-amber-300 sm:px-3 sm:text-xs"
                       >
-                        Check Price
+                        <span className="hidden sm:inline">Check Price</span>
+                        <span className="sm:hidden">View</span>
                         <ArrowRight className="h-3 w-3" />
                       </AmazonLink>
                     </td>

@@ -110,6 +110,35 @@ export default function AboutPage() {
             Gifts, and Desk Gadgets.
           </p>
 
+          {/* Transparent Editorial Team & Verification Box */}
+          <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-slate-50/90 p-5 sm:flex-row sm:items-start">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-sm font-black text-amber-400 shadow-xs">
+              S25
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-sm font-extrabold text-slate-950">
+                  SmartUnder25 Editorial &amp; Research Desk
+                </h2>
+                <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                  Last Catalog Audit: {PRICE_UPDATED_LABEL}
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
+                We run SmartUnder25 as a transparent, research-first curation
+                project. Rather than claiming we personally unboxed all{" "}
+                {PRODUCTS.length} items, we are upfront about how our picks are
+                built: we audit Amazon US listings for real buyer depth, read
+                through critical 1-star to 3-star reviews to write honest{" "}
+                <strong className="text-slate-800">Heads-up</strong> notes
+                (like missing batteries, click noise on Zoom calls, or sizing
+                quirks), and verify current US pricing before publishing. Any
+                future hands-on tested items will be explicitly labeled with
+                original photos and test dates.
+              </p>
+            </div>
+          </div>
+
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { value: `${PRODUCTS.length}`, label: "Hand-Checked Products" },
@@ -133,7 +162,10 @@ export default function AboutPage() {
         </section>
 
         {/* Selection Methodology */}
-        <section className="mt-8 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10">
+        <section
+          id="methodology"
+          className="mt-8 scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-10"
+        >
           <h2 className="text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
             How we select every product
           </h2>
@@ -205,7 +237,8 @@ export default function AboutPage() {
             >
               Privacy Policy
             </Link>
-            , or follow our daily gift picks and contact us via{" "}
+            . Spot a broken link, outdated price, or a great under-$25 find we
+            missed? Message our editorial desk directly on{" "}
             <a
               href="https://www.pinterest.com/SmartUnder25/"
               target="_blank"

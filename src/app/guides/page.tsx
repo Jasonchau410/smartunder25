@@ -43,16 +43,17 @@ export default function GuidesHubPage() {
             </div>
           </Link>
 
-          <nav className="flex items-center gap-2 text-xs font-bold">
+          <nav className="flex shrink-0 items-center gap-1.5 text-xs font-bold sm:gap-2">
             <Link
               href="/"
-              className="rounded-full px-3.5 py-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
+              className="whitespace-nowrap rounded-full px-3 py-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 sm:px-3.5"
             >
-              Browse All {PRODUCTS.length} Picks
+              <span className="hidden sm:inline">Browse </span>All{" "}
+              {PRODUCTS.length} Picks
             </Link>
             <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-2 text-white"
+              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-slate-900 px-3 py-2 text-white sm:px-3.5"
             >
               <BookOpen className="h-3.5 w-3.5 text-amber-400" />
               Gift Guides

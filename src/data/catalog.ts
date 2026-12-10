@@ -23,7 +23,8 @@ export type SortMode =
   | "rating-desc";
 
 export const AMAZON_ASSOCIATE_TAG = "smartunder25-20";
-export const PRICE_UPDATED_LABEL = "Dec 2026";
+export const PRICE_UPDATED_LABEL = "Dec 10, 2026";
+export const LAST_UPDATED_ISO = "2026-12-10";
 
 export function buildAmazonUrl(asin: string): string {
   return `https://www.amazon.com/dp/${asin}?tag=${AMAZON_ASSOCIATE_TAG}`;
