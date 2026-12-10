@@ -8,17 +8,17 @@ import { GIFT_GUIDES } from "@/data/guides";
 
 export const metadata: Metadata = {
   title:
-    "Free Printable White Elephant Rules, Secret Santa Cards & Gift Tags | SmartUnder25.com",
+    "8 Free Printable Holiday Packs: White Elephant Rules, Bingo, Gift Tags & Kids Books | SmartUnder25.com",
   description:
-    "Unlock 4 free print-ready holiday PDFs: White Elephant Rules & #1–#22 Draw Cards, Secret Santa Wish List & Tracker, 12 Modern Holiday Gift Tags, and Kids' Christmas Activity Pack.",
+    "Unlock 8 free print-ready holiday PDFs (25 pages total): White Elephant Rules & Draw Cards, Secret Santa Wish List, Christmas Family Bingo, 12 Gift Tags, Budget Planner, Kids' Mazes, Sudoku & Coloring.",
   alternates: {
     canonical: "/printables",
   },
   openGraph: {
     title:
-      "Free Printable White Elephant Rules, Secret Santa Cards & Holiday Gift Tags",
+      "8 Free Printable Holiday Party Kits, Gift Tags & Kids' Activity Books",
     description:
-      "4 instant-download US-Letter holiday printable PDFs plus curated under-$25 Amazon gifts to pair with them.",
+      "8 instant-download US-Letter holiday printable PDFs (25 pages) plus filterable under-$25 Amazon gifts to pair with them.",
     url: "https://www.smartunder25.com/printables",
     type: "website",
     images: [
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
 export default function PrintablesPage() {
   const faqs = [
     {
-      question: "Are all 4 printable packs really 100% free?",
+      question: "Are all 8 printable packs really 100% free?",
       answer:
-        "Yes! Entering your email once unlocks all 4 high-resolution US-Letter PDFs (11 printable pages total) immediately in your browser, with zero paywalls or credit card required.",
+        "Yes! Entering your email once unlocks all 8 high-resolution US-Letter PDFs (25 printable pages total) immediately in your browser, with zero paywalls or credit card required.",
     },
     {
       question: "What paper size and printer settings work best?",
       answer:
-        "All 4 PDFs are formatted for standard US Letter (8.5 × 11 inches) and print cleanly at 100% scale on any home inkjet or laser printer. For the Gift Tags and White Elephant draw cards, light cardstock works great, while regular printer paper is perfect for the Kids' Activity Pack.",
+        "All 8 PDFs are formatted for standard US Letter (8.5 × 11 inches) and print cleanly at 100% scale on any home inkjet or laser printer. For the Gift Tags, Bingo boards, and White Elephant draw cards, light cardstock works great, while regular printer paper is perfect for the Kids' Activity, Maze, Sudoku, and Coloring books.",
     },
     {
       question: "Can I print extra copies for my office or classroom?",
@@ -154,18 +154,20 @@ export default function PrintablesPage() {
         <section className="mt-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-9">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-[11px] font-bold text-violet-800 ring-1 ring-violet-200/80 sm:text-xs">
             <Printer className="h-3.5 w-3.5 text-violet-600" />
-            11 Print-Ready Pages · Updated {PRICE_UPDATED_LABEL}
+            8 Free Packs · 25 Print-Ready Pages · Updated {PRICE_UPDATED_LABEL}
           </span>
 
           <h1 className="mt-3 text-2xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[42px] leading-[1.12]">
-            Free printable party kits, gift tags &amp; kids&apos; activities.
+            Free printable party games, gift tags &amp; kids&apos; activity
+            books.
           </h1>
 
           <p className="mt-2.5 max-w-3xl text-xs leading-relaxed text-slate-600 sm:text-base">
             Hosting a White Elephant exchange, organizing office Secret Santa,
-            wrapping under-$25 gifts, or keeping kids busy before dinner? Unlock
-            all 4 print-ready US-Letter PDFs free with one email — then browse
-            our matching under-$25 Amazon crowd favorites right below.
+            playing Christmas Family Bingo, planning an under-$25 budget, or
+            keeping kids entertained screen-free? Unlock all 8 US-Letter PDFs
+            free with one email — then browse our matching under-$25 Amazon
+            crowd favorites right below.
           </p>
         </section>
 

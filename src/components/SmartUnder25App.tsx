@@ -607,6 +607,13 @@ export function SmartUnder25App() {
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
               Trending Now:
             </span>
+            <Link
+              href="/printables"
+              className="inline-flex items-center gap-1 rounded-full border border-violet-300 bg-violet-600 px-3 py-1 text-xs font-extrabold text-white shadow-2xs transition-colors hover:bg-violet-700"
+            >
+              <Printer className="h-3 w-3" />
+              8 Free Printables (PDF)
+            </Link>
             {[
               {
                 href: "/guides/best-stocking-stuffers-under-15",
@@ -857,6 +864,74 @@ export function SmartUnder25App() {
             )}
           </>
         )}
+
+        {/* Free Printable Holiday Packs Showcase Banner */}
+        <section className="mt-14 overflow-hidden rounded-3xl border-2 border-violet-200/90 bg-gradient-to-br from-violet-50 via-white to-amber-50/80 p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-700 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
+                <Printer className="h-3.5 w-3.5 text-amber-300" />
+                Free Bonus · 8 Print-Ready PDFs (25 Pages)
+              </span>
+              <h2 className="mt-3 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
+                Hosting White Elephant, Secret Santa, or a Family Party?
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                Unlock all 8 free US-Letter printable packs in seconds: Official
+                White Elephant Rules &amp; #1–#22 Draw Cards, Secret Santa Wish
+                List Cards, Christmas Family Bingo, 12 Holiday Gift Tags, Gift
+                Budget Planner, plus Kids&apos; Mazes, Sudoku &amp; Coloring!
+              </p>
+              <div className="mt-4">
+                <Link
+                  href="/printables"
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-violet-700 active:scale-95 sm:text-sm"
+                >
+                  Unlock All 8 Free Printables
+                  <ArrowRight className="h-4 w-4 text-amber-400" />
+                </Link>
+              </div>
+            </div>
+
+            {/* 4 Real Cover Mini Previews */}
+            <Link
+              href="/printables"
+              aria-label="Preview all 8 free printable packs"
+              className="grid grid-cols-4 gap-2.5 sm:gap-3 lg:w-[420px] shrink-0"
+            >
+              {[
+                {
+                  src: "/printables/covers/white-elephant-kit.png",
+                  alt: "White Elephant Rules & Cards PDF",
+                },
+                {
+                  src: "/printables/covers/christmas-bingo.png",
+                  alt: "Christmas Family Bingo PDF",
+                },
+                {
+                  src: "/printables/covers/holiday-gift-tags.png",
+                  alt: "12 Modern Holiday Gift Tags PDF",
+                },
+                {
+                  src: "/printables/covers/coloring-mandala.png",
+                  alt: "Holiday Coloring & Mandala Book PDF",
+                },
+              ].map((thumb) => (
+                <div
+                  key={thumb.src}
+                  className="overflow-hidden rounded-xl border-2 border-amber-300/80 bg-white p-1 shadow-sm transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <img
+                    src={thumb.src}
+                    alt={thumb.alt}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full rounded-lg object-cover"
+                  />
+                </div>
+              ))}
+            </Link>
+          </div>
+        </section>
 
         {/* Popular Gift Guides Strip */}
         <section className="mt-14 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">

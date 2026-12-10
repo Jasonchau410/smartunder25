@@ -89,6 +89,13 @@ export default function GuidesHubPage() {
 
           {/* Quick Jump Pills */}
           <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
+            <Link
+              href="/printables"
+              className="inline-flex items-center gap-1.5 rounded-full border border-violet-300 bg-violet-600 px-3.5 py-1.5 text-xs font-extrabold text-white shadow-2xs transition-colors hover:bg-violet-700"
+            >
+              <Printer className="h-3.5 w-3.5 text-amber-300" />
+              8 Free Printables (PDF)
+            </Link>
             {GUIDE_GROUPS.map((group) => (
               <a
                 key={group.id}

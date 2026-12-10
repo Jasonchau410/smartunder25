@@ -484,6 +484,73 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           mostReviewedPickId={mostReviewedPick?.id}
         />
 
+        {/* Contextual Free Printables Bonus Banner (Turns Guide & Ad Traffic into Email Subscribers!) */}
+        {(() => {
+          const isWhiteElephant = guide.slug.includes("white-elephant");
+          const isCoworker =
+            guide.slug.includes("coworker") ||
+            guide.slug.includes("secret-santa");
+          const isKids =
+            guide.slug.includes("kids") ||
+            guide.slug.includes("stem") ||
+            guide.slug.includes("toy");
+          const headline = isWhiteElephant
+            ? "Hosting a White Elephant exchange? Print our official Rules & #1–#22 Draw Cards free!"
+            : isCoworker
+              ? "Running office Secret Santa? Grab our free Wish List Cards, Tracker & 12 Gift Tags!"
+              : isKids
+                ? "Need screen-free kids' fun too? Unlock our free Christmas Mazes, Sudoku & Coloring Books!"
+                : "Wrapping these gifts? Unlock 8 free printable Holiday Gift Tags, Party Games & Budget Planner!";
+          const coverSrc = isWhiteElephant
+            ? "/printables/covers/white-elephant-kit.png"
+            : isCoworker
+              ? "/printables/covers/secret-santa-kit.png"
+              : isKids
+                ? "/printables/covers/kids-christmas-pack.png"
+                : "/printables/covers/holiday-gift-tags.png";
+
+          return (
+            <section className="mt-10 overflow-hidden rounded-3xl border-2 border-violet-200/90 bg-gradient-to-r from-violet-50 via-white to-amber-50/70 p-5 shadow-xs sm:p-6">
+              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-4">
+                  <Link
+                    href="/printables"
+                    className="hidden h-24 w-20 shrink-0 overflow-hidden rounded-xl border-2 border-amber-300 bg-white p-0.5 shadow-xs sm:block"
+                  >
+                    <img
+                      src={coverSrc}
+                      alt="Free Printable Holiday Pack"
+                      loading="lazy"
+                      className="h-full w-full rounded-lg object-cover"
+                    />
+                  </Link>
+                  <div className="max-w-xl">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-700 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                      <Printer className="h-3 w-3 text-amber-300" />
+                      Free Printable Bonus · 8 PDF Packs (25 Pages)
+                    </span>
+                    <h2 className="mt-2 text-base font-black leading-snug text-slate-950 sm:text-lg">
+                      {headline}
+                    </h2>
+                    <p className="mt-1 text-xs text-slate-600">
+                      Instant US-Letter PDF download — includes White Elephant
+                      Rules, Secret Santa Cards, Family Bingo, 12 Gift Tags &amp;
+                      Kids&apos; Activity Books.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/printables"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-violet-700 px-4 py-3 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-violet-800 active:scale-95"
+                >
+                  Unlock 8 Free PDFs
+                  <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
+                </Link>
+              </div>
+            </section>
+          );
+        })()}
+
         {/* Anti-Bounce Conversion Banner: Send Undecided Shoppers to 10-Sec Gift Finder */}
         <section className="mt-12 rounded-3xl border border-amber-200/90 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 p-6 text-white shadow-sm sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

@@ -12,11 +12,25 @@ import {
   Truck,
   Unlock,
 } from "lucide-react";
-import { PRINTABLE_PACKS, type PrintablePack } from "@/data/printables";
+import {
+  PRINTABLE_PACKS,
+  type PrintableCategory,
+  type PrintablePack,
+} from "@/data/printables";
 import { PRICE_UPDATED_LABEL, PRODUCTS, type ProductItem } from "@/data/catalog";
 import { AmazonLink } from "@/components/AmazonLink";
 
 const UNLOCK_STORAGE_KEY = "smartunder25_printables_unlocked_v1";
+
+const PRINTABLE_CATEGORY_TABS: {
+  id: "all" | PrintableCategory;
+  label: string;
+}[] = [
+  { id: "all", label: `All ${PRINTABLE_PACKS.length} Packs` },
+  { id: "party", label: "Party & Games (3)" },
+  { id: "prep", label: "Gift Tags & Budget (2)" },
+  { id: "kids", label: "Kids Activities (3)" },
+];
 
 type GiftFilterTab =
   | "all"
@@ -214,7 +228,7 @@ function PrintableCard({
                 className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2.5 text-xs font-black text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95 disabled:opacity-60 cursor-pointer"
               >
                 <Unlock className="h-3.5 w-3.5" />
-                {isSubmitting ? "Unlocking all 4..." : "Unlock all 4 for free"}
+                {isSubmitting ? "Unlocking all 8..." : "Unlock all 8 for free"}
               </button>
 
               <label
@@ -251,8 +265,8 @@ function PrintableCard({
               )}
 
               <p className="text-[10px] leading-snug text-slate-400">
-                Unlocks all 4 PDF packs instantly, plus occasional under-$25
-                seasonal gift picks. Unsubscribe anytime.
+                Unlocks all 8 PDF packs (25 pages) instantly, plus occasional
+                under-$25 seasonal gift picks. Unsubscribe anytime.
               </p>
             </form>
           )}
@@ -266,6 +280,9 @@ export function PrintablesHub() {
   const [unlocked, setUnlocked] = useState(false);
   const [unlockedEmail, setUnlockedEmail] = useState<string | null>(null);
   const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [printableCat, setPrintableCat] = useState<"all" | PrintableCategory>(
+    "all"
+  );
   const [activeTab, setActiveTab] = useState<GiftFilterTab>("all");
 
   useEffect(() => {
@@ -317,21 +334,29 @@ export function PrintablesHub() {
     }
   };
 
+  const visiblePacks = useMemo(
+    () =>
+      printableCat === "all"
+        ? PRINTABLE_PACKS
+        : PRINTABLE_PACKS.filter((p) => p.category === printableCat),
+    [printableCat]
+  );
+
   const pairedGifts = useMemo(() => filterPairedGifts(activeTab), [activeTab]);
   const activeTabMeta =
     FILTER_TABS.find((t) => t.id === activeTab) ?? FILTER_TABS[0];
 
   return (
     <>
-      {/* Section 1: 4 Free Printable Packs (Clean 1-Row Grid) */}
+      {/* Section 1: 8 Free Printable Packs (Clean 4x2 Grid with Category Filter) */}
       <section className="mt-7">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
-              🎁 Free Printable Party &amp; Gift Packs
+              🎁 8 Free Printable Holiday &amp; Party Packs (25 Pages)
             </h2>
             <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-              Enter your email once on any card to unlock all 4 US-Letter PDFs
+              Enter your email once on any card to unlock all 8 US-Letter PDFs
               instantly — print as many copies as you like.
             </p>
           </div>
@@ -339,22 +364,43 @@ export function PrintablesHub() {
             {unlocked ? (
               <>
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                All 4 PDFs Unlocked
+                All 8 PDFs Unlocked
               </>
             ) : (
               <>
                 <Lock className="h-3.5 w-3.5 text-amber-600" />
-                1 Email Unlocks All 4 Packs
+                1 Email Unlocks All 8 Packs
               </>
             )}
           </div>
+        </div>
+
+        {/* Printable Category Filter Pills */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {PRINTABLE_CATEGORY_TABS.map((tab) => {
+            const active = printableCat === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setPrintableCat(tab.id)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                  active
+                    ? "bg-violet-700 text-white shadow-xs"
+                    : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {unlocked && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-xs font-bold text-emerald-900">
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-              All 4 printable PDF packs are unlocked
+              All 8 printable PDF packs (25 pages) are unlocked
               {unlockedEmail ? ` for ${unlockedEmail}` : ""}! Tap any green
               button below to download &amp; print.
             </span>
@@ -362,7 +408,7 @@ export function PrintablesHub() {
         )}
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
-          {PRINTABLE_PACKS.map((pack) => (
+          {visiblePacks.map((pack) => (
             <PrintableCard
               key={pack.id}
               pack={pack}
