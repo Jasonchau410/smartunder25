@@ -7,6 +7,7 @@ import {
   BookOpen,
   ChevronRight,
   Gift,
+  Printer,
   Sparkles,
   Wand2,
 } from "lucide-react";
@@ -192,16 +193,23 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             </span>
           </Link>
 
-          <nav className="flex items-center gap-2 text-xs font-bold">
+          <nav className="flex shrink-0 items-center gap-1.5 text-xs font-bold sm:gap-2">
             <Link
               href="/"
-              className="rounded-full px-3 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+              className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-950 sm:px-3"
             >
               All {PRODUCTS.length} Picks
             </Link>
             <Link
+              href="/printables"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1.5 text-violet-900 hover:bg-violet-100 sm:px-3"
+            >
+              <Printer className="h-3.5 w-3.5 text-violet-600" />
+              Printables
+            </Link>
+            <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-white hover:bg-slate-800"
+              className="hidden sm:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-white hover:bg-slate-800"
             >
               <BookOpen className="h-3.5 w-3.5 text-amber-400" />
               All Guides

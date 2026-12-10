@@ -29,6 +29,9 @@ export function SiteFooter({ maxWidth = "max-w-6xl" }: { maxWidth?: string }) {
             <Link href="/guides" className="text-amber-700 hover:underline">
               Gift Guides ({GIFT_GUIDES.length})
             </Link>
+            <Link href="/printables" className="text-violet-700 hover:underline">
+              Free Printables
+            </Link>
             <Link href="/about" className="hover:text-slate-950">
               About &amp; Methodology
             </Link>

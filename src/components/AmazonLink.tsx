@@ -16,7 +16,8 @@ export interface AmazonLinkProps {
     | "gift_finder_combo"
     | "guide_quick_winner"
     | "guide_table"
-    | "guide_card";
+    | "guide_card"
+    | "printables_paired_gift";
   guideSlug?: string;
   className?: string;
   children: ReactNode;

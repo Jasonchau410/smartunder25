@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Compass, Gift } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Gift, Printer } from "lucide-react";
 import {
   GIFT_GUIDES,
   GUIDE_GROUPS,
@@ -52,8 +52,15 @@ export default function GuidesHubPage() {
               {PRODUCTS.length} Picks
             </Link>
             <Link
+              href="/printables"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full bg-violet-50 px-3 py-2 text-violet-900 hover:bg-violet-100"
+            >
+              <Printer className="h-3.5 w-3.5 text-violet-600" />
+              Printables
+            </Link>
+            <Link
               href="/guides"
-              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-slate-900 px-3 py-2 text-white sm:px-3.5"
+              className="hidden sm:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-slate-900 px-3 py-2 text-white sm:px-3.5"
             >
               <BookOpen className="h-3.5 w-3.5 text-amber-400" />
               Gift Guides

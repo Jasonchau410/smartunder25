@@ -11,6 +11,7 @@ import {
   Gift,
   Heart,
   PartyPopper,
+  Printer,
   RotateCcw,
   Search,
   Share2,
@@ -464,11 +465,22 @@ export function SmartUnder25App() {
             )}
           </div>
 
-          {/* Right Controls: Gift Guides + Saved Shortlist */}
-          <div className="flex items-center gap-2">
+          {/* Right Controls: Free Printables + Gift Guides + Saved Shortlist */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/printables"
+              className="inline-flex whitespace-nowrap items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-2 text-xs font-bold text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-100 sm:px-3"
+            >
+              <Printer className="h-3.5 w-3.5 text-violet-600" />
+              <span>Printables</span>
+              <span className="hidden rounded-full bg-violet-700 px-1.5 py-0.5 text-[9px] font-black uppercase text-white sm:inline">
+                NEW
+              </span>
+            </Link>
+
             <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950"
+              className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 sm:px-3"
             >
               <Compass className="h-3.5 w-3.5 text-amber-500" />
               <span className="hidden sm:inline">Gift Guides</span>
@@ -1223,6 +1235,9 @@ export function SmartUnder25App() {
             <div className="flex flex-wrap gap-4 font-semibold text-slate-600">
               <Link href="/guides" className="text-amber-600 hover:underline">
                 Gift Guides ({GIFT_GUIDES.length})
+              </Link>
+              <Link href="/printables" className="text-violet-700 hover:underline">
+                Free Printables
               </Link>
               <Link href="/about" className="hover:text-slate-950">
                 About
