@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, ChevronRight, Gift, Printer } from "lucide-react";
 import { PrintablesHub } from "@/components/PrintablesHub";
+import { GumroadBundleCard } from "@/components/GumroadBundleCard";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PRICE_UPDATED_LABEL, PRODUCTS } from "@/data/catalog";
 import { GIFT_GUIDES } from "@/data/guides";
@@ -170,6 +171,9 @@ export default function PrintablesPage() {
             crowd favorites right below.
           </p>
         </section>
+
+        {/* Paid $7 45-Page Holiday + NYE 2027 Mega Bundle Upgrade Card */}
+        <GumroadBundleCard />
 
         {/* Interactive Email-Unlockable Printables + Filterable Paired Gifts */}
         <PrintablesHub />
