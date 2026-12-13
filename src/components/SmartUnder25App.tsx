@@ -991,6 +991,24 @@ export function SmartUnder25App() {
               </Link>
             ))}
           </div>
+
+          {/* Complete Internal Link Directory to All 22 Guides */}
+          <div className="mt-5 border-t border-slate-100 pt-4">
+            <div className="mb-2.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              {`Quick Jump — All ${GIFT_GUIDES.length} Curated Buying Guides`}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {GIFT_GUIDES.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-bold text-slate-700 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-slate-950"
+                >
+                  {guide.shortTitle}
+                </Link>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Follow SmartUnder25 Daily Picks (Pinterest + X + Facebook) */}

@@ -63,7 +63,7 @@ export const GIFT_GUIDES: GiftGuide[] = [
   {
     slug: "best-gifts-under-25",
     group: "budget",
-    title: "Best Birthday Gifts & Smart Finds Under $25",
+    title: "Best Gifts Under $25 (2026): Top-Rated Ideas for Everyone",
     shortTitle: "Best Gifts Under $25",
     eyebrow: "Under $25 Guide",
     description:

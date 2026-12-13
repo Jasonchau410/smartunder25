@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.smartunder25.com"),
-  title: "SmartUnder25.com | 170 Curated Gifts, Kids Toys, Party Games, Books & WFH Stress Relief",
+  title: "SmartUnder25 | Best Gifts Under $25 & Christmas Gift Ideas",
   description:
     "Browse 170 hand-picked, top-rated Amazon US bestsellers across Kids Toys, Party & Board Games, Books, WFH Stress Relief, Birthday Gifts, and Desk Gadgets — from $5 to $150.",
   alternates: {
@@ -66,7 +66,7 @@ const SITE_SCHEMA = {
       url: "https://www.smartunder25.com",
       name: "SmartUnder25",
       description:
-        "10-Second Interactive Gift Finder and 19 curated Amazon US buying guides across Kids Toys, Party Games, Books, WFH Stress Relief, Birthday Gifts, and Desk Gadgets.",
+        "10-Second Interactive Gift Finder and 22 curated Amazon US buying guides across Christmas Gifts, White Elephant, Stocking Stuffers, Kids Toys, Party Games, Books, and WFH Desk Toys.",
       publisher: {
         "@id": "https://www.smartunder25.com/#organization",
       },
