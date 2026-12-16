@@ -565,6 +565,10 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
 
         {/* Contextual Free Printables Bonus Banner (Turns Guide & Ad Traffic into Email Subscribers!) */}
         {(() => {
+          const isNyeOrParty =
+            guide.slug.includes("nye") ||
+            guide.slug.includes("party") ||
+            guide.slug.includes("white-elephant");
           const isWhiteElephant = guide.slug.includes("white-elephant");
           const isCoworker =
             guide.slug.includes("coworker") ||
@@ -573,13 +577,15 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             guide.slug.includes("kids") ||
             guide.slug.includes("stem") ||
             guide.slug.includes("toy");
-          const headline = isWhiteElephant
-            ? "Hosting a White Elephant exchange? Print our official Rules & #1–#22 Draw Cards free!"
-            : isCoworker
-              ? "Running office Secret Santa? Grab our free Wish List Cards, Tracker & 12 Gift Tags!"
-              : isKids
-                ? "Need screen-free kids' fun too? Unlock our free Christmas Mazes, Sudoku & Coloring Books!"
-                : "Wrapping these gifts? Unlock 8 free printable Holiday Gift Tags, Party Games & Budget Planner!";
+          const headline = guide.slug.includes("nye")
+            ? "Hosting a New Year's Eve 2027 party? Print 45 pages of NYE Bingo, Trivia & Party Games in 2 minutes!"
+            : isWhiteElephant
+              ? "Hosting a White Elephant exchange? Print our official Rules & #1–#22 Draw Cards free!"
+              : isCoworker
+                ? "Running office Secret Santa? Grab our free Wish List Cards, Tracker & 12 Gift Tags!"
+                : isKids
+                  ? "Need screen-free kids' fun too? Unlock our free Christmas Mazes, Sudoku & Coloring Books!"
+                  : "Wrapping these gifts? Unlock 8 free printable Holiday Gift Tags, Party Games & Budget Planner!";
           const coverSrc = isWhiteElephant
             ? "/printables/covers/white-elephant-kit.png"
             : isCoworker
@@ -618,13 +624,26 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                     </p>
                   </div>
                 </div>
-                <Link
-                  href="/printables"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-violet-700 px-4 py-3 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-violet-800 active:scale-95"
-                >
-                  Unlock 8 Free PDFs
-                  <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
-                </Link>
+                <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                  <Link
+                    href="/printables"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-violet-700 px-4 py-3 text-xs font-extrabold text-white shadow-xs transition-all hover:bg-violet-800 active:scale-95"
+                  >
+                    Unlock 8 Free PDFs
+                    <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
+                  </Link>
+                  {isNyeOrParty && (
+                    <a
+                      href="https://smartunder25.gumroad.com/l/holiday-nye-party-bundle"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-3 text-xs font-black text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
+                    >
+                      $7 45-Page NYE Bundle
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
             </section>
           );

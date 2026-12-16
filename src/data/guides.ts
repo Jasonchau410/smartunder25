@@ -460,6 +460,102 @@ export const GIFT_GUIDES: GiftGuide[] = [
         "way-things-work-book",
       ].includes(p.id),
   },
+  {
+    slug: "best-nye-2027-party-games-and-host-gifts",
+    group: "occasion",
+    title: "Best New Year's Eve 2027 Party Games & Host Gifts Under $25",
+    shortTitle: "NYE 2027 Party Games & Gifts",
+    eyebrow: "New Year's Eve 2027",
+    description:
+      "Ring in 2027 without awkward lulls — fast-setup group card games, hilarious trivia, cocktail books, and thoughtful under-$25 host gifts ready for countdown night.",
+    quickAnswer:
+      "For instant group laughs before midnight, pair Moose Master ($21.99) or Who's Most Likely To ($17.99) with Flip 7 ($7.97) — and bring Tequila Mockingbird ($6.48) or a Candle Warmer Lamp ($16.19) as an easy host thank-you.",
+    featuredIds: [
+      "moose-master-party",
+      "whos-most-likely-to",
+      "flip-7-card-game",
+      "candle-warmer-lamp",
+    ],
+    filter: (p) =>
+      [
+        "moose-master-party",
+        "whos-most-likely-to",
+        "mount-cleverest-trivia",
+        "flip-7-card-game",
+        "taco-cat-goat-cheese-pizza",
+        "uno-no-mercy-tin",
+        "tequila-mockingbird-book",
+        "movie-night-popcorn-set",
+        "candle-warmer-lamp",
+        "snoop-dogg-cookbook",
+        "wooden-tree-coasters",
+        "last-nerve-candle",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-valentines-day-gifts-under-25",
+    group: "occasion",
+    title: "Best Valentine's Day Gifts Under $25 (2027): For Him, Her & Friends",
+    shortTitle: "Valentine's Day Under $25",
+    eyebrow: "Valentine's Day 2027",
+    description:
+      "Thoughtful, cozy, and genuinely useful Valentine's Day and Galentine's Day gifts strictly under $25 — zero cheesy clutter, all backed by thousands of 4.6★+ Amazon reviews.",
+    quickAnswer:
+      "For cozy self-care, the Candle Warmer Lamp ($16.19), BodyRestore Shower Steamers ($9.99), and Burt's Bees 6-Piece Tin ($21.75) feel far more expensive than their price tag. For date-night fun, grab the Movie Night Popcorn Set ($18.50) or Tequila Mockingbird ($6.48).",
+    featuredIds: [
+      "candle-warmer-lamp",
+      "shower-steamers-6pk",
+      "burts-bees-tin-6pc",
+      "movie-night-popcorn-set",
+    ],
+    filter: (p) =>
+      [
+        "candle-warmer-lamp",
+        "shower-steamers-6pk",
+        "burts-bees-tin-6pc",
+        "sherpa-blanket-hoodie",
+        "movie-night-popcorn-set",
+        "tequila-mockingbird-book",
+        "burrito-blanket",
+        "last-nerve-candle",
+        "novelty-crew-socks",
+        "snoop-dogg-cookbook",
+        "smart-mug-warmer",
+        "wooden-tree-coasters",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-useful-everyday-gifts-under-25",
+    group: "budget",
+    title: "Best Useful Everyday Gifts Under $25 (Year-Round Crowd Favorites)",
+    shortTitle: "Useful Everyday Gifts Under $25",
+    eyebrow: "Evergreen Picks",
+    description:
+      "Practical, zero-clutter gifts under $25 that people actually use every week — perfect for birthdays, thank-yous, coworkers, parents, and hard-to-shop-for adults all year long.",
+    quickAnswer:
+      "When you want a practical gift that never sits in a drawer, the BodyRestore Shower Steamers ($9.99), Candle Warmer Lamp ($16.19), Smart Mug Warmer, and Burt's Bees 6-Piece Tin ($21.75) are our highest-repeat year-round winners.",
+    featuredIds: [
+      "shower-steamers-6pk",
+      "candle-warmer-lamp",
+      "burts-bees-tin-6pc",
+      "lamicall-phone-stand",
+    ],
+    filter: (p) =>
+      [
+        "shower-steamers-6pk",
+        "burts-bees-tin-6pc",
+        "candle-warmer-lamp",
+        "telescoping-back-scratcher",
+        "lamicall-phone-stand",
+        "smart-mug-warmer",
+        "gaiatop-usb-desk-fan",
+        "excel-shortcuts-mousepad",
+        "car-fry-holder",
+        "sherpa-blanket-hoodie",
+        "wooden-tree-coasters",
+        "monopoly-deal",
+      ].includes(p.id),
+  },
 ];
 
 export function getGuideProducts(guide: GiftGuide): ProductItem[] {

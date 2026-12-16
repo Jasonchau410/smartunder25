@@ -66,7 +66,7 @@ const SITE_SCHEMA = {
       url: "https://www.smartunder25.com",
       name: "SmartUnder25",
       description:
-        "10-Second Interactive Gift Finder and 22 curated Amazon US buying guides across Christmas Gifts, White Elephant, Stocking Stuffers, Kids Toys, Party Games, Books, and WFH Desk Toys.",
+        "10-Second Interactive Gift Finder and 25 curated Amazon US buying guides across Everyday Gifts, New Year's Eve, Valentine's Day, Christmas Gifts, White Elephant, Kids Toys, Party Games, Books, and WFH Desk Toys.",
       publisher: {
         "@id": "https://www.smartunder25.com/#organization",
       },
