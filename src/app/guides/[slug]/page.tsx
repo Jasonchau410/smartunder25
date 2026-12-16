@@ -75,10 +75,27 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
     (a, b) => b.reviewsNum - a.reviewsNum
   )[0];
 
-  const relatedGuides = GIFT_GUIDES.filter((g) => g.slug !== guide.slug).slice(
-    0,
-    3
+  const currentIdx = GIFT_GUIDES.findIndex((g) => g.slug === guide.slug);
+  const guideTokens = new Set(
+    `${guide.slug} ${guide.eyebrow} ${guide.title}`
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((t) => t.length > 2 && !["best", "gifts", "under", "for", "and", "the", "with"].includes(t))
   );
+  const otherGuides = GIFT_GUIDES.filter((g) => g.slug !== guide.slug);
+  const relatedGuides = [...otherGuides]
+    .sort((a, b) => {
+      const score = (g: (typeof GIFT_GUIDES)[number]) => {
+        const words = `${g.slug} ${g.eyebrow} ${g.title}`.toLowerCase().split(/[^a-z0-9]+/);
+        let s = 0;
+        for (const w of words) if (guideTokens.has(w)) s += 2;
+        const idx = GIFT_GUIDES.findIndex((x) => x.slug === g.slug);
+        const dist = (idx - currentIdx + GIFT_GUIDES.length) % GIFT_GUIDES.length;
+        return s * 100 - dist;
+      };
+      return score(b) - score(a);
+    })
+    .slice(0, 4);
 
   const minPrice = items.length
     ? Math.min(...items.map((i) => i.priceUsd))
@@ -131,6 +148,30 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             item: `https://www.smartunder25.com/guides/${guide.slug}`,
           },
         ],
+      },
+      {
+        "@type": "Article",
+        headline: guide.title,
+        description: guide.description,
+        url: `https://www.smartunder25.com/guides/${guide.slug}`,
+        mainEntityOfPage: `https://www.smartunder25.com/guides/${guide.slug}`,
+        datePublished: "2026-12-08",
+        dateModified: "2026-12-16",
+        inLanguage: "en-US",
+        author: {
+          "@type": "Person",
+          name: "Jason C.",
+          url: "https://www.smartunder25.com/about",
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "SmartUnder25",
+          url: "https://www.smartunder25.com",
+        },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "[data-aeo-answer]"],
+        },
       },
       {
         "@type": "ItemList",
@@ -292,7 +333,10 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
               ⚡ Quick Answer — Tap Any Pick to Check Live Amazon Price
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-800 sm:text-sm">
+            <p
+              data-aeo-answer="true"
+              className="mt-1 text-xs leading-relaxed text-slate-800 sm:text-sm"
+            >
               {guide.quickAnswer}
             </p>
 
