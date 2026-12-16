@@ -82,6 +82,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta
+          name="impact-site-verification"
+          content="6e757130-730f-4fe9-86e6-ee3c78d2e088"
+          {...({ value: "6e757130-730f-4fe9-86e6-ee3c78d2e088" } as Record<string, string>)}
+        />
+      </head>
       <body className="min-h-screen antialiased selection:bg-amber-300 selection:text-gray-950">
         <script
           type="application/ld+json"
