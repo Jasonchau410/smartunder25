@@ -62,7 +62,16 @@ export function GumroadBundleCard() {
               onClick={handleClick}
               className="inline-flex items-center gap-2 rounded-2xl bg-emerald-400 px-5 py-3 text-xs font-black text-slate-950 shadow-sm transition-all hover:bg-emerald-300 sm:text-sm"
             >
-              <span>Get the 45-Page Mega Bundle ($7)</span>
+              <span>Get the 45-Page Holiday &amp; NYE Bundle ($7)</span>
+              <ExternalLink className="h-4 w-4" />
+            </a>
+            <a
+              href="https://smartunder25.gumroad.com/l/all-ages-birthday-party-bundle"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-2xl border border-amber-300/60 bg-white/10 px-4 py-3 text-xs font-extrabold text-amber-200 transition-all hover:bg-white/20 sm:text-sm"
+            >
+              <span>Year-Round Birthday Bundle · 30 Pages ($7)</span>
               <ExternalLink className="h-4 w-4" />
             </a>
             <span className="text-[11px] font-semibold text-slate-400">
