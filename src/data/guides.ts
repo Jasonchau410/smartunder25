@@ -439,13 +439,19 @@ export const GIFT_GUIDES: GiftGuide[] = [
   {
     slug: "best-gifts-for-kids-ages-8-to-12",
     group: "recipient",
-    title: "Best Gifts for Kids Ages 8–12 (Tweens)",
+    title: "Best Gifts for Kids Ages 8–12 (2026–2027): Parent-Approved Tween Picks",
     shortTitle: "Kids Ages 8–12",
     eyebrow: "Ages 8–12",
     description:
-      "Cool enough for tweens who outgrew toddler toys — coding robots, Snap Circuits, Fortnite LEGO, hilarious card games, and fun STEM reads.",
+      "Shopping for an 8, 9, 10, 11, or 12-year-old? Top-rated screen-free STEM kits, magnetic bricks, hilarious card games, and cool tween gifts — most strictly under $25.",
     quickAnswer:
-      "Snap Circuits Jr. ($32.99), UNO Show 'Em No Mercy ($14.28), and the NatGeo Dino Terrarium ($16.99) hit the sweet spot between cool and creative.",
+      "Under $25, the NatGeo Dino Terrarium ($16.99), UNO Show 'Em No Mercy ($14.28), and Upgraded Magnetic STEM Bricks ($14.24) are instant birthday hits. Stepping up, Snap Circuits Jr. ($32.99) is a 29K-review STEM classic.",
+    featuredIds: [
+      "natgeo-dino-terrarium",
+      "uno-no-mercy-tin",
+      "upgraded-magnetic-bricks",
+      "snap-circuits-jr",
+    ],
     filter: (p) =>
       [
         "upgraded-magnetic-bricks",
@@ -458,6 +464,39 @@ export const GIFT_GUIDES: GiftGuide[] = [
         "taco-cat-goat-cheese-pizza",
         "flip-7-card-game",
         "way-things-work-book",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-birthday-gifts-for-8-10-year-olds-under-25",
+    group: "recipient",
+    title: "Best Birthday Gifts for 8–10 Year Olds Under $25 (2026–2027)",
+    shortTitle: "Birthday Gifts for Ages 8–10 (<$25)",
+    eyebrow: "Ages 8–10 Birthday",
+    description:
+      "Need a classmate or niece/nephew birthday gift for an 8, 9, or 10-year-old strictly under $25? Every screen-free toy, STEM kit, and party card game here is parent-approved with 4.6★+ Amazon reviews.",
+    quickAnswer:
+      "For an 8–10 year old's birthday under $25, you can't miss with the NatGeo Light-Up Dino Terrarium ($16.99), Upgraded Magnetic STEM Bricks ($14.24), UNO Show 'Em No Mercy ($14.28), or Taco Cat Goat Cheese Pizza ($9.95).",
+    featuredIds: [
+      "natgeo-dino-terrarium",
+      "upgraded-magnetic-bricks",
+      "uno-no-mercy-tin",
+      "taco-cat-goat-cheese-pizza",
+    ],
+    filter: (p) =>
+      p.priceUsd <= 25 &&
+      [
+        "natgeo-dino-terrarium",
+        "upgraded-magnetic-bricks",
+        "uno-no-mercy-tin",
+        "taco-cat-goat-cheese-pizza",
+        "flip-7-card-game",
+        "magic-gel-water-pets",
+        "how-to-draw-everything",
+        "ultimate-random-fun-facts",
+        "magnetic-tiles-starter",
+        "monopoly-deal",
+        "spot-it-classic",
+        "bunmo-pop-tubes",
       ].includes(p.id),
   },
   {
@@ -554,6 +593,39 @@ export const GIFT_GUIDES: GiftGuide[] = [
         "sherpa-blanket-hoodie",
         "wooden-tree-coasters",
         "monopoly-deal",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-super-bowl-game-day-hosting-gifts-under-25",
+    group: "occasion",
+    title: "Best Super Bowl & Game Day Hosting Gifts & Party Games Under $25 (2027)",
+    shortTitle: "Super Bowl & Game Day (<$25)",
+    eyebrow: "Game Day 2027",
+    description:
+      "Heading to a Super Bowl or Game Day watch party? Bring a crowd-pleasing host gift or halftime group game strictly under $25 — fast-playing card hits, cookbooks, and cozy living-room upgrades.",
+    quickAnswer:
+      "Bring Snoop Dogg's Cookbook ($14.40) or the Movie Night Popcorn Set ($18.50) for the host, and toss Taco Cat Goat Cheese Pizza ($9.95) or Flip 7 ($7.97) on the table for commercial breaks and halftime laughs.",
+    featuredIds: [
+      "snoop-dogg-cookbook",
+      "movie-night-popcorn-set",
+      "taco-cat-goat-cheese-pizza",
+      "flip-7-card-game",
+    ],
+    filter: (p) =>
+      p.priceUsd <= 25 &&
+      [
+        "snoop-dogg-cookbook",
+        "movie-night-popcorn-set",
+        "taco-cat-goat-cheese-pizza",
+        "flip-7-card-game",
+        "moose-master-party",
+        "whos-most-likely-to",
+        "mount-cleverest-trivia",
+        "tequila-mockingbird-book",
+        "wooden-tree-coasters",
+        "burrito-blanket",
+        "sriracha-the-game",
+        "uno-no-mercy-tin",
       ].includes(p.id),
   },
 ];

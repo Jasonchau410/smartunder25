@@ -156,7 +156,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
         url: `https://www.smartunder25.com/guides/${guide.slug}`,
         mainEntityOfPage: `https://www.smartunder25.com/guides/${guide.slug}`,
         datePublished: "2026-12-08",
-        dateModified: "2026-12-16",
+        dateModified: "2026-12-20",
         inLanguage: "en-US",
         author: {
           "@type": "Person",
@@ -344,12 +344,23 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             {guide.featuredIds && guide.featuredIds.length >= 4 ? (
               <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 {items.slice(0, 4).map((item, idx) => {
-                  const labels = [
-                    "★ #1 Crowd Favorite",
-                    "🔥 Office Laugh Hit",
-                    "⭐ 40K+ Reviews",
-                    "🎲 55K+ Reviews",
-                  ];
+                  const isKidsOrBirthday =
+                    guide.slug.includes("kids") ||
+                    guide.slug.includes("birthday") ||
+                    guide.slug.includes("8-10");
+                  const labels = isKidsOrBirthday
+                    ? [
+                        "★ #1 Parent Pick",
+                        "🎲 Kids Party Hit",
+                        "🧠 Screen-Free STEM",
+                        "⭐ Most Loved",
+                      ]
+                    : [
+                        "★ #1 Crowd Favorite",
+                        "🔥 Party & Gift Hit",
+                        "⭐ Top Rated Pick",
+                        "🎲 Fan Favorite",
+                      ];
                   return (
                     <AmazonLink
                       key={item.id}
@@ -568,24 +579,32 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
           const isNyeOrParty =
             guide.slug.includes("nye") ||
             guide.slug.includes("party") ||
+            guide.slug.includes("super-bowl") ||
             guide.slug.includes("white-elephant");
+          const isBirthdayOrKids =
+            guide.slug.includes("birthday") ||
+            guide.slug.includes("kids") ||
+            guide.slug.includes("8-10");
           const isWhiteElephant = guide.slug.includes("white-elephant");
           const isCoworker =
             guide.slug.includes("coworker") ||
             guide.slug.includes("secret-santa");
           const isKids =
             guide.slug.includes("kids") ||
+            guide.slug.includes("8-10") ||
             guide.slug.includes("stem") ||
             guide.slug.includes("toy");
           const headline = guide.slug.includes("nye")
             ? "Hosting a New Year's Eve 2027 party? Print 45 pages of NYE Bingo, Trivia & Party Games in 2 minutes!"
-            : isWhiteElephant
-              ? "Hosting a White Elephant exchange? Print our official Rules & #1–#22 Draw Cards free!"
-              : isCoworker
-                ? "Running office Secret Santa? Grab our free Wish List Cards, Tracker & 12 Gift Tags!"
-                : isKids
-                  ? "Need screen-free kids' fun too? Unlock our free Christmas Mazes, Sudoku & Coloring Books!"
-                  : "Wrapping these gifts? Unlock 8 free printable Holiday Gift Tags, Party Games & Budget Planner!";
+            : guide.slug.includes("super-bowl")
+              ? "Hosting a Super Bowl watch party? Print 45 pages of Trivia, Charades & Group Party Games in 2 minutes!"
+              : isWhiteElephant
+                ? "Hosting a White Elephant exchange? Print our official Rules & #1–#22 Draw Cards free!"
+                : isCoworker
+                  ? "Running office Secret Santa? Grab our free Wish List Cards, Tracker & 12 Gift Tags!"
+                  : isBirthdayOrKids
+                    ? "Planning a birthday party? Grab our 30-page All-Ages Birthday Party Games Bundle ($7) or 8 free printable packs!"
+                    : "Wrapping these gifts? Unlock 8 free printable Holiday Gift Tags, Party Games & Budget Planner!";
           const coverSrc = isWhiteElephant
             ? "/printables/covers/white-elephant-kit.png"
             : isCoworker
@@ -632,14 +651,25 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
                     Unlock 8 Free PDFs
                     <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
                   </Link>
-                  {isNyeOrParty && (
+                  {isNyeOrParty && !isBirthdayOrKids && (
                     <a
                       href="https://smartunder25.gumroad.com/l/holiday-nye-party-bundle"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-3 text-xs font-black text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
                     >
-                      $7 45-Page NYE Bundle
+                      $7 45-Page Party Bundle
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {isBirthdayOrKids && (
+                    <a
+                      href="https://smartunder25.gumroad.com/l/all-ages-birthday-party-bundle"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-3 text-xs font-black text-slate-950 shadow-xs transition-all hover:bg-amber-300 active:scale-95"
+                    >
+                      $7 30-Page Birthday Bundle
                       <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                   )}
@@ -709,7 +739,7 @@ export default async function SingleGuidePage({ params }: GuidePageProps) {
             </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {relatedGuides.map((rel) => (
               <Link
                 key={rel.slug}
