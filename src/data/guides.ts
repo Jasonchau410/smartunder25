@@ -76,13 +76,19 @@ export const GIFT_GUIDES: GiftGuide[] = [
   {
     slug: "best-gifts-under-50",
     group: "budget",
-    title: "Best Crowd-Pleasing Gifts Under $50 ($20–$50)",
+    title: "Best Gifts Under $50 (2026–2027): Top Crowd-Pleasers ($20–$50)",
     shortTitle: "Best Gifts Under $50",
     eyebrow: "Under $50 Guide",
     description:
-      "Step-up gifts that feel substantial without breaking the bank — featuring award-winning board games, LEGO builds, Snap Circuits, and smart reusable notebooks.",
+      "Step-up gifts that feel substantial without breaking the bank — award-winning board games, STEM kits, LEGO builds, and self-care tins backed by thousands of reviews.",
     quickAnswer:
-      "Snap Circuits Jr. ($32.99) is a 29,000-review STEM classic for kids, while Azul ($31.99) and Ticket to Ride ($38.99) anchor family game nights for years.",
+      "Snap Circuits Jr. ($32.99) is a 29,000-review STEM classic for kids, Azul ($31.99) and Ticket to Ride ($38.99) anchor family game nights, and Burt's Bees 6-Piece Tin ($21.75) is an effortless under-$25 win.",
+    featuredIds: [
+      "snap-circuits-jr",
+      "azul-board-game",
+      "ticket-to-ride",
+      "burts-bees-tin-6pc",
+    ],
     filter: (p) => p.priceUsd >= 18 && p.priceUsd <= 50,
   },
   {
@@ -415,13 +421,19 @@ export const GIFT_GUIDES: GiftGuide[] = [
   {
     slug: "best-gifts-for-kids-ages-3-to-7",
     group: "recipient",
-    title: "Best Gifts for Kids Ages 3–7",
+    title: "Best Gifts for Kids Ages 3–7 (2026–2027): Parent-Approved Screen-Free Picks",
     shortTitle: "Kids Ages 3–7",
     eyebrow: "Ages 3–7",
     description:
-      "Tactile, colorful, and durable toys and picture books tailored for preschoolers, kindergarteners, and early elementary kids.",
+      "Tactile, durable, screen-free toys and early-reader books tailored for preschoolers, kindergarteners, and ages 3, 4, 5, 6, and 7 — most strictly under $25.",
     quickAnswer:
-      "Play-Doh Smoothies ($7.99), Magnetic Building Tiles ($9.99), and NatGeo's Big Book of Why ($15.27) keep ages 3–7 engaged without screens.",
+      "Play-Doh Smoothies ($7.99), Magnetic Building Tiles ($9.99), and NatGeo's Big Book of Why ($15.27) keep ages 3–7 engaged without screens. Stepping up, LEGO City Fire Rescue Boat ($28.95) is a birthday favorite.",
+    featuredIds: [
+      "playdoh-smoothies-blender",
+      "magnetic-tiles-starter",
+      "natgeo-big-book-why",
+      "lego-city-fire-boat",
+    ],
     filter: (p) =>
       [
         "bunmo-pop-tubes",
@@ -434,6 +446,38 @@ export const GIFT_GUIDES: GiftGuide[] = [
         "natgeo-big-book-why",
         "how-to-draw-everything",
         "amelia-bedelia-box-set",
+      ].includes(p.id),
+  },
+  {
+    slug: "best-bachelor-pad-and-first-apartment-gifts",
+    group: "occasion",
+    title: "Best Bachelor Pad & First Apartment Gifts (2026–2027) — Practical & Fun",
+    shortTitle: "Bachelor Pad Gifts",
+    eyebrow: "First Apartment",
+    description:
+      "Useful, funny, and genuinely cool bachelor pad & first apartment gifts under $25–$60 — cocktail books, flameless lamps, cozy throws, and game-night hits guys actually keep.",
+    quickAnswer:
+      "Pair Tequila Mockingbird ($6.48) or Snoop Dogg's Cookbook ($14.40) with a Candle Warmer Lamp ($16.19) or Movie Night Popcorn Set ($18.50) for instant apartment vibes — or splurge on the Govee Smart Table Lamp 2 ($53.99).",
+    featuredIds: [
+      "snoop-dogg-cookbook",
+      "tequila-mockingbird-book",
+      "candle-warmer-lamp",
+      "govee-table-lamp-2",
+    ],
+    filter: (p) =>
+      [
+        "snoop-dogg-cookbook",
+        "tequila-mockingbird-book",
+        "candle-warmer-lamp",
+        "govee-table-lamp-2",
+        "movie-night-popcorn-set",
+        "wooden-tree-coasters",
+        "smart-mug-warmer",
+        "sherpa-blanket-hoodie",
+        "burrito-blanket",
+        "taco-cat-goat-cheese-pizza",
+        "last-nerve-candle",
+        "lamicall-phone-stand",
       ].includes(p.id),
   },
   {
